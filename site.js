@@ -177,10 +177,16 @@
       settle(Math.round(angle / STEP) * STEP + STEP, MOVE, inOut);
     };
 
-    /* TikTok's browser can't play video inside the page: asking a clip to play
-       throws it into TikTok's full-screen player (his phone, 11-06). So in TikTok
-       the clips are taken out of the page and the reel turns on its stills. */
-    if (/TikTok|musical_ly|BytedanceWebview|trill_/i.test(navigator.userAgent || '')) {
+    /* In-app browsers can't be trusted to play video inside the page: TikTok's
+       (his phone, 11-06) and X's (11-29, over the first-visit pack) throw a playing
+       clip into a full-screen player. So in any in-app browser the clips are taken
+       out of the page and the reel turns on its stills. Named apps, plus any iOS
+       browser without Safari's token (a bare WKWebView: X, LinkedIn, Snapchat...;
+       real Safari, Chrome, Firefox and Edge all carry it) and Android's wv. */
+    var ua = navigator.userAgent || '';
+    var inAppBrowser = /TikTok|musical_ly|BytedanceWebview|trill_|Instagram|Barcelona|FBAN|FBAV|FB_IAB|Twitter|LinkedInApp|Snapchat|Line\/|Pinterest|; wv\)/i.test(ua)
+      || (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//.test(ua));
+    if (inAppBrowser) {
       phones.forEach(function (p) { var v = vid(p); if (v) v.parentNode.removeChild(v); });
     }
 
