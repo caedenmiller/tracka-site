@@ -178,7 +178,7 @@
 
   // The sheet (11-25): Get Tracka (or the creator's code), two arrows into one white button,
   // which is the store link itself. Held, iOS shows its menu with Open Link; tapped, it shakes.
-  var sheet = null, go = null, label = null, ct = 'home', holdTimer = 0, pressAt = 0, hideTimer = 0, heldAt = 0, held = false, tapped = false;
+  var sheet = null, go = null, label = null, ct = 'home', holdTimer = 0, pressAt = 0, pressedAt = 0, shownAt = 0, hideTimer = 0, heldAt = 0, held = false, tapped = false;
   var HOLD = 'Tap and hold to open', HOLDING = 'Keep holding to open link';
 
   function track(event, extra) {
@@ -223,7 +223,13 @@
     // takes a link long-press over with touchcancel, likely before 0.4 s, which cleared the
     // timer. A system cancel 0.25 s or more into a press is the long-press itself: count it.
     function markHold() { if (!held) track('web_tiktok_hold'); held = true; heldAt = Date.now(); }
+    // 11-29: still no hold recorded after v22, while 3 people installed within 30 s of the sheet.
+    // TikTok's browser takes the long-press before either path fires. pressedAt marks any touch
+    // on the button and is never cleared, so the leave below can tell a press from a close.
+    function pressed() { pressedAt = Date.now(); }
+    go.addEventListener('pointerdown', pressed, { passive: true });
     go.addEventListener('touchstart', function () {
+      pressed();
       label.textContent = HOLDING;
       pressAt = Date.now();
       clearTimeout(holdTimer);
@@ -248,6 +254,8 @@
     go.href = STORE + ct;
     clearTimeout(hideTimer); // a close a moment ago must not hide this opening
     heldAt = 0;
+    pressedAt = 0;
+    shownAt = Date.now();
     held = false;
     tapped = false;
     label.textContent = HOLD;
@@ -263,12 +271,24 @@
   }
 
   // TikTok goes to the background soon after a hold: Open Link took them to the App Store
+  // 11-29: the page going to the background while the sheet is open is the only signal TikTok
+  // lets through. Every such leave is sent (web_tiktok_sheet_left, with how long since the last
+  // press and since the sheet opened); a press on the button within 20 s counts as reaching the store.
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden && heldAt && Date.now() - heldAt < 20000 && sheet && !sheet.hidden) {
+    if (!document.hidden || !sheet || sheet.hidden || !shownAt) return;
+    var now = Date.now(), last = Math.max(heldAt, pressedAt);
+    var viaPress = last && now - last < 20000;
+    track('web_tiktok_sheet_left', {
+      pressed: !!pressedAt, held: held, tapped: tapped,
+      ms_since_press: pressedAt ? now - pressedAt : null,
+      ms_since_shown: now - shownAt
+    });
+    if (viaPress) {
+      if (!held) track('web_tiktok_hold', { inferred: true });
       track('web_tiktok_hold_left');
       track('web_app_store_opened', { via: 'hold' }); // the one arrival event every path sends (track.js, 11-25)
-      heldAt = 0;
     }
+    heldAt = 0; pressedAt = 0;
   });
 
   // Site pages (not /go: those carry their own line under the badge): a bar pinned on load
