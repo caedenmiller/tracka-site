@@ -159,10 +159,11 @@
   var LANDING = '/go/tiktok/';
   var onLanding = location.pathname === LANDING;
   var onGo = location.pathname.indexOf('/go/') === 0;
-  // 11-26: a public binder (/@handle/slug, drawn by binder.js over 404.html) works like a creator
+  // 11-26: a public binder (b/index.html since 12-02, drawn by binder.js) works like a creator
   // page: no pinned bar (its Get Tracka sits in its own bar at the bottom), and a creator's code
-  // on it (#code b) gives the dark sheet with the code.
-  var onBinder = /^\/@[^/]+\/[^/]+\/?$/.test(location.pathname);
+  // on it (#code b) gives the dark sheet with the code. Only b/index.html loads escape.js v25:
+  // this line is the whole change from v24 and it matters only on /b/.
+  var onBinder = /^\/b\/(index\.html)?$/.test(location.pathname);
   var STORE = 'https://apps.apple.com/app/apple-store/id6778956833?pt=129011221&mt=8&ct=';
 
   function ctOf(href) {

@@ -25,11 +25,13 @@
 //   N  tracking (11-25): every event carries entry_source and entry_path, kept for the whole tab; a TikTok hold sends
 //      web_tiktok_hold, and TikTok leaving after it sends web_tiktok_hold_left + web_app_store_opened via hold; an
 //      iPhone Safari tap, a /go redirect and the old handoff send web_app_store_opened; WebKit sends nothing real
-//   P-V  public binder pages (11-26), /@<handle>/<slug> on 404.html with the public-binder function routed to fixtures:
+//   P-V  public binder pages (11-26), b/index.html at /b/?u=<handle>&b=<slug> since 12-02 (the old /@<handle>/<slug>
+//      on 404.html forwards there), with the public-binder function routed to fixtures:
 //      P renders (name, stat line, 9 pockets, flipper, swipe, keys, lightbox); Q the bar's ct and creator code (Android:
 //      the waitlist); R TikTok opens the hold sheet with the creator's code; S a miss is the dark state with the bar;
 //      T any other unknown address is still the plain 404; U user text stays text; V values only when sent;
-//      W 404.html previews as "Tracka binder" (og tags, read without script), the tab says Page not found off a binder route
+//      W 404.html and b/index.html preview as "Tracka binder" (og tags, read without script), the tab says Page not found
+//      off a binder route; X (12-02) a binder answers 200, and /@handle/slug forwards to /b/ keeping its query and hash
 // Needs Playwright with Chromium and WebKit. Run it from a folder where
 // `playwright` is installed (it is loaded from the current folder):
 //   node ~/projects/tracka-site-pack/scripts/pack-check.mjs
@@ -687,7 +689,7 @@ try {
       const { b, p, events } = await open(chromium, IOS, binder(watch));
       await p.goto(BASE + '@PinkMorpeko/Eevee-Collection');
       const shown = await p.waitForSelector('.bp-name', { timeout: 6000 }).then(() => true, () => false);
-      check('P  binder: a capitalised address lands on the lower case one and renders', shown && /\/@pinkmorpeko\/eevee-collection$/.test(p.url()), p.url());
+      check('P  binder: a capitalised old address forwards to the lower case /b/ page and renders', shown && /\/b\/\?u=pinkmorpeko&b=eevee-collection$/.test(p.url()), p.url());
       check('P  binder: name, owner and title', (await p.textContent('.bp-name')) === 'Eevee Collection' && (await p.textContent('.bp-owner')) === 'PinkMorpeko' && (await p.title()) === 'Eevee Collection by PinkMorpeko · Tracka', await p.title());
       check('P  binder: the stat line', (await p.textContent('.bp-stat')) === '48 cards · 6 pages · ♥ 128', await p.textContent('.bp-stat'));
       check('P  binder: 9 pockets, 9 cards on page 1, the 404 body gone', (await p.$$('.bp-pk')).length === 9 && (await p.$$('.bp-pk img')).length === 9 && !(await p.$('main.lost')) && !(await p.$('header.nav')));
@@ -786,7 +788,7 @@ try {
       await b.close();
     }
     { // S: a miss
-      for (const [label, addr] of [['not_found', '@nobody/eevee'], ['network error', '@broken/net']]) {
+      for (const [label, addr] of [['not_found', '@nobody/eevee'], ['network error', '@broken/net'], ['no handle', 'b/'], ['bad handle', 'b/?u=a%3Cb&b=x']]) {
         const { b, p } = await open(chromium, IOS, binder());
         const errs = [];
         p.on('pageerror', e => errs.push(e.message));
@@ -825,10 +827,28 @@ try {
         check('W  /' + addr + ': the tab says Page not found, the page Nothing here', (await p.title()) === 'Page not found: Tracka' && /^Nothing here/.test(await p.textContent('main.lost h1')), await p.title());
         await b.close();
       }
+      const page = await readFile(join(SITE, 'b/index.html'), 'utf8');
+      const bmeta = (attr, key) => (page.match(new RegExp('<meta ' + attr + '="' + key.replace(/[.:]/g, '\\$&') + '" content="([^"]*)"')) || [])[1];
+      const bog = { title: bmeta('property', 'og:title'), image: bmeta('property', 'og:image'), tw: bmeta('name', 'twitter:card'), robots: bmeta('name', 'robots') };
+      check('W  b/index.html as served: og:title Tracka binder, the share image, noindex', bog.title === 'Tracka binder' && /^https:\/\/gettracka\.com\/og\.jpg/.test(bog.image || '') && bog.tw === 'summary_large_image' && bog.robots === 'noindex', JSON.stringify(bog));
       const { b, p } = await open(chromium, IOS, binder());
       await p.goto(BASE + '@pinkmorpeko/eevee-collection');
       await p.waitForSelector('.bp-name', { timeout: 6000 });
       check('W  a binder address never says Page not found', (await p.title()) === 'Eevee Collection by PinkMorpeko · Tracka', await p.title());
+      await b.close();
+    }
+    { // X (12-02): the binder page answers 200; the old address forwards with its query and hash
+      const { b, p } = await open(chromium, IOS, binder());
+      const res = await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
+      await p.waitForSelector('.bp-name', { timeout: 6000 });
+      check('X  /b/?u=&b= answers 200 and renders', res.status() === 200 && (await p.textContent('.bp-name')) === 'Eevee Collection', String(res.status()));
+      await b.close();
+    }
+    {
+      const { b, p } = await open(chromium, AND, binder());
+      await p.goto(BASE + '@devpatel/151?preview_android=1#top');
+      await p.waitForSelector('.bp-name', { timeout: 6000 });
+      check('X  /@handle/slug forwards to /b/ with its query and hash', /\/b\/\?u=devpatel&b=151&preview_android=1#top$/.test(p.url()) && (await p.textContent('.bp-get')) === 'Get notified', p.url());
       await b.close();
     }
     { // U: user text stays text

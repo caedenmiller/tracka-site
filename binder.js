@@ -1,6 +1,7 @@
-/* Public binder pages (11-26): gettracka.com/@<handle>/<slug>. GitHub Pages has no routes,
-   so 404.html catches the address, marks <html class="bp"> and loads this with binder.css.
-   It fetches the binder from the public-binder Edge Function and draws it over the 404 page
+/* Public binder pages (11-26): gettracka.com/b/?u=<handle>&b=<slug> (12-02). b/index.html is a
+   real page, so a shared link answers 200 (GitHub Pages has no routes; the first address,
+   /@<handle>/<slug>, only lived on 404.html, which answers 404, and 404.html now forwards it
+   here). It fetches the binder from the public-binder Edge Function and draws it over the 404 page
    (board 6A: dark, like the creator pages). A miss (404, error, bad answer) is a plain dark
    "This binder isn't public" with the same Get Tracka bar, never a blank page.
    The open page uses the app's own numbers: spreadGeometry in components/binder/binder-art.tsx
@@ -10,9 +11,15 @@
    sits in #code b, which gives the dark sheet with the code, like /go pages) and android.js
    into the Android waitlist. Every string from the server is user text: escaped. */
 (function () {
-  var path = /^\/@([a-z0-9_]{3,24})\/([a-z0-9-]{1,60})\/?$/.exec(location.pathname);
-  if (!path) return;
-  var handle = path[1], slug = path[2];
+  if (!/^\/b\/(index\.html)?$/.test(location.pathname)) return;
+  function param(k) {
+    var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search);
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')).toLowerCase(); } catch (e) { return ''; }
+  }
+  // Checked here and again by the server. A bad or missing pair is the miss state, never a fetch.
+  var handle = param('u'), slug = param('b');
+  var valid = /^[a-z0-9_]{3,24}$/.test(handle) && /^[a-z0-9-]{1,60}$/.test(slug);
   var API = 'https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/public-binder';
   var STORE = 'https://apps.apple.com/app/apple-store/id6778956833?pt=129011221&ct=';
   var ICON = '/go/icon.png?v=3';
@@ -268,6 +275,7 @@
   }
 
   function load() {
+    if (!valid) { miss(); return; }
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : 0;
     fetch(API + '?handle=' + encodeURIComponent(handle) + '&slug=' + encodeURIComponent(slug), ctl ? { signal: ctl.signal } : {})
