@@ -9,7 +9,11 @@
    Get Tracka is a plain App Store link (ct=binder, or c-<CODE> when a creator is attached), so
    track.js counts the tap, escape.js turns it into the hold sheet in TikTok (the creator's code
    sits in #code b, which gives the dark sheet with the code, like /go pages) and android.js
-   into the Android waitlist. Every string from the server is user text: escaped. */
+   into the Android waitlist. Every string from the server is user text: escaped.
+   Pokémon binders (12-03): the server lays out their pages exactly as the app does (each
+   Pokémon on a fresh page, null pockets where one's run ends, drawn empty here like any
+   empty pocket) and names each page's Pokémon (page.name), shown beside the count.
+   No sprites on the web. */
 (function () {
   if (!/^\/b\/(index\.html)?$/.test(location.pathname)) return;
   function param(k) {
@@ -194,7 +198,8 @@
         '</div>';
       var imgs = spread.querySelectorAll('.bp-pk img');
       for (var j = 0; j < imgs.length; j++) imgs[j].addEventListener('error', function () { this.parentNode.removeChild(this); });
-      countEl.textContent = (at + 1) + ' / ' + pages.length;
+      var pageName = str(pages[at].name, 40);
+      countEl.textContent = (at + 1) + ' / ' + pages.length + (pageName ? ' · ' + pageName : '');
       prev.disabled = at === 0;
       next.disabled = at === pages.length - 1;
       // the next page's art, ahead of the turn
