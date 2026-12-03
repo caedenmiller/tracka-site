@@ -31,7 +31,9 @@
 //      the waitlist); R TikTok opens the hold sheet with the creator's code; S a miss is the dark state with the bar;
 //      T any other unknown address is still the plain 404; U user text stays text; V values only when sent;
 //      W 404.html and b/index.html preview as "Tracka binder" (og tags, read without script), the tab says Page not found
-//      off a binder route; X (12-02) a binder answers 200, and /@handle/slug forwards to /b/ keeping its query and hash
+//      off a binder route; X (12-02) a binder answers 200, and /@handle/slug forwards to /b/ keeping its query and hash;
+//      Y (12-03) a link opens on the closed cover (colour, logo, name), a tap, Enter or a swipe left opens it to page 1
+//      (one web_binder_opened), ‹ on page 1 closes it, the cover's shape stands in while it loads, Reduce Motion fades
 // Needs Playwright with Chromium and WebKit. Run it from a folder where
 // `playwright` is installed (it is loaded from the current folder):
 //   node ~/projects/tracka-site-pack/scripts/pack-check.mjs
@@ -684,6 +686,10 @@ try {
       el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [t(x + dx)] }));
     }, dx);
     const count = p => p.textContent('.bp-count');
+    // the cover has swung open and landed / swung shut (binder.js openBook, closeBook)
+    const isOpen = p => p.waitForFunction(() => { const l = document.querySelector('.bp-leaf'); return l && getComputedStyle(l).display === 'none' && !document.querySelector('.bp-flip.bp-off') && !document.getAnimations().some(a => a.playState === 'running'); }, null, { timeout: 3000 }).then(() => true, () => false);
+    const isShut = p => p.waitForFunction(() => { const l = document.querySelector('.bp-leaf'); return l && getComputedStyle(l).display !== 'none' && document.querySelector('.bp-flip.bp-off') && !document.getAnimations().some(a => a.playState === 'running'); }, null, { timeout: 3000 }).then(() => true, () => false);
+    const openUp = async p => { await p.click('.bp-leaf'); return isOpen(p); };
 
     { // P: a custom binder renders, flips, swipes, keys, opens a card
       const { b, p, events } = await open(chromium, IOS, binder(watch));
@@ -694,6 +700,15 @@ try {
       check('P  binder: the stat line', (await p.textContent('.bp-stat')) === '48 cards · 6 pages · ♥ 128', await p.textContent('.bp-stat'));
       check('P  binder: 9 pockets, 9 cards on page 1, the 404 body gone', (await p.$$('.bp-pk')).length === 9 && (await p.$$('.bp-pk img')).length === 9 && !(await p.$('main.lost')) && !(await p.$('header.nav')));
       check('P  binder: still noindex, dark', await p.evaluate(() => document.querySelector('meta[name=robots]').content === 'noindex' && getComputedStyle(document.body).backgroundColor === 'rgb(8, 8, 10)'));
+      const cover = await p.evaluate(() => {
+        const l = document.querySelector('.bp-leaf'), r = l.getBoundingClientRect(), page = document.querySelector('.bp-page');
+        return { tag: l.tagName, label: l.getAttribute('aria-label'), name: l.querySelector('.bp-cv-name').textContent, board: getComputedStyle(l.querySelector('.bp-cv-board')).backgroundColor,
+          mid: r.x + r.width / 2, inert: page.hasAttribute('inert'), flip: getComputedStyle(document.querySelector('.bp-flip')).visibility, top: document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('.bp-leaf') === l };
+      });
+      check('Y  a link opens on the closed cover: a button, Open binder, the name on it, bubblegum, centred, on top', cover.tag === 'BUTTON' && cover.label === 'Open binder' && cover.name === 'Eevee Collection' && cover.board === 'rgb(246, 161, 192)' && Math.abs(cover.mid - 195) < 2 && cover.top, JSON.stringify(cover));
+      check('Y  closed: the page under it is inert and the flipper hidden', cover.inert && cover.flip === 'hidden', JSON.stringify(cover));
+      check('Y  closed: no web_binder_opened yet', !events.some(e => e.event === 'web_binder_opened'));
+      check('Y  a tap on the cover opens it to page 1', await openUp(p) && (await count(p)) === '1 / 3' && !(await p.evaluate(() => document.querySelector('.bp-page').hasAttribute('inert'))));
       const c1 = await count(p);
       await p.click('.bp-next');
       const c2 = await count(p);
@@ -707,7 +722,13 @@ try {
       const c5 = await count(p);
       check('P  binder: the arrow keys turn; the last page disables ›', c5 === '3 / 3' && await p.isDisabled('.bp-next'), c5);
       await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft');
-      check('P  binder: back on page 1, ‹ disabled', (await count(p)) === '1 / 3' && await p.isDisabled('.bp-prev'));
+      check('P  binder: back on page 1, ‹ there says Close binder', (await count(p)) === '1 / 3' && !(await p.isDisabled('.bp-prev')) && (await p.getAttribute('.bp-prev', 'aria-label')) === 'Close binder');
+      await p.click('.bp-prev');
+      check('Y  ‹ on page 1 closes the binder onto its cover', await isShut(p));
+      await p.keyboard.press('ArrowRight');
+      check('Y  → on the cover opens it again; web_binder_opened sent once', await isOpen(p) && (await count(p)) === '1 / 3' && events.filter(e => e.event === 'web_binder_opened').length === 1, JSON.stringify(events.filter(e => e.event === 'web_binder_opened')));
+      const op = events.find(e => e.event === 'web_binder_opened');
+      check('Y  web_binder_opened carries handle, slug, kind, pages', op && op.handle === 'pinkmorpeko' && op.slug === 'eevee-collection' && op.kind === 'custom' && op.pages === 3, JSON.stringify(op));
       await p.waitForTimeout(450); // past the swipe's guard on taps
       await p.click('.bp-pk >> nth=4');
       const lb = await p.waitForSelector('.bp-lb.on', { timeout: 2000 }).then(() => true, () => false);
@@ -729,8 +750,10 @@ try {
     { // P on WebKit (Safari's engine): it renders the same
       const { b, p } = await open(webkit, IOS, binder());
       await p.goto(BASE + '@pinkmorpeko/eevee-collection');
-      const ok = await p.waitForSelector('.bp-pk img', { timeout: 6000 }).then(() => true, () => false);
-      check('P  WebKit: the binder renders', ok && (await count(p)) === '1 / 3');
+      const ok = await p.waitForSelector('.bp-leaf', { timeout: 6000 }).then(() => true, () => false);
+      check('P  WebKit: the binder renders on its cover', ok && (await count(p)) === '1 / 3' && (await p.textContent('.bp-cv-name')) === 'Eevee Collection');
+      await p.tap('.bp-leaf');
+      check('Y  WebKit: a tap opens it, the cards show', await isOpen(p) && (await p.$$('.bp-pk img')).length === 9);
       await b.close();
     }
     { // Q: the bar's link and code
@@ -855,6 +878,9 @@ try {
       const { b, p } = await open(chromium, IOS, binder());
       await p.goto(BASE + '@evil_user/xss');
       await p.waitForSelector('.bp-name', { timeout: 6000 });
+      const coverName = await p.evaluate(() => ({ t: document.querySelector('.bp-cv-name').textContent, kids: document.querySelectorAll('.bp-cv-name *').length }));
+      check('U  the name on the cover stays text', coverName.t.startsWith('<b>bold</b><img') && coverName.kids === 0, JSON.stringify(coverName));
+      await openUp(p);
       await p.click('.bp-pk >> nth=0');
       await p.waitForTimeout(400);
       const st = await p.evaluate(() => ({ xss: window.__xss, name: document.querySelector('.bp-name').textContent, owner: document.querySelector('.bp-owner').textContent, imgs: document.querySelectorAll('.bp-head img, .bp-name *, .bp-owner *, .bp-lb figcaption img, .bp-lb figcaption i').length, code: !!document.querySelector('#code'), ct: document.querySelector('.bp-get').getAttribute('href') }));
@@ -867,6 +893,7 @@ try {
       const { b, p } = await open(chromium, IOS, binder());
       await p.goto(BASE + '@devpatel/151');
       await p.waitForSelector('.bp-name', { timeout: 6000 });
+      await openUp(p);
       const stat = await p.textContent('.bp-stat');
       check('V  master: owned/total, pages, the value, no hearts at 0', stat === '84/207 cards · 23 pages · $1,235', stat);
       const ghost = await p.evaluate(() => { const g = document.querySelectorAll('.bp-pk.bp-gh img'); const s = g[0] && getComputedStyle(g[0]); return { n: g.length, op: s && s.opacity, f: s && s.filter, full: getComputedStyle(document.querySelector('.bp-pk:not(.bp-gh) img')).opacity }; });
@@ -883,6 +910,50 @@ try {
       await p.goto(BASE + '@pinkmorpeko/eevee-collection');
       await p.waitForSelector('.bp-name', { timeout: 6000 });
       check('V  custom with values off: no $ anywhere on the page', !/\$/.test(await p.textContent('#bp-root')));
+      await b.close();
+    }
+    { // Y: a set's logo on the cover; Enter opens; a swipe left opens; one page still closes
+      const { b, p, events } = await open(chromium, IOS, binder());
+      FIX['devpatel/logo'] = { ...FIX['devpatel/151'], binder: { ...FIX['devpatel/151'].binder, slug: 'logo', logo: 'https://images.scrydex.com/pokemon/sv8pt5-logo/logo' }, pages: [FIX['devpatel/151'].pages[0]] };
+      await p.goto(BASE + 'b/?u=devpatel&b=logo');
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      const logo = await p.waitForSelector('.bp-cv-logo.on', { timeout: 3000 }).then(() => true, () => false);
+      const board = await p.evaluate(() => getComputedStyle(document.querySelector('.bp-cv-board')).backgroundColor);
+      check('Y  a set binder: its logo on the cover, deep teal for green', logo && board === 'rgb(47, 111, 102)', board);
+      await p.focus('.bp-leaf');
+      await p.keyboard.press('Enter');
+      check('Y  Enter on the cover opens it, focus moves on to the arrows', await isOpen(p) && await p.evaluate(() => document.activeElement.classList.contains('bp-prev') || document.activeElement.classList.contains('bp-next')));
+      check('Y  one page: the flipper shows 1 / 1, › off, ‹ closes', (await count(p)) === '1 / 1' && await p.isDisabled('.bp-next') && !(await p.isDisabled('.bp-prev')));
+      await p.click('.bp-prev');
+      check('Y  one page: ‹ closes it', await isShut(p));
+      await swipe(p, -120);
+      check('Y  a swipe left on the cover opens it', await isOpen(p));
+      check('Y  one web_binder_opened for the visit', events.filter(e => e.event === 'web_binder_opened').length === 1);
+      await b.close();
+    }
+    { // Y: while the binder loads, the cover's shape holds its place; nothing moves when it arrives
+      const { b, p } = await open(chromium, IOS, async c => {
+        await binder()(c);
+        await c.route('**/functions/v1/public-binder**', async r => { await new Promise(res => setTimeout(res, 1200)); r.fallback(); });
+      });
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
+      const ghost = await p.waitForSelector('.bp-ghost', { timeout: 2000 }).then(() => p.evaluate(() => { const r = document.querySelector('.bp-ghost').getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(','); }), () => null);
+      const words = await p.evaluate(() => document.querySelector('#bp-root main').innerText.replace(/TRACKA/, '').trim());
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      const leaf = await p.evaluate(() => { const r = document.querySelector('.bp-leaf').getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(','); });
+      check('Y  loading: the cover\'s shape where the cover lands, no words', ghost && ghost === leaf && !words, ghost + ' / ' + leaf + ' ' + JSON.stringify(words));
+      await b.close();
+    }
+    { // Y: Reduce Motion cross-fades, no swing
+      const { b, p } = await open(chromium, IOS, binder());
+      await p.emulateMedia({ reducedMotion: 'reduce' });
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      await p.waitForTimeout(1800); // no nudge either
+      await p.click('.bp-leaf');
+      const kinds = await p.evaluate(() => document.getAnimations().map(a => Object.keys(a.effect.getKeyframes()[0]).filter(k => k === 'transform' || k === 'opacity').join('+') + '@' + (a.effect.target.className || '')));
+      check('Y  Reduce Motion: a fade of the stage, nothing turns', kinds.length === 1 && /^opacity@bp-stage/.test(kinds[0]), kinds.join(' '));
+      check('Y  Reduce Motion: it opens', await isOpen(p) && (await count(p)) === '1 / 3');
       await b.close();
     }
   }
