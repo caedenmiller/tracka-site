@@ -19,18 +19,15 @@ html.bp .nav,html.bp main.lost{display:none}
 .bp-spread{position:relative;flex:none}
 .bp-spread>div,.bp-binder>div,.bp-page>*,.bp-sl>div{position:absolute}
 .bp-binder{position:absolute}
-.bp-page{overflow:hidden}
-.bp-pk{overflow:hidden;isolation:isolate;border:.5px solid rgba(255,255,255,.09);box-sizing:border-box;padding:0;margin:0;font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+.bp-page,.bp-pgc{overflow:hidden}
+.bp-pgc>*{position:absolute}
+.bp-pk,.bp-pc{overflow:hidden;isolation:isolate;border:.5px solid rgba(255,255,255,.09);box-sizing:border-box;padding:0;margin:0;font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
 button.bp-pk{cursor:zoom-in}
 button.bp-pk:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.bp-pk img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.bp-pk.bp-gh img{filter:grayscale(1);opacity:.28}
+.bp-pk img,.bp-pc img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.bp-pk.bp-gh img,.bp-pc.bp-gh img{filter:grayscale(1);opacity:.28}
 .bp-lip{position:absolute;left:0;right:0;top:0;border-bottom:.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);pointer-events:none}
 .bp-shade{left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0));pointer-events:none}
-@keyframes bp-from-r{from{opacity:.35;transform:translateX(14px)}to{opacity:1;transform:none}}
-@keyframes bp-from-l{from{opacity:.35;transform:translateX(-14px)}to{opacity:1;transform:none}}
-.bp-turn-r .bp-pk{animation:bp-from-r .2s ease-out both}
-.bp-turn-l .bp-pk{animation:bp-from-l .2s ease-out both}
 .bp-flip{display:flex;align-items:center;justify-content:center;margin-top:12px}
 .bp-flip[hidden]{display:none}
 .bp-flip{transition:opacity .25s ease-out}
@@ -84,4 +81,11 @@ button.bp-pk:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* While it loads: the closed cover's shape and the head's lines, quiet */
 .bp-ghost{background:linear-gradient(90deg,#111114 0,#111114 7.5%,#17171b 7.5%)}
 .bp-ph{display:inline-block;height:.7em;vertical-align:middle;border-radius:6px;background:#17171b}
-@media(prefers-reduced-motion:reduce){.bp-flip{transition:none}.bp-turn-r .bp-pk,.bp-turn-l .bp-pk{animation:none}.bp-lb{transition:none}}
+/* A page turning (12-03): a leaf hinged on the spine like the cover, its back the page lying on the
+   left (binder.js leafOf). Never touchable: the page under it is the one you're on. */
+.bp-pl{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 50%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.bp-pl span{position:absolute}
+.bp-pl-f,.bp-pl-b{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bp-pl-b{transform:rotateY(180deg)}
+.bp-unc{background:linear-gradient(90deg,#000,rgba(0,0,0,0));opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.bp-flip{transition:none}.bp-lb{transition:none}}
