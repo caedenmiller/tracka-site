@@ -17,7 +17,19 @@
    The cover (12-03, his ask): a link opens on the binder CLOSED, its cover drawn like the app's
    BinderCover (colour, spine, the set logo when the server sends one, the name). A tap, Enter or
    a swipe left swings it open to page 1 (one web_binder_opened); ‹ on page 1 swings it shut.
-   While the binder loads, the cover's shape holds its place. */
+   While the binder loads, the cover's shape holds its place.
+   Page turns (12-03, his ask: "look just like it does on the app"): app/binder/[id].tsx BinderFrame
+   and binder-art.tsx Leaf. A page is a leaf (the board and its page) hinged on the spine: it rises
+   toward you, goes edge-on, and lands on the left showing its back (the same sleeves, the frame
+   widened like leafWiden), where the open cover lies on the web (the sliver, rest()). The page it
+   uncovers sits in its shadow (0.35 x sin, deepest mid-turn). An arrow, a key or a quick swipe
+   turns it in 520 ms on the app's ease; a finger dragging the page moves it with the finger (a
+   width x 1.15 of travel is a whole turn) and on release a fling (500 px/s) decides, else past
+   45%, finishing on an ease-out in what's left of 520 (at least 140). Taps made mid-turn queue,
+   like the app's aim (lib/binder-page-queue): the turn in flight lands, then the next goes,
+   240 ms while 2+ are left and 340 for the last; ‹ queued past page 1 closes the binder. The
+   count shows where the taps are heading. Every leaf is built and its pictures decoded before it
+   shows, so no pocket fills in mid-turn. Reduce Motion: a fade straight to where you're going. */
 (function () {
   if (!/^\/b\/(index\.html)?$/.test(location.pathname)) return;
   function param(k) {
@@ -231,6 +243,12 @@
     var motion = typeof Element.prototype.animate === 'function';
     function calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
     function el(sel) { return spread.querySelector(sel); }
+    // The page turn's state. now: the turn in flight (a leaf moving, or Reduce Motion's fade). aim:
+    // where taps are taking the binder (-1: shut), null when nowhere past the turn in flight.
+    // leftEl: the page lying on the left, its back up (none on page 1: the open cover's sliver shows).
+    var now = null, aim = null, leftEl = null;
+    var TURN_MS = 520, TURN_FAST = 240, TURN_RUN = 340, OUT = 'cubic-bezier(.33,1,.68,1)';
+    var last = pages.length - 1;
 
     function pocketOf(p) {
       if (!p || typeof p !== 'object') return null;
@@ -240,19 +258,87 @@
       };
     }
 
-    function draw(dir) {
-      var bx = box(w), g = bx.g, k = bx.k, t = bx.t, sw = bx.sw, gap = bx.gap;
-      var hinge = w * 0.012, round = w * 0.075, r = g.pw * 0.055;
-      var pockets = pages[at].pockets, html = '';
-      for (var i = 0; i < 9; i++) {
-        var p = pocketOf(pockets[i]);
-        var col = i % 3, row = Math.floor(i / 3);
+    // Page i's nine sleeves. live: the page you're on (a card is a button); otherwise a drawing of it
+    // on a turning leaf, nothing to tap or read.
+    function pocketsHTML(i, live) {
+      var g = geo(w), r = g.pw * 0.055, pockets = pages[i].pockets, html = '';
+      for (var n = 0; n < 9; n++) {
+        var p = pocketOf(pockets[n]);
+        var col = n % 3, row = Math.floor(n / 3);
         var pos = 'left:' + (g.pad + col * (g.pw + g.gap)).toFixed(2) + 'px;top:' + (g.pad + row * (g.ph + g.gap)).toFixed(2) + 'px;width:' + g.pw + 'px;height:' + g.ph.toFixed(2) + 'px;border-radius:' + r.toFixed(2) + 'px;background:' + mat.sleeve;
         var lip = '<span class="bp-lip" style="height:' + (g.ph * 0.06).toFixed(2) + 'px"></span>';
+        var art = p && p.image ? '<img src="' + esc(p.image) + '" alt="" decoding="async">' : '';
+        if (!live) { html += '<span class="bp-pc' + (p && p.missing ? ' bp-gh' : '') + '" style="' + pos + '">' + art + lip + '</span>'; continue; }
         if (!p) { html += '<div class="bp-pk" style="' + pos + '">' + lip + '</div>'; continue; }
-        html += '<button type="button" class="bp-pk' + (p.missing ? ' bp-gh' : '') + '" data-i="' + i + '" style="' + pos + '" aria-label="' + esc(p.name) + '">' +
-          (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" decoding="async">' : '') + lip + '</button>';
+        html += '<button type="button" class="bp-pk' + (p.missing ? ' bp-gh' : '') + '" data-i="' + n + '" style="' + pos + '" aria-label="' + esc(p.name) + '">' + art + lip + '</button>';
       }
+      return html;
+    }
+    function nodeOf(html) {
+      var d = document.createElement('div');
+      d.innerHTML = html;
+      var node = d.firstChild, imgs = node.querySelectorAll('img');
+      for (var j = 0; j < imgs.length; j++) imgs[j].addEventListener('error', function () { if (this.parentNode) this.parentNode.removeChild(this); });
+      return node;
+    }
+    function pageStyle(g) {
+      return 'left:' + g.frame.toFixed(2) + 'px;top:' + g.frame.toFixed(2) + 'px;width:' + g.pageW.toFixed(2) + 'px;height:' + g.pageH.toFixed(2) + 'px;border-radius:' + g.radius.toFixed(2) + 'px;background:' + mat.page;
+    }
+    // The page you're on, lying on the right.
+    function livePage(i) {
+      var g = geo(w);
+      return nodeOf('<div class="bp-page" style="' + pageStyle(g) + '">' + pocketsHTML(i, true) + '<span class="bp-shade" style="width:' + (w * 0.05).toFixed(1) + 'px"></span></div>');
+    }
+    // Page i as a leaf (binder-art.tsx Leaf, PageLeaf): the whole right half (board, page, sleeves)
+    // hinged on the spine. Front: the page lying on the right, as it draws there. Back: the page
+    // lying on the left (LeafFace 'pages': free edge left, the frame widened to leafWiden's cap,
+    // which is all a web leaf ever shows of it, the sleeves narrowed by what the frame took, the
+    // leaf's light). t: 0 flat on the right .. 1 lying on the left.
+    function leafOf(i, t) {
+      var g = geo(w), hinge = w * 0.012, round = w * 0.075, fx = g.frame * 2.5;
+      var squeeze = Math.max(0.5, (g.pageW - g.frame * 3) / g.pageW);
+      var leaf = nodeOf('<div class="bp-pl" aria-hidden="true" style="width:' + w + 'px;height:' + g.h + 'px">' +
+        '<span class="bp-pl-f">' +
+          '<span style="inset:0;background:' + mat.cover + ';border-radius:' + px(hinge) + ' ' + px(round) + ' ' + px(round) + ' ' + px(hinge) + '"></span>' +
+          '<span style="left:0;top:0;bottom:0;width:' + Math.max(1.5, w * 0.006).toFixed(1) + 'px;background:rgba(0,0,0,.22)"></span>' +
+          '<span class="bp-pgc" style="' + pageStyle(g) + '">' + pocketsHTML(i, false) + '<span class="bp-shade" style="width:' + (w * 0.05).toFixed(1) + 'px"></span></span>' +
+        '</span>' +
+        '<span class="bp-pl-b"><span class="bp-cv-in" style="border-radius:' + px(round) + ' ' + px(hinge) + ' ' + px(hinge) + ' ' + px(round) + ';background:' + mat.cover + '">' +
+          '<span style="left:' + px(fx) + ';top:' + px(g.frame) + ';width:' + px(w - fx * 2) + ';height:' + px(g.pageH) + ';border-radius:' + px(g.radius * 2.5) + ';background:' + mat.page + ';box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)"></span>' +
+          '<span class="bp-pgc" style="left:' + px(g.frame) + ';top:' + px(g.frame) + ';width:' + px(g.pageW) + ';height:' + px(g.pageH) + ';transform:scaleX(' + squeeze.toFixed(4) + ')">' + pocketsHTML(i, false) + '</span>' +
+          '<span class="bp-cv-inlight"></span>' +
+        '</span></span></div>');
+      poseLeaf(leaf, t);
+      return leaf;
+    }
+    // A leaf t of the way over. Up to edge-on it turns under the cover's opening perspective; past
+    // it, the perspective flattens out to land on the sliver's outline (rest()), as the cover does.
+    function poseAt(r, t) {
+      var a = t * r.deg, p = a <= 90 ? r.near : r.near + (r.far - r.near) * (a - 90) / (r.deg - 90);
+      return leafAt(p, a);
+    }
+    function frontUp(r, t) { return t * r.deg < 90 ? 1 : 0; }
+    function poseLeaf(leaf, t) {
+      var r = rest(w), f = frontUp(r, t);
+      leaf.style.transform = poseAt(r, t);
+      leaf.firstChild.style.opacity = String(f);
+      leaf.lastChild.style.opacity = String(1 - f);
+    }
+    // Resolves once every picture in the nodes is decoded (or failed), a quarter second at most.
+    function ready(nodes) {
+      var waits = [];
+      nodes.forEach(function (n) {
+        if (!n) return;
+        var imgs = n.querySelectorAll('img');
+        for (var j = 0; j < imgs.length; j++) if (imgs[j].decode) waits.push(imgs[j].decode().catch(function () { /* fine */ }));
+      });
+      if (!waits.length) return Promise.resolve();
+      return Promise.race([Promise.all(waits), new Promise(function (res) { setTimeout(res, 250); })]);
+    }
+
+    function draw() {
+      var bx = box(w), g = bx.g, k = bx.k, t = bx.t, sw = bx.sw, gap = bx.gap;
+      var hinge = w * 0.012, round = w * 0.075;
       spread.style.width = px(bx.width);
       spread.style.height = px(bx.height);
       spread.innerHTML =
@@ -264,8 +350,9 @@
         '<div class="bp-binder" style="left:' + (sw + gap).toFixed(1) + 'px;top:' + t.toFixed(1) + 'px;width:' + w + 'px;height:' + g.h + 'px">' +
           '<div style="inset:0;background:' + mat.cover + ';border-radius:' + hinge.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + hinge.toFixed(1) + 'px;box-shadow:0 ' + (w * 0.05).toFixed(1) + 'px ' + (w * 0.065).toFixed(1) + 'px rgba(0,0,0,.32)"></div>' +
           '<div style="left:0;top:0;bottom:0;width:' + Math.max(1.5, w * 0.006).toFixed(1) + 'px;background:rgba(0,0,0,.22)"></div>' +
-          '<div class="bp-page' + (dir ? ' bp-turn-' + dir : '') + '" style="left:' + g.frame.toFixed(2) + 'px;top:' + g.frame.toFixed(2) + 'px;width:' + g.pageW.toFixed(2) + 'px;height:' + g.pageH.toFixed(2) + 'px;border-radius:' + g.radius.toFixed(2) + 'px;background:' + mat.page + '">' +
-            html + '<span class="bp-shade" style="width:' + (w * 0.05).toFixed(1) + 'px"></span></div>' +
+          '<div class="bp-page"></div>' +
+          // the shadow a turning page casts on the page it uncovers, deepest mid-turn
+          '<div class="bp-unc" style="left:0;top:0;width:' + (w * 0.5).toFixed(1) + 'px;height:' + g.h + 'px"></div>' +
           // the shadow the cover casts on the page as it lifts off it
           '<div class="bp-cast" style="left:0;top:0;width:' + w + 'px;height:' + g.h + 'px;border-radius:' + hinge.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + hinge.toFixed(1) + 'px"></div>' +
           // the front cover: a real button, closed over the page, hinged on the spine
@@ -274,21 +361,46 @@
             '<span class="bp-leaf-b">' + coverBack(mat, g) + '</span>' +
           '</button>' +
         '</div>';
-      var imgs = spread.querySelectorAll('.bp-pk img');
-      for (var j = 0; j < imgs.length; j++) imgs[j].addEventListener('error', function () { this.parentNode.removeChild(this); });
+      var slot = el('.bp-page');
+      slot.parentNode.replaceChild(livePage(at), slot);
+      leftEl = !shut && at > 0 ? leafOf(at - 1, 1) : null;
+      if (leftEl) el('.bp-binder').insertBefore(leftEl, el('.bp-unc'));
+      covered();
       var lg = el('.bp-cv-logo');
       if (lg) {
         var shown = function () { lg.classList.add('on'); };
         if (lg.complete && lg.naturalWidth) shown();
         else { lg.addEventListener('load', shown); lg.addEventListener('error', function () { if (lg.parentNode) lg.parentNode.removeChild(lg); }); }
       }
-      var pageName = str(pages[at].name, 40);
-      countEl.textContent = (at + 1) + ' / ' + pages.length + (pageName ? ' · ' + pageName : '');
-      next.disabled = at === pages.length - 1;
       pose();
-      // the next page's art, ahead of the turn
-      var ahead = pages[at + 1];
-      if (ahead) for (var n = 0; n < 9; n++) { var q = pocketOf(ahead.pockets[n]); if (q && q.image) new Image().src = q.image; }
+      ahead();
+    }
+
+    // With a page lying on the left, the cover's inside under it is hidden (its board still shows
+    // round the page's rounder corners, as a real binder's does).
+    function covered() { el('.bp-sl').lastChild.style.visibility = leftEl ? 'hidden' : ''; }
+
+    // The count and arrows follow where the taps are taking the binder, like the app's label.
+    function heading() { return aim !== null ? aim : now && !now.drag ? now.to : at; }
+    function label() {
+      var h = shut ? 0 : heading(), i = Math.max(0, h);
+      var pageName = str(pages[i].name, 40);
+      countEl.textContent = (i + 1) + ' / ' + pages.length + (pageName ? ' · ' + pageName : '');
+      next.disabled = h >= last;
+      prev.disabled = shut;
+      prev.setAttribute('aria-label', h <= 0 ? 'Close binder' : 'Previous page');
+    }
+    // The art of the pages next on the way, ahead of the turn.
+    var warm = {};
+    function ahead() {
+      [at + 1, heading() + 1, heading()].forEach(function (i) {
+        var pg = pages[i];
+        if (!pg) return;
+        for (var n = 0; n < 9; n++) {
+          var q = pocketOf(pg.pockets[n]);
+          if (q && q.image && !has(warm, q.image)) { warm[q.image] = 1; new Image().src = q.image; }
+        }
+      });
     }
 
     // Everything at rest for `shut`: closed, the cover lies on the page and the spread slides so the
@@ -303,8 +415,7 @@
       if (shut) { page.setAttribute('inert', ''); page.setAttribute('aria-hidden', 'true'); }
       else { page.removeAttribute('inert'); page.removeAttribute('aria-hidden'); }
       flip.classList.toggle('bp-off', shut);
-      prev.disabled = shut;
-      prev.setAttribute('aria-label', at === 0 ? 'Close binder' : 'Previous page');
+      label();
       if (shut) fit();
     }
     // One line on the cover, like the app: a long name shrinks to 80%, then ends in an ellipsis.
@@ -317,7 +428,7 @@
     }
     function settled() {
       busy = false;
-      if (stale) { stale = false; draw(null); }
+      pump();
     }
     // Reduce Motion: a cross-fade, no swing.
     function fade(swap, done) {
@@ -410,24 +521,191 @@
       if (nudge) { nudge.cancel(); nudge = null; }
     }
 
-    function turn(step) {
-      if (busy) return;
-      if (shut) { if (step > 0) openBook(); return; }
-      var to = at + step;
-      if (to < 0) { closeBook(); return; }
-      if (to >= pages.length) return;
-      at = to;
-      draw(step > 0 ? 'r' : 'l');
+    // ---------- turning a page ----------
+    // A turn from `at` one page in `dir`. Its leaf, the page it lands on and (going back) the page
+    // that will lie on the left are built and their pictures decoded first; then they go in, all
+    // in one frame. drag: the finger moves it (T.t); otherwise it runs for `ms`.
+    function startTurn(dir, ms, drag) {
+      var T = { dir: dir, from: at, to: at + dir, t: dir > 0 ? 0 : 1, drag: !!drag, ready: false, anims: null, end: null, raf: 0 };
+      now = T;
+      spread.classList.add('bp-turning');
+      if (!motion || calm()) {
+        // Reduce Motion (or no Web Animations): straight to where the taps are heading, one fade.
+        var dest = aim !== null ? Math.max(0, aim) : T.to;
+        T.to = dest;
+        var swap = function () { at = dest; draw(); };
+        var done = function () { now = null; pump(); };
+        if (!motion) { swap(); done(); } else fade(swap, done);
+        return T;
+      }
+      T.leaf = leafOf(dir > 0 ? T.from : T.to, T.t);
+      T.page = livePage(T.to); // forward: uncovered at once; back: swapped in when the leaf lies flat on it
+      T.under = dir < 0 && T.to > 0 ? leafOf(T.to - 1, 1) : null;
+      ready([T.leaf, T.page, T.under]).then(function () {
+        if (now !== T) return;
+        var binder = el('.bp-binder'), live = el('.bp-page');
+        if (dir > 0) {
+          // the page you were on lifts; the next one is already under it
+          T.old = live;
+          binder.replaceChild(T.page, live);
+        } else {
+          // the page on the left comes back over; the one before it is under it
+          if (leftEl) binder.removeChild(leftEl);
+          leftEl = T.under;
+          if (leftEl) binder.insertBefore(leftEl, el('.bp-unc'));
+          covered();
+        }
+        binder.insertBefore(T.leaf, el('.bp-cast'));
+        T.ready = true;
+        if (!T.drag) play(T, dir > 0 ? 1 : 0, ms, EASE);
+        else if (T.end !== null) release(T);
+        else paint(T);
+      });
+      return T;
     }
-    prev.addEventListener('click', function () { turn(-1); });
-    next.addEventListener('click', function () { turn(1); });
+    function paint(T) {
+      poseLeaf(T.leaf, T.t);
+      el('.bp-unc').style.opacity = (0.35 * Math.sin(Math.PI * T.t)).toFixed(3);
+    }
+    // The leaf from where it is to `to` (0 or 1), the faces swapping where it's edge-on, the page
+    // under it in its shadow. Keyframes are laid along the turn, so the ease moves them all as one.
+    function play(T, to, ms, easing) {
+      var from = T.t, r = rest(w);
+      if (from === to) { land(T); return; }
+      var n = Math.max(2, Math.ceil(Math.abs(to - from) * 24)), turnF = [], shadeF = [];
+      for (var k = 0; k <= n; k++) {
+        var u = k / n, t = from + (to - from) * u;
+        turnF.push({ transform: poseAt(r, t), offset: u });
+        shadeF.push({ opacity: 0.35 * Math.sin(Math.PI * t), offset: u });
+      }
+      var a = frontUp(r, from), b = frontUp(r, to), at90 = (90 / r.deg - from) / (to - from);
+      var faceF = function (o0, o1) {
+        return o0 === o1 ? [{ opacity: o0 }, { opacity: o0 }] :
+          [{ opacity: o0, offset: 0 }, { opacity: o0, offset: at90 }, { opacity: o1, offset: at90 }, { opacity: o1, offset: 1 }];
+      };
+      var opt = { duration: ms, easing: easing, fill: 'forwards' };
+      T.anims = [
+        T.leaf.animate(turnF, opt),
+        T.leaf.firstChild.animate(faceF(a, b), opt),
+        T.leaf.lastChild.animate(faceF(1 - a, 1 - b), opt),
+        el('.bp-unc').animate(shadeF, opt)
+      ];
+      T.anims[0].onfinish = function () {
+        T.t = to;
+        paint(T);
+        T.anims.forEach(function (x) { x.cancel(); });
+        T.anims = null;
+        land(T);
+      };
+    }
+    // The leaf is down: on the left (t 1) or back on the right (t 0). Whatever it covers goes.
+    function land(T) {
+      var binder = el('.bp-binder'), onLeft = T.t === 1;
+      if (T.dir > 0) {
+        if (onLeft) { if (leftEl) binder.removeChild(leftEl); leftEl = T.leaf; at = T.to; }
+        else { binder.replaceChild(T.old, T.page); binder.removeChild(T.leaf); }
+      } else if (!onLeft) {
+        binder.replaceChild(T.page, el('.bp-page'));
+        binder.removeChild(T.leaf);
+        at = T.to;
+      } else {
+        if (leftEl) binder.removeChild(leftEl);
+        leftEl = T.leaf;
+      }
+      covered();
+      now = null;
+      pump();
+    }
+    // After every landing: on toward the aim, a page at a time, quicker while 2+ are left; ‹ queued
+    // past page 1 closes the binder. Nothing left: at rest.
+    function pump() {
+      if (busy || now) return;
+      if (aim !== null && !shut && aim !== at) {
+        if (aim < 0 && at === 0) { aim = null; closeBook(); return; }
+        startTurn(aim > at ? 1 : -1, Math.abs(aim - at) >= 2 ? TURN_FAST : TURN_RUN, false);
+        return;
+      }
+      aim = null;
+      spread.classList.remove('bp-turning');
+      if (stale) { stale = false; draw(); } else { label(); ahead(); }
+    }
 
-    // swipe the page left or right (left on the cover opens it); a swipe never also opens a card
-    var sx = 0, sy = 0, swiped = 0;
-    spread.addEventListener('touchstart', function (e) { var p = e.touches[0]; sx = p.clientX; sy = p.clientY; stopNudge(); }, { passive: true });
+    // An arrow, a key or a swipe: one page on from where the binder is already heading. Idle, it
+    // turns now at the full pace; mid-turn it only moves the aim, and pump() picks it up.
+    function step(dir) {
+      if (shut) { if (dir > 0 && !busy) openBook(); return; }
+      if (now && now.drag) return; // a drag's turn may still spring back: drop the tap, as the app does
+      var head = heading(), to = Math.max(-1, Math.min(last, head + dir));
+      if (to === head) return;
+      var lone = !busy && !now && aim === null;
+      aim = to;
+      label();
+      ahead();
+      if (!lone) return;
+      if (to < 0) { aim = null; closeBook(); return; }
+      startTurn(dir, TURN_MS, false);
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+
+    // A finger on the page (round 3, the app's Pan): past 10 px sideways (before 14 up or down) it
+    // takes the page under it, left = forward, right = back, and the page follows the finger.
+    // Anything else, the cover included, is a swipe read when the finger lifts (left on the cover
+    // opens it, right on page 1 closes it). A swipe or drag never also opens a card.
+    var touch = null, swiped = 0;
+    function clamp01(x) { return Math.min(1, Math.max(0, x)); }
+    function release(T) {
+      T.end = T.end === null ? (T.t > 0.5 ? 1 : 0) : T.end;
+      if (!T.ready) return; // it goes once its leaf is in
+      if (T.raf) { cancelAnimationFrame(T.raf); T.raf = 0; }
+      play(T, T.end, Math.max(140, TURN_MS * Math.abs(T.end - T.t)), OUT);
+    }
+    function letGo(tc, v) {
+      var T = tc.T, progress = T.dir > 0 ? T.t : 1 - T.t, fling = T.dir > 0 ? -v : v;
+      var landed = Math.abs(v) > 500 ? fling > 0 : progress > 0.45;
+      T.end = landed === (T.dir > 0) ? 1 : 0;
+      release(T);
+    }
+    spread.addEventListener('touchstart', function (e) {
+      stopNudge();
+      if (touch && touch.T) { letGo(touch, 0); touch = null; return; } // a second finger: let the page go
+      var p = e.touches[0];
+      touch = { x: p.clientX, y: p.clientY, lx: p.clientX, lt: e.timeStamp, px: p.clientX, pt: e.timeStamp, mode: null, T: null };
+    }, { passive: true });
+    spread.addEventListener('touchmove', function (e) {
+      if (!touch || touch.mode === 'no') return;
+      var p = e.touches[0], dx = p.clientX - touch.x, dy = p.clientY - touch.y;
+      touch.px = touch.lx; touch.pt = touch.lt; touch.lx = p.clientX; touch.lt = e.timeStamp;
+      if (!touch.mode) {
+        if (Math.abs(dy) > 14 && Math.abs(dy) >= Math.abs(dx)) { touch.mode = 'no'; return; }
+        if (Math.abs(dx) <= 10) return;
+        var dir = dx < 0 ? 1 : -1;
+        if (shut || busy || now || aim !== null || !motion || calm() || at + dir < 0 || at + dir > last) { touch.mode = 'no'; return; }
+        touch.mode = 'drag';
+        touch.T = startTurn(dir, 0, true);
+      }
+      var T = touch.T, q = clamp01((T.dir > 0 ? -dx : dx) / (w * 1.15));
+      T.t = T.dir > 0 ? q : 1 - q;
+      if (T.ready && !T.raf) T.raf = requestAnimationFrame(function () { T.raf = 0; if (!T.anims && T.end === null) paint(T); });
+    }, { passive: true });
     spread.addEventListener('touchend', function (e) {
-      var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = Date.now(); turn(dx < 0 ? 1 : -1); }
+      var tc = touch, p = e.changedTouches[0];
+      touch = null;
+      if (!tc) return;
+      if (tc.T) {
+        swiped = Date.now();
+        var dt = tc.lt - tc.pt, fresh = e.timeStamp - tc.lt < 100;
+        letGo(tc, dt > 0 && fresh ? (tc.lx - tc.px) / dt * 1000 : 0);
+        return;
+      }
+      var dx = p.clientX - tc.x, dy = p.clientY - tc.y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = Date.now(); step(dx < 0 ? 1 : -1); }
+    }, { passive: true });
+    // An in-app browser taking the gesture over: the page settles by how far it got.
+    spread.addEventListener('touchcancel', function () {
+      var tc = touch;
+      touch = null;
+      if (tc && tc.T) letGo(tc, 0);
     }, { passive: true });
 
     // ---------- a card, big ----------
@@ -468,6 +746,7 @@
     spread.addEventListener('click', function (e) {
       if (Date.now() - swiped < 400) return;
       if (e.target.closest && e.target.closest('.bp-leaf')) { openBook(); return; }
+      if (now) return; // a page is turning: no card opens under it
       var btn = e.target.closest && e.target.closest('button.bp-pk');
       if (!btn) return;
       var p = pocketOf(pages[at].pockets[+btn.getAttribute('data-i')]);
@@ -477,19 +756,19 @@
       if (lb && !lb.hidden) { if (e.key === 'Escape') close(); return; }
       if (e.altKey || e.metaKey || e.ctrlKey) return;
       stopNudge();
-      if (e.key === 'ArrowRight') turn(1);
-      else if (e.key === 'ArrowLeft') turn(-1);
+      if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
     });
 
     w = width();
-    draw(null);
+    draw();
     window.addEventListener('resize', function () {
       fitTitle();
       var n = width();
       if (Math.abs(n - w) <= 2) return;
       w = n;
       stopNudge();
-      if (busy) stale = true; else draw(null);
+      if (busy || now) stale = true; else draw();
     });
     if (motion && !calm()) nudgeTimer = setTimeout(function () {
       if (!shut || busy) return;

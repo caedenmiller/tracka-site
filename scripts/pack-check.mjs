@@ -34,6 +34,9 @@
 //      off a binder route; X (12-02) a binder answers 200, and /@handle/slug forwards to /b/ keeping its query and hash;
 //      Y (12-03) a link opens on the closed cover (colour, logo, name), a tap, Enter or a swipe left opens it to page 1
 //      (one web_binder_opened), ‹ on page 1 closes it, the cover's shape stands in while it loads, Reduce Motion fades
+//      Z (12-03) pages turn like the app's: a leaf on the spine, 520 ms on its ease, landing on the left; back the same
+//      way; taps made mid-turn queue and land where they point; ‹ queued past page 1 closes; a finger drags the page
+//      and a slow let-go springs back, a long or quick one turns; Reduce Motion fades; nothing left moving at rest
 // Needs Playwright with Chromium and WebKit. Run it from a folder where
 // `playwright` is installed (it is loaded from the current folder):
 //   node ~/projects/tracka-site-pack/scripts/pack-check.mjs
@@ -690,6 +693,8 @@ try {
     const isOpen = p => p.waitForFunction(() => { const l = document.querySelector('.bp-leaf'); return l && getComputedStyle(l).display === 'none' && !document.querySelector('.bp-flip.bp-off') && !document.getAnimations().some(a => a.playState === 'running'); }, null, { timeout: 3000 }).then(() => true, () => false);
     const isShut = p => p.waitForFunction(() => { const l = document.querySelector('.bp-leaf'); return l && getComputedStyle(l).display !== 'none' && document.querySelector('.bp-flip.bp-off') && !document.getAnimations().some(a => a.playState === 'running'); }, null, { timeout: 3000 }).then(() => true, () => false);
     const openUp = async p => { await p.click('.bp-leaf'); return isOpen(p); };
+    // no page turning, nothing moving (binder.js marks the spread bp-turning while a turn or a queue runs)
+    const still = p => p.waitForFunction(() => !document.querySelector('.bp-turning') && !document.getAnimations().some(a => a.playState === 'running'), null, { timeout: 5000 }).then(() => true, () => false);
 
     { // P: a custom binder renders, flips, swipes, keys, opens a card
       const { b, p, events } = await open(chromium, IOS, binder(watch));
@@ -712,6 +717,7 @@ try {
       const c1 = await count(p);
       await p.click('.bp-next');
       const c2 = await count(p);
+      await still(p);
       check('P  binder: the flipper goes 1 / 3 to 2 / 3, empty pockets stay sleeves', c1 === '1 / 3' && c2 === '2 / 3' && (await p.$$('.bp-pk img')).length === 7, c1 + ' → ' + c2);
       await swipe(p, -120);
       const c3 = await count(p);
@@ -954,6 +960,166 @@ try {
       const kinds = await p.evaluate(() => document.getAnimations().map(a => Object.keys(a.effect.getKeyframes()[0]).filter(k => k === 'transform' || k === 'opacity').join('+') + '@' + (a.effect.target.className || '')));
       check('Y  Reduce Motion: a fade of the stage, nothing turns', kinds.length === 1 && /^opacity@bp-stage/.test(kinds[0]), kinds.join(' '));
       check('Y  Reduce Motion: it opens', await isOpen(p) && (await count(p)) === '1 / 3');
+      await b.close();
+    }
+    // Z (12-03): page turns, like the app's (app/binder/[id].tsx BinderFrame, binder-art.tsx Leaf)
+    const IMGS = ['9', '7', '1']; // the cards on each of the eevee fixture's pages
+    const rest = p => p.evaluate(() => {
+      const pl = document.querySelectorAll('.bp-pl');
+      return {
+        count: document.querySelector('.bp-count').textContent, pages: document.querySelectorAll('.bp-page').length,
+        imgs: String(document.querySelectorAll('.bp-page .bp-pk img').length), leaves: pl.length, anims: document.getAnimations().length,
+        left: pl[0] ? { t: pl[0].style.transform, back: pl[0].lastChild.style.opacity, front: pl[0].firstChild.style.opacity, pe: getComputedStyle(pl[0]).pointerEvents } : null,
+        shut: !!document.querySelector('.bp-flip.bp-off'), next: document.querySelector('.bp-next').disabled
+      };
+    });
+    // sane at rest: one live page, its cards the page the count says, a page lying left past page 1, nothing animating
+    const sane = st => {
+      const i = +st.count.split(' / ')[0] - 1;
+      return st.pages === 1 && st.imgs === IMGS[i] && st.anims === 0 && st.leaves === (st.shut || i === 0 ? 0 : 1);
+    };
+    const leafTurn = p => p.waitForFunction(() => document.getAnimations().find(a => a.effect.target.classList.contains('bp-pl') && a.playState === 'running'), null, { timeout: 3000 })
+      .then(() => p.evaluate(() => {
+        const a = document.getAnimations().find(a => a.effect.target.classList.contains('bp-pl')), k = a.effect.getKeyframes(), tm = a.effect.getTiming();
+        return { ms: tm.duration, ease: tm.easing, from: k[0].transform, to: k[k.length - 1].transform, count: document.querySelector('.bp-count').textContent,
+          under: document.querySelectorAll('.bp-page .bp-pk img').length, live: document.querySelectorAll('.bp-page').length };
+      }), () => null);
+    const deg = tf => +((/rotateY\((-?[\d.]+)deg\)/.exec(tf || '') || [])[1]);
+    const touchAt = (p, steps, wait) => p.evaluate(async ([steps, wait]) => {
+      const el = document.querySelector('#bp-spread'), r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      const t = cx => new Touch({ identifier: 7, target: el, clientX: cx, clientY: y });
+      const pause = ms => new Promise(res => setTimeout(res, ms));
+      el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [t(x)], changedTouches: [t(x)] }));
+      for (const dx of steps) { await pause(16); el.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, touches: [t(x + dx)], changedTouches: [t(x + dx)] })); }
+      await pause(wait);
+      const pl = document.querySelector('.bp-pl');
+      const mid = { angle: pl && pl.style.transform, running: document.getAnimations().filter(a => a.playState === 'running').length, count: document.querySelector('.bp-count').textContent };
+      const end = steps[steps.length - 1];
+      el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [t(x + end)] }));
+      return mid;
+    }, [steps, wait]);
+
+    { // Z: arrows, queued taps, the cover, analytics (Chromium)
+      const { b, p, events } = await open(chromium, IOS, binder());
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      await p.waitForTimeout(2600); // past the cover's nudge
+      await openUp(p);
+      // every picture on a leaf is in before the leaf shows
+      await p.evaluate(() => {
+        window.__bare = 0;
+        new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains('bp-pl')) for (const i of n.querySelectorAll('img')) if (!i.complete || !i.naturalWidth) window.__bare++; })
+          .observe(document.querySelector('#bp-spread'), { childList: true, subtree: true });
+      });
+      await p.click('.bp-next');
+      const fw = await leafTurn(p);
+      check('Z  › turns the page as a leaf on the spine: 520 ms on the app\'s ease, from flat to lying left', fw && fw.ms === 520 && /0\.65, 0, 0\.35, 1/.test(fw.ease) && deg(fw.from) === 0 && deg(fw.to) < -90 && deg(fw.to) > -110, JSON.stringify(fw));
+      check('Z  mid-turn: the count already says 2 / 3, page 2 is under the leaf, one live page', fw && fw.count === '2 / 3' && fw.under === 7 && fw.live === 1, JSON.stringify(fw));
+      await still(p);
+      let st = await rest(p);
+      check('Z  › lands on 2 / 3: page 2 live, page 1 lying left (its back up, never touchable), nothing moving', sane(st) && st.count === '2 / 3' && st.left && st.left.back === '1' && st.left.front === '0' && st.left.pe === 'none' && deg(st.left.t) < -90, JSON.stringify(st));
+      check('Z  no leaf showed a pocket without its picture', await p.evaluate(() => window.__bare === 0), String(await p.evaluate(() => window.__bare)));
+      await p.click('.bp-prev');
+      const bk = await leafTurn(p);
+      check('Z  ‹ turns it back the same way: from lying left to flat, 520 ms', bk && bk.ms === 520 && deg(bk.from) < -90 && deg(bk.to) === 0 && bk.count === '1 / 3', JSON.stringify(bk));
+      await still(p);
+      st = await rest(p);
+      check('Z  ‹ lands on 1 / 3: no page on the left, the cover\'s inside shows, ‹ says Close binder', sane(st) && st.count === '1 / 3' && await p.evaluate(() => document.querySelector('.bp-sl').lastChild.style.visibility === '') && (await p.getAttribute('.bp-prev', 'aria-label')) === 'Close binder', JSON.stringify(st));
+      // three quick taps: they queue and land on the last page, not one or two
+      const t0 = Date.now();
+      await p.evaluate(() => { const n = document.querySelector('.bp-next'); n.click(); n.click(); n.click(); });
+      const label = await count(p);
+      await still(p);
+      st = await rest(p);
+      check('Z  three quick › taps: the count says 3 / 3 at once and the binder lands there, › off', label === '3 / 3' && sane(st) && st.count === '3 / 3' && st.next, label + ' ' + JSON.stringify(st));
+      check('Z  the queued page turns quicker (both pages in well under two full turns)', Date.now() - t0 < 1000, (Date.now() - t0) + ' ms');
+      // a tap back mid-turn: the turn in flight lands, then it turns back
+      await p.evaluate(() => { document.querySelector('.bp-prev').click(); });
+      await leafTurn(p);
+      await p.evaluate(() => { document.querySelector('.bp-next').click(); });
+      await still(p);
+      st = await rest(p);
+      check('Z  ‹ then › mid-turn: back on 3 / 3, whole', sane(st) && st.count === '3 / 3', JSON.stringify(st));
+      // rage taps, then rest: always a whole page, the count true to it
+      await p.evaluate(async () => {
+        const seq = 'nppnnpnpppnnnpn', pause = ms => new Promise(r => setTimeout(r, ms));
+        for (const c of seq) { document.querySelector(c === 'n' ? '.bp-next' : '.bp-prev').click(); await pause(35); }
+      });
+      await still(p);
+      st = await rest(p);
+      check('Z  fifteen rage taps (one queued ‹ past page 1 among them): lands whole, open or shut, the count true to the page, nothing left moving', sane(st), JSON.stringify(st));
+      // ‹ queued past page 1 closes the binder onto its cover
+      if (st.shut) await openUp(p);
+      if ((await count(p)) === '1 / 3') { await p.click('.bp-next'); await still(p); }
+      await p.evaluate(() => { const v = document.querySelector('.bp-prev'); for (let i = 0; i < 4; i++) v.click(); });
+      check('Z  ‹ tapped past page 1 mid-turn: the binder closes onto its cover', await isShut(p) && sane(await rest(p)), JSON.stringify(await rest(p)));
+      // › during the cover's opening: it opens, then turns to page 2
+      await p.click('.bp-leaf');
+      await p.waitForTimeout(120);
+      await p.evaluate(() => document.querySelector('.bp-next').click());
+      await still(p);
+      st = await rest(p);
+      check('Z  › while the cover is opening: it lands on 2 / 3', sane(st) && st.count === '2 / 3', JSON.stringify(st));
+      await p.click('.bp-prev'); await still(p);
+      await p.click('.bp-prev');
+      check('Z  ‹ on page 1 still closes the cover after turns', await isShut(p));
+      await p.keyboard.press('ArrowRight');
+      check('Z  → still opens it', await isOpen(p) && (await count(p)) === '1 / 3');
+      check('Z  turns send nothing new: one web_binder_view, one web_binder_opened, no other binder event',
+        events.filter(e => e.event === 'web_binder_view').length === 1 && events.filter(e => e.event === 'web_binder_opened').length === 1 && !events.some(e => /binder|turn|page_/.test(e.event) && !/^web_binder_(view|opened)$/.test(e.event)),
+        [...new Set(events.map(e => e.event))].join(' '));
+      await b.close();
+    }
+    for (const engine of [chromium, webkit]) { // Z: a finger drags the page
+      const name = engine === webkit ? 'WebKit' : 'Chromium';
+      const { b, p } = await open(engine, IOS, binder());
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      await p.waitForTimeout(2600);
+      await openUp(p);
+      if (engine === webkit) {
+        await p.tap('.bp-next');
+        const fw = await leafTurn(p);
+        check('Z  WebKit: › plays the leaf turn and lands on 2 / 3', fw && fw.ms === 520 && await still(p) && sane(await rest(p)) && (await count(p)) === '2 / 3', JSON.stringify(fw));
+        await p.tap('.bp-prev');
+        check('Z  WebKit: ‹ turns back to 1 / 3', !!(await leafTurn(p)) && await still(p) && sane(await rest(p)) && (await count(p)) === '1 / 3');
+      }
+      const canTouch = await p.evaluate(() => { try { new Touch({ identifier: 1, target: document.body, clientX: 0, clientY: 0 }); return true; } catch { return false; } });
+      if (!canTouch) { console.log('NOTE  ' + name + ': no Touch constructor here, drag checks run in Chromium only'); await b.close(); continue; }
+      let mid = await touchAt(p, [-12, -30, -50, -70], 160);
+      check('Z  ' + name + ': a finger dragging left lifts the page with it, nothing playing on its own, count still 1 / 3', deg(mid.angle) < -5 && deg(mid.angle) > -60 && mid.running === 0 && mid.count === '1 / 3', JSON.stringify(mid));
+      await still(p);
+      let st = await rest(p);
+      check('Z  ' + name + ': a slow let-go short of the middle springs back to 1 / 3', sane(st) && st.count === '1 / 3', JSON.stringify(st));
+      mid = await touchAt(p, [-20, -60, -120, -180, -240, -280], 160);
+      await still(p);
+      st = await rest(p);
+      check('Z  ' + name + ': a long drag left turns to 2 / 3', deg(mid.angle) < -60 && sane(st) && st.count === '2 / 3', JSON.stringify(mid) + ' ' + JSON.stringify(st));
+      mid = await touchAt(p, [20, 60, 120, 180, 240, 280], 160);
+      await still(p);
+      st = await rest(p);
+      check('Z  ' + name + ': a long drag right turns back to 1 / 3', sane(st) && st.count === '1 / 3', JSON.stringify(mid) + ' ' + JSON.stringify(st));
+      await touchAt(p, [-12, -24, -36], 0);
+      await still(p);
+      st = await rest(p);
+      check('Z  ' + name + ': a quick flick left turns the page, short as it is', sane(st) && st.count === '2 / 3', JSON.stringify(st));
+      await p.waitForTimeout(450);
+      check('Z  ' + name + ': a drag never opens a card', !(await p.$('.bp-lb.on')));
+      await b.close();
+    }
+    { // Z: Reduce Motion: a fade, nothing turns, straight to where the taps point
+      const { b, p } = await open(chromium, IOS, binder());
+      await p.emulateMedia({ reducedMotion: 'reduce' });
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      await openUp(p);
+      await p.click('.bp-next');
+      const kinds = await p.evaluate(() => document.getAnimations().map(a => Object.keys(a.effect.getKeyframes()[0]).filter(k => k === 'transform' || k === 'opacity').join('+') + '@' + (a.effect.target.className || '')));
+      check('Z  Reduce Motion: › is a fade of the stage, nothing turns', kinds.length === 1 && /^opacity@bp-stage/.test(kinds[0]) && !(await p.$('.bp-pl')), kinds.join(' '));
+      await p.evaluate(() => document.querySelector('.bp-next').click());
+      await still(p);
+      const st = await rest(p);
+      check('Z  Reduce Motion: lands whole on 3 / 3', sane(st) && st.count === '3 / 3', JSON.stringify(st));
       await b.close();
     }
   }
