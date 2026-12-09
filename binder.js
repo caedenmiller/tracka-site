@@ -27,9 +27,13 @@
    width x 1.15 of travel is a whole turn) and on release a fling (500 px/s) decides, else past
    45%, finishing on an ease-out in what's left of 520 (at least 140). Taps made mid-turn queue,
    like the app's aim (lib/binder-page-queue): the turn in flight lands, then the next goes,
-   240 ms while 2+ are left and 340 for the last; ‹ queued past page 1 closes the binder. The
-   count shows where the taps are heading. Every leaf is built and its pictures decoded before it
-   shows, so no pocket fills in mid-turn. Reduce Motion: a fade straight to where you're going. */
+   240 ms while 2+ are left and 340 for the last; ‹ queued past page 1 closes the binder. A swipe
+   made while a page turns or lands queues the same way. The count shows where the taps are
+   heading. Every leaf is built and its pictures decoded before it shows, so no pocket fills in
+   mid-turn. Reduce Motion: a fade straight to where you're going.
+   The pager (12-08, his phone test): one row as wide as the binder, bare ‹ and › at its edges and
+   `1 / 2 · Happiny` between them, the name in the second ink, cut with an ellipsis if it's long.
+   The header's page count is the pages shown, as the pager's is. */
 (function () {
   if (!/^\/b\/(index\.html)?$/.test(location.pathname)) return;
   function param(k) {
@@ -196,9 +200,12 @@
     var pages = (Array.isArray(data.pages) ? data.pages : []).filter(function (p) { return p && Array.isArray(p.pockets); });
     if (!pages.length) pages = [{ pockets: [] }];
 
-    var cards = num(b.cards) || 0, total = num(b.total), pageCount = num(b.pageCount), hearts = num(b.hearts), value = num(b.value);
+    var cards = num(b.cards) || 0, total = num(b.total), hearts = num(b.hearts), value = num(b.value);
     var stat = [kind === 'master' && total != null ? count(cards) + '/' + count(total) + ' cards' : count(cards) + (cards === 1 ? ' card' : ' cards')];
-    if (pageCount != null) stat.push(count(pageCount) + (pageCount === 1 ? ' page' : ' pages'));
+    // The pages shown, as the pager counts them (12-08). The server's binder.pageCount is the whole
+    // binder's, empty pages and all, but it sends only the pages holding a card of theirs, so a
+    // Pokémon binder said "7 pages" over a pager of 1 / 2.
+    stat.push(count(pages.length) + (pages.length === 1 ? ' page' : ' pages'));
     if (hearts && hearts > 0) stat.push('♥ ' + count(hearts));
     if (value != null) stat.push(money(value, false));
 
@@ -217,7 +224,7 @@
         '<div class="bp-stage"><div class="bp-spread" id="bp-spread"></div></div>' +
         '<nav class="bp-flip bp-off" aria-label="Pages">' +
           '<button type="button" class="bp-prev" aria-label="Previous page">' + svg('M15 18l-6-6 6-6') + '</button>' +
-          '<span class="bp-count" aria-live="polite"></span>' +
+          '<span class="bp-count" aria-hidden="true"></span><span class="bp-sr" aria-live="polite"></span>' +
           '<button type="button" class="bp-next" aria-label="Next page">' + svg('M9 18l6-6-6-6') + '</button>' +
         '</nav>' +
       '</main>' + bar(code));
@@ -235,7 +242,7 @@
     fitTitle();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
     var stage = root.querySelector('.bp-stage'), spread = root.querySelector('#bp-spread');
-    var flip = root.querySelector('.bp-flip'), countEl = root.querySelector('.bp-count');
+    var flip = root.querySelector('.bp-flip'), countEl = root.querySelector('.bp-count'), srEl = root.querySelector('.bp-sr');
     var prev = root.querySelector('.bp-prev'), next = root.querySelector('.bp-next');
     var logo = url(b.logo);
     // shut: the binder is closed on its cover (how every link opens, 12-03). busy: the cover is moving.
@@ -341,6 +348,9 @@
       var hinge = w * 0.012, round = w * 0.075;
       spread.style.width = px(bx.width);
       spread.style.height = px(bx.height);
+      // the pager: one row as wide as the binder, under it (open, right of the cover's sliver)
+      flip.style.width = px(w);
+      flip.style.transform = 'translateX(' + px((sw + gap) / 2) + ')';
       spread.innerHTML =
         // the open front cover lying left of the page (board 6A's sliver)
         '<div class="bp-sl" style="left:0;top:0;width:' + px(sw) + ';height:' + px(bx.height) + '">' +
@@ -380,12 +390,22 @@
     // round the page's rounder corners, as a real binder's does).
     function covered() { el('.bp-sl').lastChild.style.visibility = leftEl ? 'hidden' : ''; }
 
-    // The count and arrows follow where the taps are taking the binder, like the app's label.
-    function heading() { return aim !== null ? aim : now && !now.drag ? now.to : at; }
+    // The count and arrows follow where the taps are taking the binder, like the app's label. A
+    // dragged page heads nowhere new while the finger holds it; once let go, where it will land.
+    function heading() {
+      if (aim !== null) return aim;
+      if (!now) return at;
+      if (!now.drag) return now.to;
+      return now.end !== null && (now.end === 1) === (now.dir > 0) ? now.to : at;
+    }
     function label() {
       var h = shut ? 0 : heading(), i = Math.max(0, h);
       var pageName = str(pages[i].name, 40);
-      countEl.textContent = (i + 1) + ' / ' + pages.length + (pageName ? ' · ' + pageName : '');
+      // `1 / 2` in the ink, ` · Happiny` in the second ink; a screen reader hears "Page 1 of 2, Happiny"
+      var shown = (i + 1) + ' / ' + pages.length + (pageName ? '<span class="bp-pn"> · ' + esc(pageName) + '</span>' : '');
+      var said = 'Page ' + (i + 1) + ' of ' + pages.length + (pageName ? ', ' + pageName : '');
+      if (countEl.innerHTML !== shown) countEl.innerHTML = shown;
+      if (srEl.textContent !== said) srEl.textContent = said; // set only on a change, so it's said once
       next.disabled = h >= last;
       prev.disabled = shut;
       prev.setAttribute('aria-label', h <= 0 ? 'Close binder' : 'Previous page');
@@ -634,7 +654,9 @@
     // turns now at the full pace; mid-turn it only moves the aim, and pump() picks it up.
     function step(dir) {
       if (shut) { if (dir > 0 && !busy) openBook(); return; }
-      if (now && now.drag) return; // a drag's turn may still spring back: drop the tap, as the app does
+      // A page still under the finger may yet spring back: drop the tap, as the app does. Let go,
+      // its landing is known, so the tap queues after it like any other (12-08: it was dropped too).
+      if (now && now.drag && now.end === null) return;
       var head = heading(), to = Math.max(-1, Math.min(last, head + dir));
       if (to === head) return;
       var lone = !busy && !now && aim === null;
@@ -648,14 +670,21 @@
     prev.addEventListener('click', function () { step(-1); });
     next.addEventListener('click', function () { step(1); });
 
-    // A finger on the page (round 3, the app's Pan): past 10 px sideways (before 14 up or down) it
-    // takes the page under it, left = forward, right = back, and the page follows the finger.
-    // Anything else, the cover included, is a swipe read when the finger lifts (left on the cover
-    // opens it, right on page 1 closes it). A swipe or drag never also opens a card.
+    // A finger on the binder or the column beside it (round 3, the app's Pan): past 10 px sideways
+    // (before 14 up or down) it takes the page under it, left = forward, right = back, and the page
+    // follows the finger; the page then never scrolls under it. Anything else, the cover included,
+    // is a swipe read when the finger lifts, a long one or a quick flick (left on the cover opens it,
+    // right on page 1 closes it). A swipe while a page is still turning queues, like a tap. A swipe
+    // or drag never also opens a card.
+    // The finger's moves are heard on the element it first touched, not on the stage (12-08): a
+    // turn takes the page you're on out of the binder, and a touch stays with the element it began
+    // on even once that is out of the page, so the stage heard no more of it. The page hung half
+    // turned until the next touch let it go, and that touch did nothing else.
     var touch = null, swiped = 0;
     function clamp01(x) { return Math.min(1, Math.max(0, x)); }
     function release(T) {
       T.end = T.end === null ? (T.t > 0.5 ? 1 : 0) : T.end;
+      label();
       if (!T.ready) return; // it goes once its leaf is in
       if (T.raf) { cancelAnimationFrame(T.raf); T.raf = 0; }
       play(T, T.end, Math.max(140, TURN_MS * Math.abs(T.end - T.t)), OUT);
@@ -666,47 +695,88 @@
       T.end = landed === (T.dir > 0) ? 1 : 0;
       release(T);
     }
-    spread.addEventListener('touchstart', function (e) {
-      stopNudge();
-      if (touch && touch.T) { letGo(touch, 0); touch = null; return; } // a second finger: let the page go
-      var p = e.touches[0];
-      touch = { x: p.clientX, y: p.clientY, lx: p.clientX, lt: e.timeStamp, px: p.clientX, pt: e.timeStamp, mode: null, T: null };
-    }, { passive: true });
-    spread.addEventListener('touchmove', function (e) {
-      if (!touch || touch.mode === 'no') return;
-      var p = e.touches[0], dx = p.clientX - touch.x, dy = p.clientY - touch.y;
-      touch.px = touch.lx; touch.pt = touch.lt; touch.lx = p.clientX; touch.lt = e.timeStamp;
-      if (!touch.mode) {
-        if (Math.abs(dy) > 14 && Math.abs(dy) >= Math.abs(dx)) { touch.mode = 'no'; return; }
+    // The finger's speed in px/s over its last 100 ms, 0 when it stopped before lifting.
+    function speed(tc, t) {
+      var s = tc.trail, i = s.length - 1;
+      if (i < 1 || t - s[i][1] > 100) return 0;
+      var j = i;
+      while (j > 0 && s[i][1] - s[j - 1][1] <= 100) j--;
+      if (j === i) j = i - 1;
+      var dt = s[i][1] - s[j][1];
+      return dt > 0 ? (s[i][0] - s[j][0]) / dt * 1000 : 0;
+    }
+    function unbind(tc) {
+      tc.el.removeEventListener('touchmove', onMove);
+      tc.el.removeEventListener('touchend', onEnd);
+      tc.el.removeEventListener('touchcancel', onCancel);
+    }
+    function finger(list, id) {
+      for (var i = 0; i < list.length; i++) if (list[i].identifier === id) return list[i];
+      return null;
+    }
+    function onMove(e) {
+      var tc = touch, p = tc && finger(e.touches, tc.id);
+      if (!p) return;
+      var dx = p.clientX - tc.x, dy = p.clientY - tc.y;
+      tc.trail.push([p.clientX, e.timeStamp]);
+      if (tc.trail.length > 12) tc.trail.shift();
+      if (tc.mode === 'no') return;
+      if (!tc.mode) {
+        if (Math.abs(dy) > 14 && Math.abs(dy) >= Math.abs(dx)) { tc.mode = 'no'; return; }
         if (Math.abs(dx) <= 10) return;
         var dir = dx < 0 ? 1 : -1;
-        if (shut || busy || now || aim !== null || !motion || calm() || at + dir < 0 || at + dir > last) { touch.mode = 'no'; return; }
-        touch.mode = 'drag';
-        touch.T = startTurn(dir, 0, true);
+        if (shut || busy || now || aim !== null || !motion || calm() || at + dir < 0 || at + dir > last) { tc.mode = 'no'; return; }
+        tc.mode = 'drag';
+        tc.T = startTurn(dir, 0, true);
       }
-      var T = touch.T, q = clamp01((T.dir > 0 ? -dx : dx) / (w * 1.15));
+      if (e.cancelable) e.preventDefault(); // the page is the finger's now: no scroll or bounce under it
+      var T = tc.T, q = clamp01((T.dir > 0 ? -dx : dx) / (w * 1.15));
       T.t = T.dir > 0 ? q : 1 - q;
       if (T.ready && !T.raf) T.raf = requestAnimationFrame(function () { T.raf = 0; if (!T.anims && T.end === null) paint(T); });
-    }, { passive: true });
-    spread.addEventListener('touchend', function (e) {
-      var tc = touch, p = e.changedTouches[0];
+    }
+    function onEnd(e) {
+      var tc = touch, p = tc && finger(e.changedTouches, tc.id);
+      if (!p) return;
       touch = null;
-      if (!tc) return;
+      unbind(tc);
+      var v = speed(tc, e.timeStamp);
       if (tc.T) {
         swiped = Date.now();
-        var dt = tc.lt - tc.pt, fresh = e.timeStamp - tc.lt < 100;
-        letGo(tc, dt > 0 && fresh ? (tc.lx - tc.px) / dt * 1000 : 0);
+        letGo(tc, v);
         return;
       }
       var dx = p.clientX - tc.x, dy = p.clientY - tc.y;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = Date.now(); step(dx < 0 ? 1 : -1); }
-    }, { passive: true });
+      var flick = Math.abs(dx) > 10 && Math.abs(v) > 500 && (v < 0) === (dx < 0);
+      if ((Math.abs(dx) > 40 || flick) && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = Date.now(); step(dx < 0 ? 1 : -1); }
+    }
     // An in-app browser taking the gesture over: the page settles by how far it got.
-    spread.addEventListener('touchcancel', function () {
+    function onCancel(e) {
       var tc = touch;
+      if (!tc || (e.changedTouches.length && !finger(e.changedTouches, tc.id))) return;
       touch = null;
-      if (tc && tc.T) letGo(tc, 0);
+      unbind(tc);
+      if (tc.T) letGo(tc, 0);
+    }
+    stage.addEventListener('touchstart', function (e) {
+      stopNudge();
+      if (touch) { // a second finger (or a touch whose end never came): let the page go
+        var tc = touch;
+        touch = null;
+        unbind(tc);
+        if (tc.T) letGo(tc, 0);
+      }
+      if (e.touches.length > 1) return;
+      var p = e.changedTouches[0], tg = e.target;
+      touch = { el: tg, id: p.identifier, x: p.clientX, y: p.clientY, trail: [[p.clientX, e.timeStamp]], mode: null, T: null };
+      tg.addEventListener('touchmove', onMove, { passive: false });
+      tg.addEventListener('touchend', onEnd, { passive: true });
+      tg.addEventListener('touchcancel', onCancel, { passive: true });
     }, { passive: true });
+    // Here as well as on the finger's element: a blocking touchmove listener on the stage itself
+    // has the browser send the stage's moves as ones that can still stop a scroll.
+    stage.addEventListener('touchmove', function (e) {
+      if (touch && touch.mode === 'drag' && e.cancelable) e.preventDefault();
+    }, { passive: false });
 
     // ---------- a card, big ----------
     var lb = null, back = null;

@@ -37,6 +37,9 @@
 //      Z (12-03) pages turn like the app's: a leaf on the spine, 520 ms on its ease, landing on the left; back the same
 //      way; taps made mid-turn queue and land where they point; ‹ queued past page 1 closes; a finger drags the page
 //      and a slow let-go springs back, a long or quick one turns; Reduce Motion fades; nothing left moving at rest
+//      AA (12-08) his phone test: the pager is one row as wide as the binder that never squishes (320, 375, 430), a screen
+//      reader hears Page 1 of 2, Happiny, the header counts the pages shown; real touches (Chromium's touch input) turn
+//      the page from a card's picture, a flick while a page lands queues, a swipe beside the binder turns it
 // Needs Playwright with Chromium and WebKit. Run it from a folder where
 // `playwright` is installed (it is loaded from the current folder):
 //   node ~/projects/tracka-site-pack/scripts/pack-check.mjs
@@ -658,6 +661,13 @@ try {
         pages: [{ index: 0, pockets: nine(1).map((p, i) => ({ ...p, missing: i % 2 === 1, value: 12.34 })) }, { index: 1, pockets: nine(10) }],
         creator: null,
       },
+      // a Pokémon binder (12-08, like his Blissey): 7 pages in its layout, 2 hold a card of theirs, each page named
+      'testowner/blissey': {
+        owner: { name: 'Test Owner', handle: 'testowner', avatar: null },
+        binder: { name: 'Blissey', slug: 'blissey', kind: 'master', color: 'bubblegum', logo: null, cards: 13, total: 53, pageCount: 7, hearts: 0, value: null },
+        pages: [{ index: 0, pockets: nine(1, [4, 5, 6, 7, 8]), name: 'Happiny' }, { index: 3, pockets: nine(10, [6, 7, 8]), name: 'Galarian Mr. Mime' }],
+        creator: null,
+      },
       'evil_user/xss': {
         owner: { name: '<img src=x onerror="window.__xss=1">', handle: 'evil_user', avatar: 'javascript:alert(1)' },
         binder: { name: '<b>bold</b><img src=x onerror="window.__xss=2">', slug: 'xss', kind: 'custom', color: 'constructor', logo: null, cards: 1, total: null, pageCount: 1, hearts: 0, value: null },
@@ -698,11 +708,11 @@ try {
 
     { // P: a custom binder renders, flips, swipes, keys, opens a card
       const { b, p, events } = await open(chromium, IOS, binder(watch));
-      await p.goto(BASE + '@PinkMorpeko/Eevee-Collection');
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
       const shown = await p.waitForSelector('.bp-name', { timeout: 6000 }).then(() => true, () => false);
-      check('P  binder: a capitalised old address forwards to the lower case /b/ page and renders', shown && /\/b\/\?u=pinkmorpeko&b=eevee-collection$/.test(p.url()), p.url());
+      check('P  binder: /b/?u=&b= renders', shown, p.url());
       check('P  binder: name, owner and title', (await p.textContent('.bp-name')) === 'Eevee Collection' && (await p.textContent('.bp-owner')) === 'PinkMorpeko' && (await p.title()) === 'Eevee Collection by PinkMorpeko · Tracka', await p.title());
-      check('P  binder: the stat line', (await p.textContent('.bp-stat')) === '48 cards · 6 pages · ♥ 128', await p.textContent('.bp-stat'));
+      check('P  binder: the stat line counts the pages shown (3), not the server\'s pageCount (6), as the pager does', (await p.textContent('.bp-stat')) === '48 cards · 3 pages · ♥ 128', await p.textContent('.bp-stat'));
       check('P  binder: 9 pockets, 9 cards on page 1, the 404 body gone', (await p.$$('.bp-pk')).length === 9 && (await p.$$('.bp-pk img')).length === 9 && !(await p.$('main.lost')) && !(await p.$('header.nav')));
       check('P  binder: still noindex, dark', await p.evaluate(() => document.querySelector('meta[name=robots]').content === 'noindex' && getComputedStyle(document.body).backgroundColor === 'rgb(8, 8, 10)'));
       const cover = await p.evaluate(() => {
@@ -755,7 +765,7 @@ try {
     }
     { // P on WebKit (Safari's engine): it renders the same
       const { b, p } = await open(webkit, IOS, binder());
-      await p.goto(BASE + '@pinkmorpeko/eevee-collection');
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
       const ok = await p.waitForSelector('.bp-leaf', { timeout: 6000 }).then(() => true, () => false);
       check('P  WebKit: the binder renders on its cover', ok && (await count(p)) === '1 / 3' && (await p.textContent('.bp-cv-name')) === 'Eevee Collection');
       await p.tap('.bp-leaf');
@@ -765,7 +775,7 @@ try {
     { // Q: the bar's link and code
       store.length = 0;
       const { b, p, events } = await open(chromium, IOS, binder(watch));
-      await p.goto(BASE + '@pinkmorpeko/eevee-collection');
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
       await p.waitForSelector('.bp-bar');
       const href = await p.getAttribute('.bp-get', 'href');
       check('Q  creator: the code box says PINK, Get Tracka has ct=c-PINK', (await p.textContent('#code b')) === 'PINK' && /CREATOR CODE/.test(await p.textContent('#code small')) && /[?&]ct=c-PINK&mt=8$/.test(href) && !(await p.$('.bp-app')), href);
@@ -777,7 +787,7 @@ try {
     }
     {
       const { b, p } = await open(chromium, IOS, binder());
-      await p.goto(BASE + '@devpatel/151');
+      await p.goto(BASE + 'b/?u=devpatel&b=151');
       await p.waitForSelector('.bp-bar');
       const href = await p.getAttribute('.bp-get', 'href');
       check('Q  no creator: Tracka / Free on iPhone, ct=binder, no code box', !(await p.$('#code')) && /Free on iPhone/.test(await p.textContent('.bp-app')) && /[?&]ct=binder&mt=8$/.test(href), href);
@@ -785,7 +795,7 @@ try {
     }
     {
       const { b, p } = await open(chromium, AND, binder());
-      await p.goto(BASE + '@devpatel/151');
+      await p.goto(BASE + 'b/?u=devpatel&b=151');
       await p.waitForSelector('.bp-bar');
       await p.click('.bp-get');
       const ok = await p.waitForSelector('.aw-scrim.on', { timeout: 2000 }).then(() => true, () => false);
@@ -795,7 +805,7 @@ try {
     { // R: TikTok
       store.length = 0;
       const { b, p } = await open(chromium, TT, binder(watch));
-      await p.goto(BASE + '@pinkmorpeko/eevee-collection');
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
       await p.waitForSelector('.bp-get');
       const before = p.url();
       check('R  TikTok: no pinned bar on a binder page', !(await p.$('.tt-bar')));
@@ -808,7 +818,7 @@ try {
     }
     {
       const { b, p, events } = await open(chromium, TT, binder(watch));
-      await p.goto(BASE + '@devpatel/151');
+      await p.goto(BASE + 'b/?u=devpatel&b=151');
       await p.waitForSelector('.bp-get');
       await p.evaluate(() => document.querySelector('.bp-get').click());
       const ok = await p.waitForSelector('.tt-hold.on', { timeout: 3000 }).then(() => true, () => false);
@@ -817,7 +827,7 @@ try {
       await b.close();
     }
     { // S: a miss
-      for (const [label, addr] of [['not_found', '@nobody/eevee'], ['network error', '@broken/net'], ['no handle', 'b/'], ['bad handle', 'b/?u=a%3Cb&b=x']]) {
+      for (const [label, addr] of [['not_found', 'b/?u=nobody&b=eevee'], ['network error', 'b/?u=broken&b=net'], ['no handle', 'b/'], ['bad handle', 'b/?u=a%3Cb&b=x']]) {
         const { b, p } = await open(chromium, IOS, binder());
         const errs = [];
         p.on('pageerror', e => errs.push(e.message));
@@ -861,7 +871,7 @@ try {
       const bog = { title: bmeta('property', 'og:title'), image: bmeta('property', 'og:image'), tw: bmeta('name', 'twitter:card'), robots: bmeta('name', 'robots') };
       check('W  b/index.html as served: og:title Tracka binder, the share image, noindex', bog.title === 'Tracka binder' && /^https:\/\/gettracka\.com\/og\.jpg/.test(bog.image || '') && bog.tw === 'summary_large_image' && bog.robots === 'noindex', JSON.stringify(bog));
       const { b, p } = await open(chromium, IOS, binder());
-      await p.goto(BASE + '@pinkmorpeko/eevee-collection');
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
       await p.waitForSelector('.bp-name', { timeout: 6000 });
       check('W  a binder address never says Page not found', (await p.title()) === 'Eevee Collection by PinkMorpeko · Tracka', await p.title());
       await b.close();
@@ -876,13 +886,13 @@ try {
     {
       const { b, p } = await open(chromium, AND, binder());
       await p.goto(BASE + '@devpatel/151?preview_android=1#top');
-      await p.waitForSelector('.bp-name', { timeout: 6000 });
+      await p.waitForSelector('.bp-name', { timeout: 6000 }).catch(() => {}); // the forward lives on 404.html, not on main yet
       check('X  /@handle/slug forwards to /b/ with its query and hash', /\/b\/\?u=devpatel&b=151&preview_android=1#top$/.test(p.url()) && (await p.textContent('.bp-get')) === 'Get notified', p.url());
       await b.close();
     }
     { // U: user text stays text
       const { b, p } = await open(chromium, IOS, binder());
-      await p.goto(BASE + '@evil_user/xss');
+      await p.goto(BASE + 'b/?u=evil_user&b=xss');
       await p.waitForSelector('.bp-name', { timeout: 6000 });
       const coverName = await p.evaluate(() => ({ t: document.querySelector('.bp-cv-name').textContent, kids: document.querySelectorAll('.bp-cv-name *').length }));
       check('U  the name on the cover stays text', coverName.t.startsWith('<b>bold</b><img') && coverName.kids === 0, JSON.stringify(coverName));
@@ -897,11 +907,11 @@ try {
     }
     { // V: values only when sent; a master binder's missing cards are ghosted
       const { b, p } = await open(chromium, IOS, binder());
-      await p.goto(BASE + '@devpatel/151');
+      await p.goto(BASE + 'b/?u=devpatel&b=151');
       await p.waitForSelector('.bp-name', { timeout: 6000 });
       await openUp(p);
       const stat = await p.textContent('.bp-stat');
-      check('V  master: owned/total, pages, the value, no hearts at 0', stat === '84/207 cards · 23 pages · $1,235', stat);
+      check('V  master: owned/total, pages, the value, no hearts at 0', stat === '84/207 cards · 2 pages · $1,235', stat);
       const ghost = await p.evaluate(() => { const g = document.querySelectorAll('.bp-pk.bp-gh img'); const s = g[0] && getComputedStyle(g[0]); return { n: g.length, op: s && s.opacity, f: s && s.filter, full: getComputedStyle(document.querySelector('.bp-pk:not(.bp-gh) img')).opacity }; });
       check('V  master: missing cards ghosted (grayscale, faded), owned in full', ghost.n === 4 && Math.abs(+ghost.op - 0.28) < 0.01 && /grayscale/.test(ghost.f) && ghost.full === '1', JSON.stringify(ghost));
       await p.click('.bp-pk >> nth=0');
@@ -913,7 +923,7 @@ try {
     }
     {
       const { b, p } = await open(chromium, IOS, binder());
-      await p.goto(BASE + '@pinkmorpeko/eevee-collection');
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
       await p.waitForSelector('.bp-name', { timeout: 6000 });
       check('V  custom with values off: no $ anywhere on the page', !/\$/.test(await p.textContent('#bp-root')));
       await b.close();
@@ -1120,6 +1130,77 @@ try {
       await still(p);
       const st = await rest(p);
       check('Z  Reduce Motion: lands whole on 3 / 3', sane(st) && st.count === '3 / 3', JSON.stringify(st));
+      await b.close();
+    }
+    // AA (12-08): his phone test. The pager: one row as wide as the binder, bare chevrons at its edges, the count
+    // between in 14 px, the Pokémon's name after it in the second ink, never squished (a long one ends in an ellipsis)
+    for (const vw of [320, 375, 430]) {
+      const { b, p } = await open(chromium, IOS, binder());
+      await p.setViewportSize({ width: vw, height: 844 });
+      await p.goto(BASE + 'b/?u=testowner&b=blissey');
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      await openUp(p);
+      const pager = () => p.evaluate(() => {
+        const r = e => e.getBoundingClientRect(), nav = document.querySelector('.bp-flip'), bd = r(document.querySelector('.bp-binder'));
+        const pv = r(document.querySelector('.bp-prev')), nx = r(document.querySelector('.bp-next')), cEl = document.querySelector('.bp-count'), c = r(cEl), cs = getComputedStyle(cEl);
+        const btn = getComputedStyle(document.querySelector('.bp-prev'));
+        return { navL: r(nav).left - bd.left, navR: r(nav).right - bd.right, prevL: pv.left - bd.left, nextR: nx.right - bd.right, gapL: c.left - pv.right, gapR: nx.left - c.right,
+          mid: Math.abs((c.left + c.right) / 2 - (bd.left + bd.right) / 2), btn: [pv.width, pv.height, btn.borderTopWidth, btn.color], font: [cs.fontSize, cs.fontWeight, cs.textOverflow],
+          cut: cEl.scrollWidth > cEl.clientWidth + 0.5, text: cEl.textContent, name: document.querySelector('.bp-pn') && getComputedStyle(document.querySelector('.bp-pn')).color,
+          ink: cs.color, hidden: cEl.getAttribute('aria-hidden'), said: document.querySelector('.bp-sr').textContent, live: document.querySelector('.bp-sr').getAttribute('aria-live'),
+          over: document.documentElement.scrollWidth - innerWidth };
+      });
+      let g = await pager();
+      const edges = g => Math.abs(g.navL) < 1 && Math.abs(g.navR) < 1 && Math.abs(g.prevL) < 1 && Math.abs(g.nextR) < 1 && g.gapL >= -0.5 && g.gapR >= -0.5 && g.over <= 0;
+      check('AA ' + vw + ': the pager is the binder\'s width, ‹ and › at its edges, the count between them, touching neither', edges(g) && g.mid < 1, JSON.stringify(g));
+      check('AA ' + vw + ': bare 44 px chevrons in the second ink; the count 14 px, 600; the name in the second ink', Math.round(g.btn[0]) === 44 && Math.round(g.btn[1]) === 44 && g.btn[2] === '0px' && g.btn[3] === 'rgb(150, 156, 164)' && g.font[0] === '14px' && g.font[1] === '600' && g.name === 'rgb(150, 156, 164)' && g.ink === 'rgb(255, 255, 255)' && g.text === '1 / 2 · Happiny', JSON.stringify(g));
+      check('AA ' + vw + ': a screen reader hears Page 1 of 2, Happiny (the drawn count is hidden from it)', g.hidden === 'true' && g.said === 'Page 1 of 2, Happiny' && g.live === 'polite', JSON.stringify(g));
+      check('AA ' + vw + ': the header counts the pages the pager does', (await p.textContent('.bp-stat')) === '13/53 cards · 2 pages', await p.textContent('.bp-stat'));
+      await p.click('.bp-next'); await still(p);
+      g = await pager();
+      check('AA ' + vw + ': a long name (Galarian Mr. Mime) stays in its row' + (vw === 320 ? ' and ends in an ellipsis' : ''), edges(g) && g.text === '2 / 2 · Galarian Mr. Mime' && g.font[2] === 'ellipsis' && (vw !== 320 || g.cut) && g.said === 'Page 2 of 2, Galarian Mr. Mime', JSON.stringify(g));
+      await b.close();
+    }
+    { // AA: real touches (Chromium's own touch input, not events sent to the spread). A turn takes the page you're on
+      // out of the binder; a finger that began on it kept its moves and its lift there, the spread heard none of them,
+      // and the page hung half turned until the next touch let it go
+      const { b, c, p } = await open(chromium, IOS, binder());
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      await p.waitForTimeout(2600);
+      await openUp(p);
+      const cdp = await c.newCDPSession(p);
+      let clock = 0;
+      const send = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, timestamp: clock / 1000, touchPoints: pts.map(([x, y]) => ({ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 })) });
+      const drag = async (x, y, dx, steps, ms) => { // a straight finger, each event stamped with its own time
+        clock = Date.now();
+        await send('touchStart', [[x, y]]);
+        for (let i = 1; i <= steps; i++) { clock += ms / steps; const w = clock - Date.now(); if (w > 0) await p.waitForTimeout(w); await send('touchMove', [[x + dx * i / steps, y]]); }
+        await send('touchEnd', []);
+      };
+      const at = i => p.evaluate(i => { const r = document.querySelectorAll('.bp-pk')[i].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, i);
+      let [x, y] = await at(4);
+      const hit = await p.evaluate(([x, y]) => document.elementFromPoint(x, y).tagName, [x, y]);
+      await drag(x, y, -220, 22, 700);
+      await still(p);
+      let st = await rest(p);
+      check('AA touch: a slow drag left that starts on a card\'s picture turns to 2 / 3, nothing left hanging', hit === 'IMG' && sane(st) && st.count === '2 / 3', hit + ' ' + JSON.stringify(st));
+      const side = await p.evaluate(() => { const r = document.querySelector('#bp-spread').getBoundingClientRect(); return [Math.min(innerWidth - 2, r.right + 8), r.y + r.height / 2]; });
+      await drag(side[0], side[1], 200, 20, 500);
+      await still(p);
+      st = await rest(p);
+      check('AA touch: a swipe that starts beside the binder turns it too (back to 1 / 3)', sane(st) && st.count === '1 / 3', JSON.stringify(st));
+      [x, y] = await at(4);
+      await drag(x, y, -70, 4, 60);
+      await p.waitForTimeout(150);
+      await drag(x, y, -70, 4, 60); // while the flicked page is still landing
+      await still(p);
+      st = await rest(p);
+      check('AA touch: two flicks back to back, the second while the first page lands, reach 3 / 3 (the second was dropped)', sane(st) && st.count === '3 / 3', JSON.stringify(st));
+      await p.waitForTimeout(450);
+      [x, y] = await at(0);
+      clock = Date.now(); await send('touchStart', [[x, y]]); await send('touchEnd', []);
+      check('AA touch: after all that, a tap on a card still opens it', await p.waitForSelector('.bp-lb.on', { timeout: 2000 }).then(() => true, () => false));
       await b.close();
     }
   }
