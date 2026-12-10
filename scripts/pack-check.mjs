@@ -40,6 +40,9 @@
 //      AA (12-08) his phone test: the pager is one row as wide as the binder that never squishes (320, 375, 430), a screen
 //      reader hears Page 1 of 2, Happiny, the header counts the pages shown; real touches (Chromium's touch input) turn
 //      the page from a card's picture, a flick while a page lands queues, a swipe beside the binder turns it
+//      AB (12-09) his phone test: what lies on the left rests as the app's does (122 degrees, its own shape, off the screen's
+//      left edge, the binder moved right), the swing lands on that pose, nothing scrolls sideways (320, 390, 440), and a
+//      drag that starts on the page lying left turns it back
 // Needs Playwright with Chromium and WebKit. Run it from a folder where
 // `playwright` is installed (it is loaded from the current folder):
 //   node ~/projects/tracka-site-pack/scripts/pack-check.mjs
@@ -699,9 +702,10 @@ try {
       el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [t(x + dx)] }));
     }, dx);
     const count = p => p.textContent('.bp-count');
-    // the cover has swung open and landed / swung shut (binder.js openBook, closeBook)
-    const isOpen = p => p.waitForFunction(() => { const l = document.querySelector('.bp-leaf'); return l && getComputedStyle(l).display === 'none' && !document.querySelector('.bp-flip.bp-off') && !document.getAnimations().some(a => a.playState === 'running'); }, null, { timeout: 3000 }).then(() => true, () => false);
-    const isShut = p => p.waitForFunction(() => { const l = document.querySelector('.bp-leaf'); return l && getComputedStyle(l).display !== 'none' && document.querySelector('.bp-flip.bp-off') && !document.getAnimations().some(a => a.playState === 'running'); }, null, { timeout: 3000 }).then(() => true, () => false);
+    // the cover has swung open and landed / swung shut (binder.js openBook, closeBook). Open, it lies on the left
+    // (12-09), a drawing hidden from a screen reader; shut, it's the button over the page
+    const isOpen = p => p.waitForFunction(() => { const l = document.querySelector('.bp-leaf'); return l && l.getAttribute('aria-hidden') === 'true' && !document.querySelector('.bp-flip.bp-off') && !document.getAnimations().some(a => a.playState === 'running'); }, null, { timeout: 3000 }).then(() => true, () => false);
+    const isShut = p => p.waitForFunction(() => { const l = document.querySelector('.bp-leaf'); return l && !l.hasAttribute('aria-hidden') && document.querySelector('.bp-flip.bp-off') && !document.getAnimations().some(a => a.playState === 'running'); }, null, { timeout: 3000 }).then(() => true, () => false);
     const openUp = async p => { await p.click('.bp-leaf'); return isOpen(p); };
     // no page turning, nothing moving (binder.js marks the spread bp-turning while a turn or a queue runs)
     const still = p => p.waitForFunction(() => !document.querySelector('.bp-turning') && !document.getAnimations().some(a => a.playState === 'running'), null, { timeout: 5000 }).then(() => true, () => false);
@@ -1023,7 +1027,7 @@ try {
       });
       await p.click('.bp-next');
       const fw = await leafTurn(p);
-      check('Z  › turns the page as a leaf on the spine: 520 ms on the app\'s ease, from flat to lying left', fw && fw.ms === 520 && /0\.65, 0, 0\.35, 1/.test(fw.ease) && deg(fw.from) === 0 && deg(fw.to) < -90 && deg(fw.to) > -110, JSON.stringify(fw));
+      check('Z  › turns the page as a leaf on the spine: 520 ms on the app\'s ease, from flat to lying left', fw && fw.ms === 520 && /0\.65, 0, 0\.35, 1/.test(fw.ease) && deg(fw.from) === 0 && deg(fw.to) === -122, JSON.stringify(fw));
       check('Z  mid-turn: the count already says 2 / 3, page 2 is under the leaf, one live page', fw && fw.count === '2 / 3' && fw.under === 7 && fw.live === 1, JSON.stringify(fw));
       await still(p);
       let st = await rest(p);
@@ -1034,7 +1038,7 @@ try {
       check('Z  ‹ turns it back the same way: from lying left to flat, 520 ms', bk && bk.ms === 520 && deg(bk.from) < -90 && deg(bk.to) === 0 && bk.count === '1 / 3', JSON.stringify(bk));
       await still(p);
       st = await rest(p);
-      check('Z  ‹ lands on 1 / 3: no page on the left, the cover\'s inside shows, ‹ says Close binder', sane(st) && st.count === '1 / 3' && await p.evaluate(() => document.querySelector('.bp-sl').lastChild.style.visibility === '') && (await p.getAttribute('.bp-prev', 'aria-label')) === 'Close binder', JSON.stringify(st));
+      check('Z  ‹ lands on 1 / 3: no page on the left, the cover\'s inside shows, ‹ says Close binder', sane(st) && st.count === '1 / 3' && await p.evaluate(() => { const l = document.querySelector('.bp-leaf'); return l.lastChild.style.opacity === '1' && l.firstChild.style.opacity === '0' && /rotateY\(-122/.test(l.style.transform); }) && (await p.getAttribute('.bp-prev', 'aria-label')) === 'Close binder', JSON.stringify(st));
       // three quick taps: they queue and land on the last page, not one or two
       const t0 = Date.now();
       await p.evaluate(() => { const n = document.querySelector('.bp-next'); n.click(); n.click(); n.click(); });
@@ -1158,7 +1162,8 @@ try {
       check('AA ' + vw + ': the header counts the pages the pager does', (await p.textContent('.bp-stat')) === '13/53 cards · 2 pages', await p.textContent('.bp-stat'));
       await p.click('.bp-next'); await still(p);
       g = await pager();
-      check('AA ' + vw + ': a long name (Galarian Mr. Mime) stays in its row' + (vw === 320 ? ' and ends in an ellipsis' : ''), edges(g) && g.text === '2 / 2 · Galarian Mr. Mime' && g.font[2] === 'ellipsis' && (vw !== 320 || g.cut) && g.said === 'Page 2 of 2, Galarian Mr. Mime', JSON.stringify(g));
+      // (12-09: the binder is wider at 320 now, the app's width, and the name fits; the ellipsis stays set for one that doesn't)
+      check('AA ' + vw + ': a long name (Galarian Mr. Mime) stays in its row, an ellipsis ready if it ran long', edges(g) && g.text === '2 / 2 · Galarian Mr. Mime' && g.font[2] === 'ellipsis' && g.said === 'Page 2 of 2, Galarian Mr. Mime', JSON.stringify(g));
       await b.close();
     }
     { // AA: real touches (Chromium's own touch input, not events sent to the spread). A turn takes the page you're on
@@ -1201,6 +1206,55 @@ try {
       [x, y] = await at(0);
       clock = Date.now(); await send('touchStart', [[x, y]]); await send('touchEnd', []);
       check('AA touch: after all that, a tap on a card still opens it', await p.waitForSelector('.bp-lb.on', { timeout: 2000 }).then(() => true, () => false));
+      await b.close();
+    }
+    // AB (12-09) his phone test: "the pages are really squished on the left". What lies on the left (the open cover on
+    // page 1, a turned page after it) rests as the app's does: 122 degrees over, at its own shape, running off the
+    // screen's left edge, the binder moved right to give it room, cut so nothing scrolls sideways
+    for (const [vw, vh] of [[320, 568], [390, 844], [440, 956]]) {
+      const { b, c, p } = await open(chromium, IOS, binder());
+      await p.setViewportSize({ width: vw, height: vh });
+      await p.goto(BASE + 'b/?u=pinkmorpeko&b=eevee-collection');
+      await p.waitForSelector('.bp-leaf', { timeout: 6000 });
+      await p.waitForTimeout(2600);
+      // the swing's last frame, read as it ends, against the pose it leaves behind
+      await p.evaluate(() => {
+        const l = document.querySelector('.bp-leaf'), seen = [];
+        window.__swing = seen;
+        const t0 = performance.now(), tick = () => { seen.push(l.getBoundingClientRect().left); if (performance.now() - t0 < 1400) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      });
+      const opened = await openUp(p);
+      const look = () => p.evaluate(() => {
+        const r = e => e.getBoundingClientRect(), bd = r(document.querySelector('.bp-binder')), cv = r(document.querySelector('.bp-leaf'));
+        const pl = document.querySelector('.bp-pl'), lp = pl && r(pl), nav = r(document.querySelector('.bp-flip'));
+        return { hinge: bd.left, right: innerWidth - bd.right, cover: [cv.left, cv.right], page: lp ? [lp.left, lp.right] : null, navL: nav.left - bd.left, navR: nav.right - bd.right,
+          over: document.documentElement.scrollWidth - innerWidth, under: document.elementFromPoint(bd.left / 2, bd.top + bd.height / 2).closest('#bp-spread') !== null };
+      });
+      let g = await look();
+      const swing = await p.evaluate(() => window.__swing);
+      check('AB ' + vw + ': open, the cover lies on the left past the screen\'s edge (it held the whole page in a strip before), the hinge 16% in or more, the page 6 px from the right',
+        opened && g.cover[0] < -20 && Math.abs(g.cover[1] - g.hinge) < 2 && g.hinge >= vw * 0.16 - 1 && Math.abs(g.right - 6) < 1 && g.under, JSON.stringify(g));
+      // frame to frame near the end of the swing it moves a little at most; the frame it hands over moves nothing
+      const steps = swing.slice(1).map((x, i) => Math.abs(x - swing[i])), settledAt = swing.findIndex(x => Math.abs(x - g.cover[0]) < 0.5);
+      check('AB ' + vw + ': the swing lands on that pose, no jump at its end', swing.length > 20 && settledAt > 5 && Math.abs(swing[swing.length - 1] - g.cover[0]) < 0.5 && steps.slice(settledAt).every(d => d < 0.5) && steps[settledAt - 1] < 12,
+        JSON.stringify(swing.slice(Math.max(0, settledAt - 4), settledAt + 3).map(Math.round)) + ' at ' + settledAt + ' of ' + swing.length + ', rest ' + g.cover[0]);
+      check('AB ' + vw + ': nothing scrolls sideways, the pager under the page', g.over <= 0 && Math.abs(g.navL) < 1 && Math.abs(g.navR) < 1, JSON.stringify(g));
+      // mid-turn too, the page rising toward the eye
+      await p.evaluate(() => { window.__over = 0; const t0 = performance.now(); const tick = () => { window.__over = Math.max(window.__over, document.documentElement.scrollWidth - innerWidth); if (performance.now() - t0 < 700) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+      await p.click('.bp-next'); await still(p);
+      g = await look();
+      check('AB ' + vw + ': page 1 lies on the left the same way, over the cover, nothing sideways mid-turn', g.page && g.page[0] < -20 && Math.abs(g.page[1] - g.hinge) < 2 && Math.abs(g.page[0] - g.cover[0]) < 1 && g.over <= 0 && await p.evaluate(() => window.__over) <= 0, JSON.stringify(g));
+      // a finger that starts on the page lying on the left still turns it back
+      const cdp = await c.newCDPSession(p);
+      let clock = Date.now();
+      const send = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, timestamp: clock / 1000, touchPoints: pts.map(([x, y]) => ({ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 })) });
+      const y = await p.evaluate(() => { const r = document.querySelector('.bp-binder').getBoundingClientRect(); return r.top + r.height / 2; });
+      await send('touchStart', [[g.hinge / 2, y]]);
+      for (let i = 1; i <= 20; i++) { clock += 25; const w = clock - Date.now(); if (w > 0) await p.waitForTimeout(w); await send('touchMove', [[g.hinge / 2 + 220 * i / 20, y]]); }
+      await send('touchEnd', []);
+      await still(p);
+      check('AB ' + vw + ': a drag that starts on the page lying on the left turns back to 1 / 3', (await count(p)) === '1 / 3' && sane(await rest(p)), await count(p));
       await b.close();
     }
   }

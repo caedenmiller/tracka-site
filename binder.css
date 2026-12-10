@@ -5,6 +5,10 @@
 html.bp{color-scheme:dark;background:#08080A;scroll-padding-top:0}
 html.bp body{--bp-ink:#fff;--bp-ink-2:#969CA4;--bp-line:rgba(255,255,255,.1);--bp-font:"Plus Jakarta Sans",Jakarta,-apple-system,system-ui,sans-serif;margin:0;min-height:100vh;background:#08080A;color:var(--bp-ink);font:500 16px/1.4 var(--bp-font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden;touch-action:manipulation;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 html.bp .nav,html.bp main.lost{display:none}
+/* What lies on the left of the open binder runs past the screen's left edge, as in the app (12-09):
+   cut there, so it never scrolls the page sideways. Clipped across only (clip), so a page rising
+   mid-turn still shows above and below; hidden where clip isn't known (iOS before 16). */
+#bp-root{overflow-x:hidden;overflow-x:clip}
 .bp-main{box-sizing:border-box;width:100%;max-width:440px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .bp-lock{display:inline-flex;align-items:center;gap:10px;color:var(--bp-ink);text-decoration:none;margin-left:8px}
 .bp-lock img{display:block;width:30px;height:30px;border-radius:8px;border:1.5px solid rgba(255,255,255,.22);box-sizing:border-box}
@@ -17,7 +21,7 @@ html.bp .nav,html.bp main.lost{display:none}
 .bp-stat,.bp-sk-stat{margin-top:10px;font-size:13px;color:var(--bp-ink-2);font-variant-numeric:tabular-nums}
 .bp-stage{position:relative;z-index:1;display:flex;justify-content:center;margin:14px calc(-1 * max(16px,env(safe-area-inset-right))) 0 calc(-1 * max(16px,env(safe-area-inset-left)));touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .bp-spread{position:relative;flex:none}
-.bp-spread>div,.bp-binder>div,.bp-page>*,.bp-sl>div{position:absolute}
+.bp-spread>div,.bp-binder>div,.bp-page>*{position:absolute}
 .bp-binder{position:absolute}
 .bp-page,.bp-pgc{overflow:hidden}
 .bp-pgc>*{position:absolute}
@@ -67,9 +71,11 @@ button.bp-pk:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .bp-lb-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#24242A;color:#fff;cursor:pointer}
 .bp-lb-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 /* The closed binder (12-03): its front cover is a button hinged on the spine (components/binder/
-   binder-art.tsx BinderCover). binder.js swings it open in 3D; its back is the inside of the cover. */
+   binder-art.tsx BinderCover). binder.js swings it open in 3D; its back is the inside of the cover.
+   Leaves turn about their centre: binder.js leafAt moves the hinge there and back, so the eye sits
+   over the page's middle, as in the app. */
 .bp-cast{background:#000;opacity:0;pointer-events:none}
-.bp-leaf{position:absolute;left:0;top:0;display:block;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none;transform-origin:0 50%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bp-leaf{position:absolute;left:0;top:0;display:block;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none;transform-origin:50% 50%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .bp-leaf span,.bp-leaf img{position:absolute}
 .bp-leaf-f,.bp-leaf-b{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .bp-leaf-b{transform:rotateY(180deg);opacity:0}
@@ -89,7 +95,7 @@ button.bp-pk:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .bp-ph{display:inline-block;height:.7em;vertical-align:middle;border-radius:6px;background:#17171b}
 /* A page turning (12-03): a leaf hinged on the spine like the cover, its back the page lying on the
    left (binder.js leafOf). Never touchable: the page under it is the one you're on. */
-.bp-pl{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 50%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.bp-pl{position:absolute;left:0;top:0;pointer-events:none;transform-origin:50% 50%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
 .bp-pl span{position:absolute}
 .bp-pl-f,.bp-pl-b{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .bp-pl-b{transform:rotateY(180deg)}

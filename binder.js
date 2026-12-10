@@ -21,9 +21,14 @@
    Page turns (12-03, his ask: "look just like it does on the app"): app/binder/[id].tsx BinderFrame
    and binder-art.tsx Leaf. A page is a leaf (the board and its page) hinged on the spine: it rises
    toward you, goes edge-on, and lands on the left showing its back (the same sleeves, the frame
-   widened like leafWiden), where the open cover lies on the web (the sliver, rest()). The page it
-   uncovers sits in its shadow (0.35 x sin, deepest mid-turn). An arrow, a key or a quick swipe
-   turns it in 520 ms on the app's ease; a finger dragging the page moves it with the finger (a
+   widened like leafWiden). The page it uncovers sits in its shadow (0.35 x sin, deepest mid-turn).
+   The left side (12-09, his phone test: "the pages are really squished on the left"): a page lying
+   on the left, and the open cover on page 1, rest as the app's do, REST degrees over under the
+   app's PERSPECTIVE, the eye over the page's middle: a wide wedge at its natural shape, running
+   off the screen's left edge. The binder sits right (the app's HINGE_MIN and RIGHT_MARGIN) to
+   give it room, and #bp-root clips it (binder.css), so it never scrolls the page sideways. It
+   used to be a thin strip (board 6A's sliver) that held the whole page, all three columns.
+   An arrow, a key or a quick swipe turns a page in 520 ms on the app's ease; a finger dragging the page moves it with the finger (a
    width x 1.15 of travel is a whole turn) and on release a fling (500 px/s) decides, else past
    45%, finishing on an ease-out in what's left of 520 (at least 140). Taps made mid-turn queue,
    like the app's aim (lib/binder-page-queue): the turn in flight lands, then the next goes,
@@ -88,18 +93,30 @@
     var pageH = ph * 3 + gap * 2 + pad * 2;
     return { w: w, h: Math.round(pageH + frame * 2), frame: frame, pageW: pageW, pageH: pageH, pad: pad, gap: gap, pw: pw, ph: ph, radius: w * 0.02 };
   }
-  // The open spread: the open cover's sliver (sw), a gap, then the binder (w). Closed, the spread
-  // slides left by `shut` so the closed binder sits centred.
+  // components/binder/binder-art.tsx REST_DEG and PERSPECTIVE: a page lying on the left, and the
+  // open cover, turned this far on the hinge (tilted up toward you, not flat), seen from this far.
+  // app/binder/[id].tsx HINGE_MIN and RIGHT_MARGIN: at least this share of the screen's width
+  // shows of what lies on the left, and the open page ends this far from the right edge.
+  var REST = 122, PERSPECTIVE = 1400, HINGE_MIN = 0.16, RIGHT = 6;
+  // lib/binders.ts leafWiden at rest: how much wider the frame of what lies on the left is drawn.
+  var WIDEN = 1 / Math.max(Math.abs(Math.cos(REST * Math.PI / 180)), 0.4);
+  // The binder (w) in a box `t` taller above and below: the free edge of what lies on the left is
+  // nearer the eye, so it stands a little taller than the page. Nothing else is in the box: the
+  // wedge on the left reaches out of it, to the screen's edge.
   function box(w) {
-    var k = w / 300, t = 8 * k, sw = 38 * k, gap = Math.max(1, k), g = geo(w);
-    return { g: g, k: k, t: t, sw: sw, gap: gap, width: sw + gap + w, height: g.h + t * 2, shut: -(sw + gap) / 2 };
+    var t = 8 * w / 300, g = geo(w);
+    return { g: g, t: t, width: w, height: g.h + t * 2 };
   }
+  // The stage's width: the column (440 at most), the screen on a phone.
+  function stageW() { return Math.min(document.documentElement.clientWidth || window.innerWidth || 390, 440); }
+  // The binder sits centred while closed; open, it slides this far right, to RIGHT from the right
+  // edge, the hinge HINGE_MIN or more in (more when the binder is held smaller by the height).
+  function openX(w) { return stageW() / 2 - RIGHT - w / 2; }
   function width() {
-    var room = Math.min(window.innerWidth || 390, 440) - 48;
-    // the page, its cover sliver (38/300 of it) and a 1/300 gap: 1.13 page widths across
-    var byWidth = room / 1.13;
+    var s = stageW();
+    var byWidth = s - Math.round(s * HINGE_MIN) - RIGHT;
     var byHeight = ((window.innerHeight || 800) - 372) / 1.337;
-    return Math.round(Math.max(240, Math.min(340, byWidth, Math.max(byHeight, 270))));
+    return Math.round(Math.max(240, Math.min(byWidth, Math.max(byHeight, 270))));
   }
   function px(n) { return n.toFixed(2) + 'px'; }
 
@@ -123,23 +140,23 @@
         ';border-radius:' + px(w * 0.018) + ';box-shadow:0 ' + px(w * 0.004) + ' ' + px(w * 0.008) + ' rgba(0,0,0,.3)"></span>';
   }
   // LeafFace 'inside': the inside of the front cover, its free edge on the left (this face is the
-  // leaf's back, turned), the panel's frame widened for the tilt (leafWiden's cap).
+  // leaf's back, turned), the panel's frame widened for the tilt (leafWiden at rest).
   function coverBack(mat, g) {
-    var w = g.w, fx = g.frame * 2.5, round = w * 0.075, hinge = w * 0.012;
+    var w = g.w, fx = g.frame * WIDEN, round = w * 0.075, hinge = w * 0.012;
     return '<span class="bp-cv-in" style="border-radius:' + px(round) + ' ' + px(hinge) + ' ' + px(hinge) + ' ' + px(round) + ';background:' + mat.cover + '">' +
-      '<span style="left:' + px(fx) + ';top:' + px(g.frame) + ';width:' + px(w - fx * 2) + ';height:' + px(g.pageH) + ';border-radius:' + px(g.radius * 2.5) +
+      '<span style="left:' + px(fx) + ';top:' + px(g.frame) + ';width:' + px(w - fx * 2) + ';height:' + px(g.pageH) + ';border-radius:' + px(g.radius * WIDEN) +
         ';background:' + mat.inside + ';box-shadow:inset 0 0 0 1px ' + mat.insideLine + '"></span>' +
       '<span class="bp-cv-inlight"></span></span>';
   }
-  // The open cover is drawn flat, as the sliver left of the page. The 3D cover ends its swing where
-  // its outline matches that sliver: the free edge at the sliver's left, 2t taller than the page
-  // (nearer the eye). Past 90 degrees the perspective flattens out to reach it.
-  function rest(w) {
-    var b = box(w), s = 1 + 2 * b.t / b.g.h;
-    var a = Math.acos(-(b.sw + b.gap) / (w * s));
-    return { deg: a * 180 / Math.PI, far: w * Math.sin(a) * s / (s - 1), near: w * 5 };
+  // binder-art.tsx Leaf: a leaf of width w turned `deg` on its left edge (0 flat on the right, 180
+  // flat on the left), seen from PERSPECTIVE away with the eye over the leaf's middle. The CSS
+  // origin is the leaf's centre (binder.css), so it moves to the hinge to turn and back, as the
+  // app's does.
+  function leafAt(w, deg) {
+    return 'perspective(' + PERSPECTIVE + 'px) translateX(' + px(-w / 2) + ') rotateY(' + (-deg).toFixed(2) + 'deg) translateX(' + px(w / 2) + ')';
   }
-  function leafAt(p, deg) { return 'perspective(' + p.toFixed(0) + 'px) rotateY(' + (-deg).toFixed(2) + 'deg)'; }
+  // binder-art.tsx edgeOnDeg: where the leaf goes edge-on to that eye, and its back takes over.
+  function edgeOn(w) { return Math.atan(PERSPECTIVE / (w / 2)) * 180 / Math.PI; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -252,7 +269,7 @@
     function el(sel) { return spread.querySelector(sel); }
     // The page turn's state. now: the turn in flight (a leaf moving, or Reduce Motion's fade). aim:
     // where taps are taking the binder (-1: shut), null when nowhere past the turn in flight.
-    // leftEl: the page lying on the left, its back up (none on page 1: the open cover's sliver shows).
+    // leftEl: the page lying on the left, its back up (none on page 1: the open cover lies there).
     var now = null, aim = null, leftEl = null;
     var TURN_MS = 520, TURN_FAST = 240, TURN_RUN = 340, OUT = 'cubic-bezier(.33,1,.68,1)';
     var last = pages.length - 1;
@@ -298,12 +315,12 @@
     }
     // Page i as a leaf (binder-art.tsx Leaf, PageLeaf): the whole right half (board, page, sleeves)
     // hinged on the spine. Front: the page lying on the right, as it draws there. Back: the page
-    // lying on the left (LeafFace 'pages': free edge left, the frame widened to leafWiden's cap,
-    // which is all a web leaf ever shows of it, the sleeves narrowed by what the frame took, the
-    // leaf's light). t: 0 flat on the right .. 1 lying on the left.
+    // lying on the left (LeafFace 'pages': free edge left, the frame widened as leafWiden has it at
+    // rest, where the back is seen most, the sleeves narrowed by only what the frame took, a few
+    // points, the leaf's light). t: 0 flat on the right .. 1 lying on the left.
     function leafOf(i, t) {
-      var g = geo(w), hinge = w * 0.012, round = w * 0.075, fx = g.frame * 2.5;
-      var squeeze = Math.max(0.5, (g.pageW - g.frame * 3) / g.pageW);
+      var g = geo(w), hinge = w * 0.012, round = w * 0.075, fx = g.frame * WIDEN;
+      var squeeze = Math.max(0.5, (g.pageW - g.frame * 2 * (WIDEN - 1)) / g.pageW);
       var leaf = nodeOf('<div class="bp-pl" aria-hidden="true" style="width:' + w + 'px;height:' + g.h + 'px">' +
         '<span class="bp-pl-f">' +
           '<span style="inset:0;background:' + mat.cover + ';border-radius:' + px(hinge) + ' ' + px(round) + ' ' + px(round) + ' ' + px(hinge) + '"></span>' +
@@ -311,23 +328,19 @@
           '<span class="bp-pgc" style="' + pageStyle(g) + '">' + pocketsHTML(i, false) + '<span class="bp-shade" style="width:' + (w * 0.05).toFixed(1) + 'px"></span></span>' +
         '</span>' +
         '<span class="bp-pl-b"><span class="bp-cv-in" style="border-radius:' + px(round) + ' ' + px(hinge) + ' ' + px(hinge) + ' ' + px(round) + ';background:' + mat.cover + '">' +
-          '<span style="left:' + px(fx) + ';top:' + px(g.frame) + ';width:' + px(w - fx * 2) + ';height:' + px(g.pageH) + ';border-radius:' + px(g.radius * 2.5) + ';background:' + mat.page + ';box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)"></span>' +
+          '<span style="left:' + px(fx) + ';top:' + px(g.frame) + ';width:' + px(w - fx * 2) + ';height:' + px(g.pageH) + ';border-radius:' + px(g.radius * WIDEN) + ';background:' + mat.page + ';box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)"></span>' +
           '<span class="bp-pgc" style="left:' + px(g.frame) + ';top:' + px(g.frame) + ';width:' + px(g.pageW) + ';height:' + px(g.pageH) + ';transform:scaleX(' + squeeze.toFixed(4) + ')">' + pocketsHTML(i, false) + '</span>' +
           '<span class="bp-cv-inlight"></span>' +
         '</span></span></div>');
       poseLeaf(leaf, t);
       return leaf;
     }
-    // A leaf t of the way over. Up to edge-on it turns under the cover's opening perspective; past
-    // it, the perspective flattens out to land on the sliver's outline (rest()), as the cover does.
-    function poseAt(r, t) {
-      var a = t * r.deg, p = a <= 90 ? r.near : r.near + (r.far - r.near) * (a - 90) / (r.deg - 90);
-      return leafAt(p, a);
-    }
-    function frontUp(r, t) { return t * r.deg < 90 ? 1 : 0; }
+    // A leaf t of the way over: REST x t degrees, its front up until it's edge-on.
+    function poseAt(t) { return leafAt(w, t * REST); }
+    function frontUp(t) { return t * REST < edgeOn(w) ? 1 : 0; }
     function poseLeaf(leaf, t) {
-      var r = rest(w), f = frontUp(r, t);
-      leaf.style.transform = poseAt(r, t);
+      var f = frontUp(t);
+      leaf.style.transform = poseAt(t);
       leaf.firstChild.style.opacity = String(f);
       leaf.lastChild.style.opacity = String(1 - f);
     }
@@ -344,20 +357,15 @@
     }
 
     function draw() {
-      var bx = box(w), g = bx.g, k = bx.k, t = bx.t, sw = bx.sw, gap = bx.gap;
+      var bx = box(w), g = bx.g, t = bx.t;
       var hinge = w * 0.012, round = w * 0.075;
       spread.style.width = px(bx.width);
       spread.style.height = px(bx.height);
-      // the pager: one row as wide as the binder, under it (open, right of the cover's sliver)
+      // the pager: one row as wide as the binder, under the open page
       flip.style.width = px(w);
-      flip.style.transform = 'translateX(' + px((sw + gap) / 2) + ')';
+      flip.style.transform = 'translateX(' + px(openX(w)) + ')';
       spread.innerHTML =
-        // the open front cover lying left of the page (board 6A's sliver)
-        '<div class="bp-sl" style="left:0;top:0;width:' + px(sw) + ';height:' + px(bx.height) + '">' +
-          '<div style="left:0;top:0;width:' + sw.toFixed(1) + 'px;height:' + (g.h + t * 2).toFixed(1) + 'px;background:' + mat.cover + ';clip-path:polygon(0 0,100% ' + t.toFixed(1) + 'px,100% calc(100% - ' + t.toFixed(1) + 'px),0 100%);border-radius:' + (10 * k).toFixed(1) + 'px 0 0 ' + (10 * k).toFixed(1) + 'px"></div>' +
-          '<div style="left:' + (7 * k).toFixed(1) + 'px;top:' + (9 * k).toFixed(1) + 'px;width:' + (26 * k).toFixed(1) + 'px;height:' + (g.h - 2).toFixed(1) + 'px;background:' + mat.inside + ';clip-path:polygon(0 0,100% ' + (6 * k).toFixed(1) + 'px,100% calc(100% - ' + (6 * k).toFixed(1) + 'px),0 100%);border-radius:' + (6 * k).toFixed(1) + 'px 0 0 ' + (6 * k).toFixed(1) + 'px"></div>' +
-        '</div>' +
-        '<div class="bp-binder" style="left:' + (sw + gap).toFixed(1) + 'px;top:' + t.toFixed(1) + 'px;width:' + w + 'px;height:' + g.h + 'px">' +
+        '<div class="bp-binder" style="left:0;top:' + t.toFixed(1) + 'px;width:' + w + 'px;height:' + g.h + 'px">' +
           '<div style="inset:0;background:' + mat.cover + ';border-radius:' + hinge.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + hinge.toFixed(1) + 'px;box-shadow:0 ' + (w * 0.05).toFixed(1) + 'px ' + (w * 0.065).toFixed(1) + 'px rgba(0,0,0,.32)"></div>' +
           '<div style="left:0;top:0;bottom:0;width:' + Math.max(1.5, w * 0.006).toFixed(1) + 'px;background:rgba(0,0,0,.22)"></div>' +
           '<div class="bp-page"></div>' +
@@ -365,7 +373,8 @@
           '<div class="bp-unc" style="left:0;top:0;width:' + (w * 0.5).toFixed(1) + 'px;height:' + g.h + 'px"></div>' +
           // the shadow the cover casts on the page as it lifts off it
           '<div class="bp-cast" style="left:0;top:0;width:' + w + 'px;height:' + g.h + 'px;border-radius:' + hinge.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + hinge.toFixed(1) + 'px"></div>' +
-          // the front cover: a real button, closed over the page, hinged on the spine
+          // the front cover: a real button, closed over the page, hinged on the spine; open, it
+          // lies on the left at rest, under the pages turned over it (pose(), lift())
           '<button type="button" class="bp-leaf" aria-label="Open binder" style="width:' + w + 'px;height:' + g.h + 'px">' +
             '<span class="bp-leaf-f">' + coverFront(mat, name, logo, w, g.h) + '</span>' +
             '<span class="bp-leaf-b">' + coverBack(mat, g) + '</span>' +
@@ -375,7 +384,6 @@
       slot.parentNode.replaceChild(livePage(at), slot);
       leftEl = !shut && at > 0 ? leafOf(at - 1, 1) : null;
       if (leftEl) el('.bp-binder').insertBefore(leftEl, el('.bp-unc'));
-      covered();
       var lg = el('.bp-cv-logo');
       if (lg) {
         var shown = function () { lg.classList.add('on'); };
@@ -385,10 +393,6 @@
       pose();
       ahead();
     }
-
-    // With a page lying on the left, the cover's inside under it is hidden (its board still shows
-    // round the page's rounder corners, as a real binder's does).
-    function covered() { el('.bp-sl').lastChild.style.visibility = leftEl ? 'hidden' : ''; }
 
     // The count and arrows follow where the taps are taking the binder, like the app's label. A
     // dragged page heads nowhere new while the finger holds it; once let go, where it will land.
@@ -423,15 +427,20 @@
       });
     }
 
-    // Everything at rest for `shut`: closed, the cover lies on the page and the spread slides so the
-    // binder sits centred; open, the cover is the drawn sliver. ‹ on page 1 closes the binder.
+    // Everything at rest for `shut`: closed, the cover lies on the page and the binder sits centred;
+    // open, the binder slides right and the cover lies on the left at rest, its inside up, a
+    // drawing (nothing to tap or focus) under any page turned over it. ‹ on page 1 closes it.
     function pose() {
       var leaf = el('.bp-leaf'), page = el('.bp-page');
-      spread.style.transform = shut ? 'translateX(' + px(box(w).shut) + ')' : '';
-      leaf.style.display = shut ? '' : 'none';
-      leaf.style.transform = '';
+      spread.style.transform = shut ? '' : 'translateX(' + px(openX(w)) + ')';
+      leaf.style.transform = shut ? '' : leafAt(w, REST);
       leaf.style.opacity = '';
-      el('.bp-sl').style.opacity = shut ? '0' : '';
+      leaf.style.cursor = shut ? '' : 'default';
+      leaf.firstChild.style.opacity = shut ? '' : '0';
+      leaf.lastChild.style.opacity = shut ? '' : '1';
+      if (shut) { leaf.removeAttribute('tabindex'); leaf.removeAttribute('aria-hidden'); }
+      else { leaf.setAttribute('tabindex', '-1'); leaf.setAttribute('aria-hidden', 'true'); }
+      lift(shut);
       if (shut) { page.setAttribute('inert', ''); page.setAttribute('aria-hidden', 'true'); }
       else { page.removeAttribute('inert'); page.removeAttribute('aria-hidden'); }
       flip.classList.toggle('bp-off', shut);
@@ -445,6 +454,14 @@
       var size = w * 0.1;
       n.style.fontSize = px(size);
       if (n.scrollWidth > n.clientWidth + 0.5) n.style.fontSize = px(size * Math.max(0.8, n.clientWidth / n.scrollWidth));
+    }
+    // The cover on top of everything in the binder (closed, and while it swings), or at the bottom,
+    // under the pages lying on the left (open, at rest). Moved only when it's somewhere else, so a
+    // focused cover keeps its focus.
+    function lift(top) {
+      var binder = el('.bp-binder'), leaf = el('.bp-leaf');
+      if (top && binder.lastChild !== leaf) binder.appendChild(leaf);
+      if (!top && binder.firstChild !== leaf) binder.insertBefore(leaf, binder.firstChild);
     }
     function settled() {
       busy = false;
@@ -462,7 +479,7 @@
     }
 
     // The cover swings open on its spine (TIMING.binderOpen's ease, app/binder/[id]) and the binder
-    // slides over to make room for it on the left; past edge-on it lands as the sliver.
+    // slides right to make room for it on the left; it lands at rest, where pose() holds it.
     var OPEN_MS = 600, CLOSE_MS = 520, EASE = 'cubic-bezier(.65,0,.35,1)';
     function openBook() {
       if (!shut || busy) return;
@@ -476,30 +493,19 @@
       if (!motion) { pose(); done(); return; }
       busy = true;
       if (calm()) { fade(pose, done); return; }
-      var r = rest(w), sl = el('.bp-sl'), opt = { duration: OPEN_MS, easing: EASE };
-      pose(); // the open layout; the cover rides over it until it lands
+      var opt = { duration: OPEN_MS, easing: EASE };
+      pose(); // the open layout, the cover at rest; the swing rides over it and ends on the same pose
       onward();
       focused = false;
-      leaf.style.display = '';
-      leaf.style.transform = leafAt(r.far, r.deg);
-      sl.style.opacity = '0';
-      spread.animate([{ transform: 'translateX(' + px(box(w).shut) + ')' }, { transform: 'translateX(0px)' }], opt);
+      lift(true); // over the page while it swings
+      spread.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + px(openX(w)) + ')' }], opt);
       el('.bp-cast').animate([{ opacity: 0.5 }, { opacity: 0 }], opt);
-      var faces = flipFaces(leaf, 90 / r.deg, true, opt);
-      leaf.animate([
-        { transform: leafAt(r.near, 0), offset: 0 },
-        { transform: leafAt(r.near, 90), offset: 90 / r.deg },
-        { transform: leafAt(r.far, r.deg), offset: 1 }
-      ], opt).onfinish = function () {
-        // the drawn sliver takes over from the 3D cover: the same outline
-        sl.style.opacity = '';
-        sl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' });
-        var gone = leaf.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-out', fill: 'forwards' });
-        gone.onfinish = function () {
-          leaf.style.display = 'none'; leaf.style.transform = '';
-          gone.cancel(); faces[0].cancel(); faces[1].cancel();
-          done();
-        };
+      var faces = flipFaces(leaf, edgeOn(w) / REST, true, opt);
+      leaf.animate([{ transform: leafAt(w, 0) }, { transform: leafAt(w, REST) }], opt).onfinish = function () {
+        // landed: its last frame is pose()'s rest, so the styles underneath take over unseen
+        faces[0].cancel(); faces[1].cancel();
+        lift(false);
+        done();
       };
     }
     function closeBook() {
@@ -510,16 +516,12 @@
       if (!motion) { pose(); done(); return; }
       busy = true;
       if (calm()) { fade(pose, done); return; }
-      var r = rest(w), opt = { duration: CLOSE_MS, easing: EASE };
-      pose(); // the closed layout; the cover swings back over the page
-      spread.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + px(box(w).shut) + ')' }], opt);
+      var opt = { duration: CLOSE_MS, easing: EASE };
+      pose(); // the closed layout, the cover on top; it swings back over the page
+      spread.animate([{ transform: 'translateX(' + px(openX(w)) + ')' }, { transform: 'translateX(0px)' }], opt);
       el('.bp-cast').animate([{ opacity: 0 }, { opacity: 0.5 }], opt);
-      flipFaces(el('.bp-leaf'), 1 - 90 / r.deg, false, opt);
-      el('.bp-leaf').animate([
-        { transform: leafAt(r.far, r.deg), offset: 0 },
-        { transform: leafAt(r.near, 90), offset: 1 - 90 / r.deg },
-        { transform: leafAt(r.near, 0), offset: 1 }
-      ], opt).onfinish = done;
+      flipFaces(el('.bp-leaf'), 1 - edgeOn(w) / REST, false, opt);
+      el('.bp-leaf').animate([{ transform: leafAt(w, REST) }, { transform: leafAt(w, 0) }], opt).onfinish = done;
     }
 
     // Front or back, switched where the cover is edge-on. Not left to backface-visibility: WebKit
@@ -573,7 +575,6 @@
           if (leftEl) binder.removeChild(leftEl);
           leftEl = T.under;
           if (leftEl) binder.insertBefore(leftEl, el('.bp-unc'));
-          covered();
         }
         binder.insertBefore(T.leaf, el('.bp-cast'));
         T.ready = true;
@@ -590,18 +591,18 @@
     // The leaf from where it is to `to` (0 or 1), the faces swapping where it's edge-on, the page
     // under it in its shadow. Keyframes are laid along the turn, so the ease moves them all as one.
     function play(T, to, ms, easing) {
-      var from = T.t, r = rest(w);
+      var from = T.t;
       if (from === to) { land(T); return; }
       var n = Math.max(2, Math.ceil(Math.abs(to - from) * 24)), turnF = [], shadeF = [];
       for (var k = 0; k <= n; k++) {
         var u = k / n, t = from + (to - from) * u;
-        turnF.push({ transform: poseAt(r, t), offset: u });
+        turnF.push({ transform: poseAt(t), offset: u });
         shadeF.push({ opacity: 0.35 * Math.sin(Math.PI * t), offset: u });
       }
-      var a = frontUp(r, from), b = frontUp(r, to), at90 = (90 / r.deg - from) / (to - from);
+      var a = frontUp(from), b = frontUp(to), edge = (edgeOn(w) / REST - from) / (to - from);
       var faceF = function (o0, o1) {
         return o0 === o1 ? [{ opacity: o0 }, { opacity: o0 }] :
-          [{ opacity: o0, offset: 0 }, { opacity: o0, offset: at90 }, { opacity: o1, offset: at90 }, { opacity: o1, offset: 1 }];
+          [{ opacity: o0, offset: 0 }, { opacity: o0, offset: edge }, { opacity: o1, offset: edge }, { opacity: o1, offset: 1 }];
       };
       var opt = { duration: ms, easing: easing, fill: 'forwards' };
       T.anims = [
@@ -632,7 +633,6 @@
         if (leftEl) binder.removeChild(leftEl);
         leftEl = T.leaf;
       }
-      covered();
       now = null;
       pump();
     }
@@ -831,22 +831,23 @@
     });
 
     w = width();
+    var across = stageW(); // the binder's place depends on the stage's width as well as w
     draw();
     window.addEventListener('resize', function () {
       fitTitle();
-      var n = width();
-      if (Math.abs(n - w) <= 2) return;
+      var n = width(), s = stageW();
+      if (Math.abs(n - w) <= 2 && Math.abs(s - across) <= 2) return;
       w = n;
+      across = s;
       stopNudge();
       if (busy || now) stale = true; else draw();
     });
     if (motion && !calm()) nudgeTimer = setTimeout(function () {
       if (!shut || busy) return;
-      var r = rest(w);
       nudge = el('.bp-leaf').animate([
-        { transform: leafAt(r.near, 0), easing: 'cubic-bezier(.3,0,.2,1)' },
-        { transform: leafAt(r.near, 30), offset: 0.4, easing: 'cubic-bezier(.5,0,.3,1)' },
-        { transform: leafAt(r.near, 0) }
+        { transform: leafAt(w, 0), easing: 'cubic-bezier(.3,0,.2,1)' },
+        { transform: leafAt(w, 30), offset: 0.4, easing: 'cubic-bezier(.5,0,.3,1)' },
+        { transform: leafAt(w, 0) }
       ], { duration: 1000 });
       nudge.onfinish = function () { nudge = null; };
     }, 1400);
@@ -865,8 +866,8 @@
         '<div class="bp-sk-name"><i class="bp-ph" style="width:168px"></i></div>' +
         '<div class="bp-sk-stat"><i class="bp-ph" style="width:148px"></i></div>' +
       '</section>' +
-      '<div class="bp-stage"><div class="bp-spread" style="width:' + px(bx.width) + ';height:' + px(bx.height) + ';transform:translateX(' + px(bx.shut) + ')">' +
-        '<div class="bp-ghost" style="left:' + (bx.sw + bx.gap).toFixed(1) + 'px;top:' + bx.t.toFixed(1) + 'px;width:' + w + 'px;height:' + bx.g.h + 'px;border-radius:' + l + ' ' + r + ' ' + r + ' ' + l + '"></div>' +
+      '<div class="bp-stage"><div class="bp-spread" style="width:' + px(bx.width) + ';height:' + px(bx.height) + '">' +
+        '<div class="bp-ghost" style="left:0;top:' + bx.t.toFixed(1) + 'px;width:' + w + 'px;height:' + bx.g.h + 'px;border-radius:' + l + ' ' + r + ' ' + r + ' ' + l + '"></div>' +
       '</div></div></main>');
   }
 
