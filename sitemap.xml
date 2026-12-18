@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -42,12 +42,12 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/connecticut/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/delaware/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/maine/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/massachusetts/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -117,17 +117,17 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/new-hampshire/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/new-jersey/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/new-york/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -152,12 +152,12 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/pennsylvania/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/rhode-island/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -611,11 +611,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://gettracka.com/shows/massachusetts/dmc-night-market-lee/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://gettracka.com/shows/massachusetts/glitch-collectibles-tcg-show-westport/</loc>
     <lastmod>2026-11-13</lastmod>
     <priority>0.6</priority>
@@ -726,11 +721,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://gettracka.com/shows/massachusetts/the-underdog-hobby-show-home-for-the-holidays-woburn/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://gettracka.com/shows/massachusetts/the-underdog-main-event-woburn/</loc>
     <lastmod>2026-11-13</lastmod>
     <priority>0.6</priority>
@@ -753,11 +743,6 @@
   <url>
     <loc>https://gettracka.com/shows/new-hampshire/exeter-nh-card-show/</loc>
     <lastmod>2026-12-07</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://gettracka.com/shows/new-hampshire/lot-of-cards-thursday-night-show-hollis/</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -818,11 +803,6 @@
   <url>
     <loc>https://gettracka.com/shows/new-jersey/the-big-show-card-show-holiday-show-piscataway/</loc>
     <lastmod>2026-11-13</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://gettracka.com/shows/new-jersey/the-big-show-card-show-piscataway/</loc>
-    <lastmod>2026-11-20</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
