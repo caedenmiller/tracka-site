@@ -1,6 +1,8 @@
 /* The waitlist page: the shop's own look (site.css) with one email pill in place of the Buy button. */
 .seg button{min-height:52px}
-.hero .join{grid-area:5/1;margin-top:22px}
+.hero .join{grid-area:5/1;margin-top:30px}
+/* The headline is sized to its space (it is about 8.7 letters-heights wide) so it stays on one line; only a very narrow phone stacks it. */
+.hero h1{font-size:min(62px,(87vw - 464px)/8.8)}.hero .seg{margin-top:50px}
 .mark svg{width:34px;stroke:none}.mark path:first-of-type{fill:url(#t)}.mark path:last-of-type{fill:var(--p3)}.mark path{stroke:none}
 .join{width:min(440px,100%)}
 .pill{display:flex;gap:6px;padding:7px;border-radius:99px;background:#e0e4e1;box-shadow:var(--in)}
@@ -16,3 +18,5 @@
 @media(max-width:940px){.joined{justify-content:center}.hero .deck{margin-top:34px}}
 @media(max-width:600px){footer{padding-bottom:44px}.line{margin-bottom:22px}}
 @media(max-width:380px){.pill .pour{padding-inline:20px}.pill input{padding-left:16px}}
+@media(max-width:940px){.hero h1{font-size:min(60px,(100vw - max(36px,8vw))/8.8)}.hero .seg{margin-top:40px}}
+@media(max-width:370px){.hero h1{font-size:40px}.hero .seg{margin-top:34px}}
