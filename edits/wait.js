@@ -1,0 +1,160 @@
+// The waitlist page. The player and the row of posted edits are the shop's own code, put in by scripts/waitlist.mjs.
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const films = window.FILMS, order = ['story', 'game'], home = $('#home');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let plan = location.hash === '#game' ? 'game' : 'story';
+  function pick(p) {
+    plan = p; $$('[data-for]').forEach(e => e.hidden = e.dataset.for !== p);
+    $('.seg').style.setProperty('--k', order.indexOf(p));
+    $$('.seg button').forEach(b => { const on = b.dataset.plan === p; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    if (F !== films[p]) show(p);
+  }
+  $('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.plan); });
+  $('.seg').addEventListener('keydown', e => { if (!/^Arrow/.test(e.key)) return; e.preventDefault(); pick(order[1 - order.indexOf(plan)]); $('.seg [aria-checked=true]').focus(); });
+
+  // ---- The player: one of his films over its own timeline. Drag the timeline to pull the film along; the groove under it is the whole film ----
+  const film = $('#film'), bar = $('#bar'), map = $('#map'), tape = window.TIMELINE?.($('#tape'));
+  if (!tape) bar.classList.add('bare'); // no timeline data: the groove alone is the bar
+  let F, dur = 1, fresh = true, drag = false, grab = null, want = 0, asked = 0, playAfter = false, auto = false, seen = true, inView = true, lineNow = -1, secNow = -1, last = -1, tile = null;
+  const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const start = () => film.play().catch(() => {});
+  function show(p) {
+    const go = F ? !film.paused || auto : !still;
+    F = films[p]; dur = F.length; fresh = true; auto = false; lineNow = secNow = last = -1;
+    film.poster = F.poster; film.src = F.src; film.setAttribute('aria-label', F.label); if (go) tile ? auto = true : start();
+    $('#views').textContent = F.views ? `${F.views} views on ${F.on}` : '';
+    tape?.show(p); bar.setAttribute('aria-valuemax', Math.round(dur)); paint(0);
+  }
+  function paint(t) {
+    bar.style.setProperty('--p', Math.min(1, Math.max(0, t / dur)).toFixed(4));
+    if (tape && inView) tape.draw(t);
+    let i = 0; while (i + 1 < F.shots.length && F.shots[i + 1][0] <= t + .02) i++;
+    const s = Math.floor(t); if (s === secNow && i === lineNow) return;
+    secNow = s; lineNow = i; $('#clock').textContent = clock(t) + ' / ' + clock(dur);
+    bar.setAttribute('aria-valuenow', s); bar.setAttribute('aria-valuetext', `${clock(t)} of ${clock(dur)}, ${F.shots[i][1]}`);
+  }
+  // Nothing is drawn unless the film's time moved or the timeline asked to be (a picture arrived, it changed size), and never off screen.
+  function frame() { requestAnimationFrame(frame); if (home.hidden || drag) return; const t = film.currentTime; if (t !== last) paint(last = t); else if (tape?.dirty && inView) tape.draw(t); }
+  film.addEventListener('loadedmetadata', () => { if (isFinite(film.duration) && film.duration > 1) dur = film.duration; });
+  // While a finger is dragging, the timeline follows it at once and the film catches up one seek at a time.
+  const seek = t => { t = Math.min(dur - .05, Math.max(0, t)); fresh = false; want = t; if (!drag || !film.seeking) film.currentTime = asked = t; paint(last = t); };
+  film.addEventListener('seeked', () => { if (drag && want !== asked) film.currentTime = asked = want; });
+  const under = e => { const r = map.getBoundingClientRect(); return (e.clientX - r.left) / r.width * dur; };
+  const hold = () => { if (drag) return; drag = true; bar.classList.add('held'); if (tape) tape.held = true; playAfter = !film.paused; film.pause(); };
+  // A press does nothing until it moves sideways, so a swipe up or down that starts here still scrolls the page and the film plays on.
+  bar.addEventListener('pointerdown', e => {
+    if (e.button) return; e.preventDefault(); bar.classList.add('quiet'); bar.focus({ preventScroll: true }); bar.setPointerCapture(e.pointerId); // focused for the arrow keys, without the ring
+    grab = { x: e.clientX, t: last < 0 ? film.currentTime : last, map: !tape || !!e.target.closest('.map') };
+    if (grab.map && e.pointerType === 'mouse') { hold(); seek(under(e)); }
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!grab) return; if (!drag) { if (Math.abs(e.clientX - grab.x) < 4) return; hold(); }
+    seek(grab.map ? under(e) : grab.t - (e.clientX - grab.x) / tape.pps);
+  });
+  const drop = e => {
+    const g = grab; if (!g) return; grab = null;
+    if (!drag) { if (e.type === 'pointerup') seek(g.map ? under(e) : film.currentTime + (e.clientX - tape.head) / tape.pps); return; } // a tap goes to that spot
+    drag = false; bar.classList.remove('held'); if (tape) tape.held = false; if (want !== asked) film.currentTime = asked = want; if (playAfter) start();
+  };
+  bar.addEventListener('pointerup', drop); bar.addEventListener('pointercancel', drop); bar.addEventListener('lostpointercapture', drop);
+  bar.addEventListener('blur', () => bar.classList.remove('quiet'));
+  bar.addEventListener('keydown', e => {
+    bar.classList.remove('quiet');
+    const hop = dur > 60 ? 3 : 1, t = film.currentTime, to = { ArrowRight: t + hop, ArrowUp: t + hop, ArrowLeft: t - hop, ArrowDown: t - hop, PageUp: t + dur / 6, PageDown: t - dur / 6, Home: 0, End: dur }[e.key];
+    if (to !== undefined) { e.preventDefault(); seek(to); }
+  });
+  if (tape) {
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) tape.dirty = true; }).observe(bar);
+    // The timeline's pictures wait until the film has been playing a moment, or for the page to have finished loading if it never starts.
+    const pics = () => tape.start(); film.addEventListener('playing', () => setTimeout(pics, 700), { once: true });
+    document.readyState === 'complete' ? setTimeout(pics, 1500) : addEventListener('load', () => setTimeout(pics, 1500), { once: true });
+  }
+
+  const playBtn = $('#play'), soundBtn = $('#sound'), tap = $('#tap');
+  function state() {
+    if (drag) return; const on = !film.paused;
+    playBtn.setAttribute('aria-label', on ? 'Pause' : 'Play'); $('#play-icon').innerHTML = on ? '<path d="M9 7v10M15 7v10"/>' : '<path d="M9 6.5v11l8.5-5.5z" fill="currentColor"/>';
+    soundBtn.setAttribute('aria-checked', !film.muted); tap.hidden = !film.muted;
+  }
+  ['play', 'pause', 'volumechange', 'emptied'].forEach(n => film.addEventListener(n, state));
+  const toggle = () => { auto = false; fresh = false; film.paused ? start() : film.pause(); };
+  // Sound is on by default, but browsers hold it back until the first touch. So it comes on at that touch, wherever it lands,
+  // and the edit starts over so the song is heard from its first note. Turning it off by hand, or pausing, ends the waiting.
+  let waiting = true;
+  async function sound(on) {
+    auto = false; waiting = false; if (!on) { film.muted = true; return; }
+    film.muted = false; if (fresh) film.currentTime = 0; fresh = false;
+    try { await film.play(); } catch (x) { if (x.name === 'NotAllowedError') { film.muted = true; waiting = true; if (!still) start(); } }
+  }
+  playBtn.onclick = () => { const ask = waiting && film.paused; waiting = false; ask ? sound(true) : toggle(); };
+  film.onclick = () => waiting ? sound(true) : toggle();
+  soundBtn.onclick = () => sound(film.muted); tap.onclick = () => sound(true);
+  const touched = e => { if (waiting && seen && !tile && !home.hidden && !drag && !e.target.closest?.('.deck,.tile')) sound(true); };
+  addEventListener('click', touched); addEventListener('touchend', e => { if (navigator.userActivation?.isActive) touched(e); }, { passive: true }); // iPhones send no click for a touch on plain page
+  bar.addEventListener('pointerup', () => { if (waiting) { waiting = false; film.muted = false; } });
+  // Leaving: a silent film stops and starts again by itself; one with sound stops and waits to be asked.
+  const rest = () => { if (!film.paused) { auto = film.muted; film.pause(); } };
+  const wake = () => { if (auto && seen && !tile && !home.hidden && !document.hidden) { auto = false; start(); } };
+  document.addEventListener('visibilitychange', () => document.hidden ? rest() : wake());
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); else if (film.muted) rest(); }).observe(film);
+
+  // ---- More of his edits: a row of posted ones. Nothing but the covers loads until one is tapped, and only one thing plays at a time ----
+  const TALL = 406, row = $('#posted'), glyph = on => `<svg viewBox="0 0 24 24" aria-hidden="true">${on ? '<path d="M9 7v10M15 7v10"/>' : '<path d="M9 6.5v11l8.5-5.5z" fill="currentColor"/>'}</svg>`;
+  const mark = (t, on) => { t.b.setAttribute('aria-pressed', on); t.b.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} the ${t.e.place} edit${on ? '' : ' with sound'}`); t.b.lastElementChild.innerHTML = glyph(on); };
+  function hush(andWake) { if (!tile) return; const t = tile; tile = null; t.v.pause(); mark(t, false); if (andWake) wake(); }
+  const away = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && tile?.b === e.target) hush(true); }));
+  (window.POSTED || []).forEach(e => {
+    const li = document.createElement('li'), b = document.createElement('button'), img = new Image(), dot = document.createElement('i'), name = document.createElement('b'), n = document.createElement('small'), t = { e, b, v: null };
+    b.type = 'button'; b.className = 'tile'; b.dataset.edit = e.id;
+    img.src = `posted/${e.id}.jpg`; img.alt = ''; img.loading = 'lazy';
+    name.textContent = e.place; n.textContent = e.views + ' views'; b.append(img, dot); li.append(b, name, n); row.append(li); mark(t, false); away.observe(b);
+    b.onclick = () => {
+      if (tile === t) return hush(true); // a second tap pauses it
+      hush(false); rest();
+      if (!t.v) { // the film is asked for only now
+        const v = t.v = document.createElement('video'); v.playsInline = true; v.preload = 'none'; v.src = `posted/${e.id}.mp4`;
+        const z = Math.max(1, TALL / e.box[1]) * 100; // every tile is one shape: the film is sized so its picture, without the black bars, fills it
+        v.style.cssText = `width:${z.toFixed(2)}%;left:${((100 - z) / 2).toFixed(2)}%;top:${(50 - (e.box[0] + e.box[1] / 2) / TALL * z).toFixed(2)}%`;
+        v.addEventListener('playing', () => b.classList.add('live'));
+        v.addEventListener('ended', () => { v.currentTime = 0; b.classList.remove('live'); if (tile === t) hush(true); });
+        b.prepend(v);
+      }
+      tile = t; mark(t, true); t.v.play().catch(() => { if (tile === t) hush(true); });
+    };
+  });
+  film.addEventListener('play', () => { if (!film.paused) hush(false); }); // the main film starting stops a tile
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hush(false); });
+  const prev = $('#row-prev'), next = $('#row-next');
+  const ends = () => { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4; };
+  const slide = d => row.scrollBy({ left: d * row.clientWidth * .8, behavior: still ? 'auto' : 'smooth' });
+  prev.onclick = () => slide(-1); next.onclick = () => slide(1); row.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+
+  // ---- Joining the list ----
+  const real = /(^|\.)gettracka\.com$/.test(location.hostname), ua = navigator.userAgent;
+  const source = /TikTok|musical_ly|BytedanceWebview|trill_/i.test(ua) ? 'tiktok' : /Barcelona/i.test(ua) ? 'threads' : /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'facebook' : 'none';
+  const joined = () => $$('.join').forEach(f => {
+    const d = document.createElement('p'); d.className = 'join joined'; d.setAttribute('role', 'status');
+    d.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12.5 3.4 3.4L17 9"/></svg>${real ? "You're on the list." : 'This is a preview. Nothing was saved.'}`; f.replaceWith(d);
+  });
+  let busy = false;
+  $$('.join').forEach(f => {
+    const input = f.querySelector('[type=email]'), err = f.querySelector('.err'), go = f.querySelector('button');
+    const say = t => { err.textContent = t; t ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); };
+    input.oninput = () => say('');
+    f.onsubmit = async e => {
+      e.preventDefault(); if (busy) return; const email = input.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say(email ? "That email doesn't look right." : 'Enter your email.'); return input.focus(); }
+      if (!real) return joined();
+      busy = go.disabled = true; say('');
+      try {
+        const r = await fetch('https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/edit-waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, kit: plan, source, tk_hp_9: f.querySelector('.trap input').value }) });
+        const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || '');
+        window.tvTrack?.('web_edits_waitlist_joined', { kit: plan }); joined(); // never the email
+      } catch (x) { say(x.message && x.name === 'Error' ? x.message : "That didn't go through. Try again."); }
+      busy = go.disabled = false;
+    };
+  });
+  pick(plan); state(); frame(); // frame: the shop's loop that moves the timeline with the film
+}
