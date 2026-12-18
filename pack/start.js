@@ -23,6 +23,10 @@
    rare, double, ultra, illus, sir) forces card ten's tier. ?nopack keeps it
    off. &entry=a (or b, c) shows one of the entrance options (pack.css). */
 (function () {
+  // OFF since 12-18 (his word: take it off the site, keep the code, see how a week or two
+  // goes without it). true brings it back for every visitor; bump start.js?v= in index.html
+  // either way. ?pack=1 still opens it for a look while it is off.
+  var ON = false;
   var q = location.search;
   if (/[?&]nopack(=|&|$)/.test(q)) return;
   // The TikTok handoff (escape.js, 11-11): this load is on its way to the store, in TikTok
@@ -30,6 +34,7 @@
   if (/[?&]app=/.test(q)) return;
   var m = /[?&]pack=([a-z0-9]+)/.exec(q);
   var preview = !!m;
+  if (!ON && !preview) return;
   var hit = m && /^(common|uncommon|rare|double|ultra|illus|sir|hyper)$/.test(m[1]) ? m[1] : null;
   var entry = /[?&]entry=([abc])(&|$)/.exec(q);
   var KEY = 'tv_pack_seen';

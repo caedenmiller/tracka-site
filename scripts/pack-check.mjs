@@ -57,7 +57,11 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': '
 const server = createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (path.endsWith('/')) path += 'index.html';
-  try { const body = await readFile(join(SITE, path)); res.writeHead(200, { 'Content-Type': TYPES[extname(path)] || 'application/octet-stream' }); res.end(body); }
+  try {
+    let body = await readFile(join(SITE, path));
+    // The pack is off for visitors since 12-18 (ON in start.js); these checks are about it being on
+    if (path === '/pack/start.js') body = String(body).replace('var ON = false;', 'var ON = true;');
+    res.writeHead(200, { 'Content-Type': TYPES[extname(path)] || 'application/octet-stream' }); res.end(body); }
   catch {
     // GitHub Pages answers a page address it doesn't have with 404.html (status 404); the binder pages live on that
     if (!extname(path) || extname(path) === '.html') { res.writeHead(404, { 'Content-Type': 'text/html' }); res.end(await readFile(join(SITE, '404.html'))); }
