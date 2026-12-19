@@ -63,7 +63,7 @@ window.TIMELINE = canvas => {
   function draw(t) {
     dirty = false; if (!w || !kit) return;
     // The line starts at the left edge with the film and walks to its place, so the first second is not half empty.
-    // While a finger has the timeline the line stays where it was, then glides to where it belongs.
+    // While a finger has the groove the line stays where it was, then glides to where it belongs.
     const home = Math.min(Math.round(w * HEAD), EDGE + t * pps);
     if (P < 0 || still && !held || !held && Math.abs(home - P) < 2.5) P = home; else if (!held) { P += (home - P) * .25; dirty = true; }
     const k = kit, X = s => P + (s - t) * pps, t0 = t - P / pps, t1 = t + (w - P) / pps;
@@ -103,8 +103,6 @@ window.TIMELINE = canvas => {
     start() { if (ready) return; ready = true; if (kit) fetchPic(kit); }, // the pictures may load from now on
     draw,
     get dirty() { return dirty; }, set dirty(v) { dirty = v; },
-    get pps() { return pps; }, // screen pixels per second of film
-    get head() { return canvas.getBoundingClientRect().left + P; }, // where the line is on the page
     set held(v) { held = v; dirty = true; },
   };
 };

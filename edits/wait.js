@@ -19,7 +19,7 @@
   const ride = () => rider.classList.toggle('riding', rider.offsetTop > 2); addEventListener('scroll', ride, { passive: true });
   $$('.seg').forEach(s => s.addEventListener('keydown', e => { if (!/^Arrow/.test(e.key)) return; e.preventDefault(); pick(order[1 - order.indexOf(plan)]); s.querySelector('[aria-checked=true]').focus(); }));
 
-  // ---- The player: one of his films over its own timeline. Drag the timeline to pull the film along; the groove under it is the whole film ----
+  // ---- The player: one of his films over its own timeline. The timeline is only to look at (his call 12-18: a thumb scrolling past it cut the music); the groove under it is the one place to skip ----
   const film = window.INLINE ? INLINE($('#film')) : $('#film'), bar = $('#bar'), map = $('#map'), tape = window.TIMELINE?.($('#tape'));
   if (!tape) bar.classList.add('bare'); // no timeline data: the groove alone is the bar
   let F, dur = 1, fresh = true, drag = false, grab = null, want = 0, asked = 0, playAfter = false, auto = false, seen = true, inView = true, lineNow = -1, secNow = -1, last = -1, tile = null;
@@ -48,22 +48,22 @@
   film.addEventListener('seeked', () => { if (drag && want !== asked) film.currentTime = asked = want; });
   const under = e => { const r = map.getBoundingClientRect(); return (e.clientX - r.left) / r.width * dur; };
   const hold = () => { if (drag) return; drag = true; bar.classList.add('held'); if (tape) tape.held = true; playAfter = !film.paused; film.pause(); };
-  // A press does nothing until it moves sideways, so a swipe up or down that starts here still scrolls the page and the film plays on.
-  bar.addEventListener('pointerdown', e => {
-    if (e.button) return; e.preventDefault(); bar.classList.add('quiet'); bar.focus({ preventScroll: true }); bar.setPointerCapture(e.pointerId); // focused for the arrow keys, without the ring
-    grab = { x: e.clientX, t: last < 0 ? film.currentTime : last, map: !tape || !!e.target.closest('.map') };
-    if (grab.map && e.pointerType === 'mouse') { hold(); seek(under(e)); }
+  // Only the groove listens. A press does nothing until it moves more sideways than up or down, so a swipe that starts here still scrolls the page and the film plays on.
+  map.addEventListener('pointerdown', e => {
+    if (e.button) return; e.preventDefault(); bar.classList.add('quiet'); bar.focus({ preventScroll: true }); map.setPointerCapture(e.pointerId); // focused for the arrow keys, without the ring
+    grab = { x: e.clientX, y: e.clientY };
+    if (e.pointerType === 'mouse') { hold(); seek(under(e)); }
   });
-  bar.addEventListener('pointermove', e => {
-    if (!grab) return; if (!drag) { if (Math.abs(e.clientX - grab.x) < 4) return; hold(); }
-    seek(grab.map ? under(e) : grab.t - (e.clientX - grab.x) / tape.pps);
+  map.addEventListener('pointermove', e => {
+    if (!grab) return; if (!drag) { const dx = Math.abs(e.clientX - grab.x); if (dx < 4 || dx <= Math.abs(e.clientY - grab.y)) return; hold(); }
+    seek(under(e));
   });
   const drop = e => {
-    const g = grab; if (!g) return; grab = null;
-    if (!drag) { if (e.type === 'pointerup') seek(g.map ? under(e) : film.currentTime + (e.clientX - tape.head) / tape.pps); return; } // a tap goes to that spot
+    if (!grab) return; grab = null;
+    if (!drag) { if (e.type === 'pointerup') seek(under(e)); return; } // a tap goes to that spot
     drag = false; bar.classList.remove('held'); if (tape) tape.held = false; if (want !== asked) film.currentTime = asked = want; if (playAfter) start();
   };
-  bar.addEventListener('pointerup', drop); bar.addEventListener('pointercancel', drop); bar.addEventListener('lostpointercapture', drop);
+  map.addEventListener('pointerup', drop); map.addEventListener('pointercancel', drop); map.addEventListener('lostpointercapture', drop);
   bar.addEventListener('blur', () => bar.classList.remove('quiet'));
   bar.addEventListener('keydown', e => {
     bar.classList.remove('quiet');
@@ -98,7 +98,7 @@
   soundBtn.onclick = () => sound(film.muted); tap.onclick = () => sound(true);
   const touched = e => { if (waiting && seen && !tile && !home.hidden && !drag && !e.target.closest?.('.deck,.tile')) sound(true); };
   addEventListener('click', touched); addEventListener('touchend', e => { if (navigator.userActivation?.isActive) touched(e); }, { passive: true }); // iPhones send no click for a touch on plain page
-  bar.addEventListener('pointerup', () => { if (waiting) { waiting = false; film.muted = false; } });
+  map.addEventListener('pointerup', () => { if (waiting) { waiting = false; film.muted = false; } });
   // Leaving: a silent film stops and starts again by itself; one with sound stops and waits to be asked.
   const rest = () => { if (!film.paused) { auto = film.muted; film.pause(); } };
   const wake = () => { if (auto && seen && !tile && !home.hidden && !document.hidden) { auto = false; start(); } };
