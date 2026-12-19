@@ -113,6 +113,7 @@ figcaption{font-size:14px;line-height:1.35;color:var(--mute);margin-top:9px}
 /* What people wrote under each one. */
 .wrote{display:grid;gap:11px;margin-top:15px}.wrote li{padding:13px 15px 11px;border-radius:18px;background:linear-gradient(145deg,#f7f9f7,#e7eae8);box-shadow:4px 6px 14px rgba(155,166,160,.5),-4px -4px 10px var(--hi)}
 .wrote p{font-size:16px;line-height:1.35;letter-spacing:-.01em;overflow-wrap:anywhere}.wrote div{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;line-height:18px;color:var(--mute)}
+.wrote img{display:block;width:auto;height:auto;max-width:100%;max-height:150px;margin-top:9px;border-radius:12px}
 .wrote span,.wrote em{display:flex;align-items:center;gap:5px;font-style:normal}.wrote svg{width:13px;fill:currentColor;stroke:none}.wrote em{color:#c93f5c;font-weight:600;font-variant-numeric:tabular-nums}.wrote em svg{width:15px}
 
 /* ---- Comments: his screenshots as they are, whatever size they come in ---- */

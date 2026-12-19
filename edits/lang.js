@@ -38,7 +38,7 @@
     'Something broke on our side. Try again later.': ['Algo falló de nuestro lado. Inténtalo más tarde.', 'こちら側で問題が発生しました。あとでもう一度お試しください。', 'Bei uns ist etwas schiefgelaufen. Versuch es später noch mal.', 'Un problème est survenu de notre côté. Réessaie plus tard.', 'Algo deu errado do nosso lado. Tente mais tarde.'],
     'Lake Verity': ['Lago Veraz', 'シンジ湖', 'See der Wahrheit', 'Lac Vérité', 0], 'Eterna Forest': ['Bosque Vetusto', 'ハクタイの森', 'Ewigwald', 'Forêt Vestigion', 0], 'Canalave City': ['Ciudad Canal', 'ミオシティ', 'Fleetburg', 'Joliberges', 0],
     'Aspertia City': ['Ciudad Engobe', 'ヒオウギシティ', 'Eventura City', 'Pavonnay', 0], 'Undella Town': ['Pueblo Arenisca', 'サザナミタウン', 'Ondula', 'Vaguelone', 0], 'Littleroot': ['Villa Raíz', 'ミシロタウン', 'Wurzelheim', 'Bourg-en-Vol', 0],
-    'Cianwood City': ['Ciudad Orquídea', 'タンバシティ', 'Anemonia City', 'Irisia', 0], 'Kalos': [0, 'カロス地方', 0, 0, 0], 'Hoenn': [0, 'ホウエン地方', 0, 0, 0], 'Alola': [0, 'アローラ地方', 0, 0, 0],
+    'Cianwood City': ['Ciudad Orquídea', 'タンバシティ', 'Anemonia City', 'Irisia', 0], 'Kalos': [0, 'カロス地方', 0, 0, 0], 'Omega Ruby Alpha Sapphire': ['Rubí Omega Zafiro Alfa', 'オメガルビー アルファサファイア', 'Omega Rubin Alpha Saphir', 'Rubis Oméga Saphir Alpha', 0], 'Alola': [0, 'アローラ地方', 0, 0, 0],
     'A story edit of Twinleaf Town': ['Un edit de historia de Pueblo Hojaverde', 'フタバタウンのストーリー編集', 'Ein Story-Edit von Zweiblattdorf', 'Un edit histoire de Bonaugure', 'Um edit de história de Twinleaf Town'],
     'A game edit of HeartGold and SoulSilver': ['Un edit de HeartGold y SoulSilver', 'ハートゴールド・ソウルシルバーのゲーム編集', 'Ein Game-Edit von HeartGold und SoulSilver', 'Un edit de HeartGold et SoulSilver', 'Um edit de HeartGold e SoulSilver'],
     // what is on screen, read out by screen readers
