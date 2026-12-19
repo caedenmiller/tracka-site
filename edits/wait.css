@@ -32,3 +32,30 @@
 @media(prefers-reduced-motion:reduce){.pick{transition:none}}
 @media(max-width:600px){.pick{width:calc(100% - 28px)}.join{width:min(472px,100% - 28px)}.hero .stage{margin-top:9px}header{padding-block:8px 0}.hero{padding-top:4px}}
 @media(max-width:345px){.pick,.join{width:100%}}
+/* What the kit walks you through: four steps, each shown working. */
+.say{font-size:18px;line-height:1.35;color:var(--mute);letter-spacing:-.01em}
+.hero .say{grid-area:3/1;margin-top:25px}.hero .join{grid-area:4/1;margin-top:33px}
+#kit h2{margin-bottom:20px}#kit .top{width:max-content;max-width:100%}.seg.small{width:0;min-width:100%;padding:4px;margin-bottom:clamp(24px,3vw,34px)}.seg.small button{min-height:44px;padding:4px}.seg.small b{font-size:15px}.seg.small i{inset:4px 50% 4px 4px}
+.parts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.parts4 li{padding:12px 12px 20px;border-radius:38px;background:linear-gradient(150deg,#f1f3f1,#e6e9e7);box-shadow:var(--up),inset 1px 1px 1px #fff}
+.parts4 h3{margin:16px 8px 0;font-size:19px}
+.pane{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--sunk);box-shadow:var(--in)}
+.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fan img{inset:auto;width:56%;height:56%;top:22%;left:22%;border-radius:16px;border:3px solid #fff;box-shadow:0 8px 18px rgba(60,72,66,.3)}
+.fan img:nth-child(1){transform:translate(-30%,-14%) rotate(-8deg)}.fan img:nth-child(3){transform:translate(30%,14%) rotate(8deg)}
+.ink img:first-child{filter:grayscale(1) contrast(2.6) brightness(1.75)}.ink img:last-child{animation:ink 4.5s ease-in-out infinite alternate}
+.ink::after{content:"";position:absolute;inset-block:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.25);animation:inkline 4.5s ease-in-out infinite alternate}
+@keyframes ink{0%,12%{clip-path:inset(0 0 0 88%)}88%,100%{clip-path:inset(0 0 0 12%)}}@keyframes inkline{0%,12%{left:88%}88%,100%{left:12%}}
+.flip img{opacity:0;animation:flip 2.4s steps(1) infinite}.flip img:nth-child(1){animation-name:flip1}.flip img:nth-child(2){animation-name:flip2}.flip img:nth-child(3){animation-name:flip3}
+@keyframes flip1{0%{opacity:1}40%,100%{opacity:0}}@keyframes flip2{0%{opacity:0}40%{opacity:1}50%,100%{opacity:0}}@keyframes flip3{0%{opacity:0}50%,100%{opacity:1}}
+.four img{animation-duration:1.5s}.four img:nth-child(1){animation-name:beat1}.four img:nth-child(2){animation-name:beat2}.four img:nth-child(3){animation-name:beat3}
+@keyframes beat1{0%{opacity:1}33.3%,100%{opacity:0}}@keyframes beat2{0%{opacity:0}33.3%{opacity:1}66.6%,100%{opacity:0}}@keyframes beat3{0%{opacity:0}66.6%,100%{opacity:1}}
+.song span{position:absolute;inset:0 13%;display:flex;align-items:center;justify-content:space-between}
+.song i{width:8%;height:calc(var(--h)*1%);border-radius:9px;background:#bcc5c0}
+.song span+span{animation:lit 3.2s linear infinite}.song span+span i{background:var(--p2)} /* the same notes in pink, uncovered as the line passes */
+.song::after{content:"";position:absolute;inset-block:12%;left:13%;width:2px;margin-left:-1px;background:var(--p3);animation:head 3.2s linear infinite}
+@keyframes lit{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes head{to{left:87%}}
+.post img{inset:9% 27%;width:46%;height:82%;border-radius:18px;border:4px solid #1d2422;box-shadow:0 10px 22px rgba(60,72,66,.35)}
+@media(max-width:940px){.hero .say{margin-top:18px}.hero .join{margin-top:24px}.parts4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.say{font-size:16px}.hero .say{margin-top:17px}.hero .join{margin-top:23px}.parts4{gap:14px}.parts4 li{padding:9px 9px 16px;border-radius:30px}.pane{border-radius:22px}.parts4 h3{font-size:17px;margin:12px 6px 0}.fan img{border-radius:12px;border-width:2px}}
+@media(prefers-reduced-motion:reduce){.pane *,.pane::after{animation:none!important}.flip img:last-child{opacity:1}.song span+span{clip-path:inset(0 50% 0 0)}.song::after{left:50%}}

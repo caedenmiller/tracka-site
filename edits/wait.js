@@ -7,16 +7,17 @@
   let plan = location.hash === '#game' ? 'game' : 'story';
   function pick(p) {
     plan = p; $$('[data-for]').forEach(e => e.hidden = e.dataset.for !== p);
-    $('.seg').style.setProperty('--k', order.indexOf(p));
+    $$('.seg').forEach(s => s.style.setProperty('--k', order.indexOf(p)));
     $$('.seg button').forEach(b => { const on = b.dataset.plan === p; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     if (F !== films[p]) show(p);
   }
-  $('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.plan); back(); } });
+  // Every picker on the page is the same choice. Only the one on the player brings the film back into view.
+  $$('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.plan); if (s.closest('#pick')) back(); } }));
   // The picker rides along over the film as the page scrolls. Choosing the other kind from down there brings the film back into view.
   const stage = $('.stage'), rider = $('#pick');
   function back() { const r = $('.screen').getBoundingClientRect(); if (r.top + r.height * .45 < 0) stage.scrollIntoView({ block: 'start', behavior: still ? 'instant' : 'smooth' }); }
   const ride = () => rider.classList.toggle('riding', rider.offsetTop > 2); addEventListener('scroll', ride, { passive: true });
-  $('.seg').addEventListener('keydown', e => { if (!/^Arrow/.test(e.key)) return; e.preventDefault(); pick(order[1 - order.indexOf(plan)]); $('.seg [aria-checked=true]').focus(); });
+  $$('.seg').forEach(s => s.addEventListener('keydown', e => { if (!/^Arrow/.test(e.key)) return; e.preventDefault(); pick(order[1 - order.indexOf(plan)]); s.querySelector('[aria-checked=true]').focus(); }));
 
   // ---- The player: one of his films over its own timeline. Drag the timeline to pull the film along; the groove under it is the whole film ----
   const film = window.INLINE ? INLINE($('#film')) : $('#film'), bar = $('#bar'), map = $('#map'), tape = window.TIMELINE?.($('#tape'));
