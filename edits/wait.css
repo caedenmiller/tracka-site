@@ -37,8 +37,10 @@
 @media(max-width:940px){.lead{display:contents}.lead>*{grid-area:auto!important}}
 /* The app's own logo in the middle of the footer goes to Tracka's site. */
 footer{display:grid;grid-template-columns:1fr auto 1fr}footer nav{justify-self:end}footer .app{padding:0}.app img{border-radius:11px}
+/* Room above the shots for the song's notes. */
+.tape{height:186px}@media(max-width:600px){.tape{height:154px}}@media(min-width:601px) and (max-height:760px){.tape{height:168px}}
 /* What the kit walks you through: four steps, each shown working. */
-.say{font-size:18px;line-height:1.35;color:var(--mute);letter-spacing:-.01em}
+.say{font-size:18px;line-height:1.35;color:var(--mute);letter-spacing:-.01em;text-wrap:balance}
 .hero .say{grid-area:3/1;margin-top:25px}.hero .join{grid-area:4/1;margin-top:33px}
 #kit h2{margin-bottom:20px}#kit .top{width:max-content;max-width:100%}.seg.small{width:0;min-width:100%;padding:4px;margin-bottom:clamp(24px,3vw,34px)}.seg.small button{min-height:44px;padding:4px}.seg.small b{font-size:15px}.seg.small i{inset:4px 50% 4px 4px}
 .parts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}

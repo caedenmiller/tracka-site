@@ -48,8 +48,9 @@
   film.addEventListener('seeked', () => { if (drag && want !== asked) film.currentTime = asked = want; });
   const under = e => { const r = map.getBoundingClientRect(); return (e.clientX - r.left) / r.width * dur; };
   const hold = () => { if (drag) return; drag = true; bar.classList.add('held'); if (tape) tape.held = true; playAfter = !film.paused; film.pause(); };
-  // A finger has to move clearly sideways to take hold (14px, and twice as far across as up or down). The moment it looks like a scroll it is let go
-  // until the next touch, so scrolling past never cuts the music. The timeline stays draggable so a sideways swipe here doesn't send the browser back a page.
+  // A finger takes hold once it has gone 10px, more across than up or down. Until then nothing happens, and it is never locked out: a thumb moves in a curve
+  // (he found the stricter rule of 12-18 "stuck"). A real scroll is taken over by the browser (touch-action), which ends the touch here, so the music plays on.
+  // The timeline stays draggable so a sideways swipe here doesn't send the browser back a page.
   bar.addEventListener('pointerdown', e => {
     if (e.button) return; e.preventDefault(); bar.classList.add('quiet'); bar.focus({ preventScroll: true }); bar.setPointerCapture(e.pointerId); // focused for the arrow keys, without the ring
     grab = { x: e.clientX, y: e.clientY, t: 0, map: !tape || !!e.target.closest('.map') };
@@ -59,16 +60,15 @@
     if (!grab) return;
     if (!drag) {
       const dx = Math.abs(e.clientX - grab.x), dy = Math.abs(e.clientY - grab.y), mouse = e.pointerType === 'mouse';
-      if (!mouse && dy >= 8 && dy * 2 >= dx) { grab = null; return; } // a scroll
-      if (dx < (mouse ? 4 : 14)) return;
-      hold(); grab.x = e.clientX; grab.t = last < 0 ? film.currentTime : last; // from here, so the film doesn't jump by the distance it took to be sure
+      if (dx < (mouse ? 4 : 10) || !mouse && dx < dy * 1.2) return;
+      hold(); grab.t = last < 0 ? film.currentTime : last; // measured from where the finger came down, so the strip sits under the thumb
     }
     seek(grab.map ? under(e) : grab.t - (e.clientX - grab.x) / tape.pps);
   });
   const drop = e => {
     const g = grab; if (!g) return; grab = null; const up = e.type === 'pointerup';
     if (drag) { drag = false; bar.classList.remove('held'); if (tape) tape.held = false; if (want !== asked) film.currentTime = asked = want; if (playAfter) start(); }
-    else if (up && g.map) seek(under(e)); else return; // a tap skips on the groove; on the timeline it does nothing
+    else if (up && g.map && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 10) seek(under(e)); else return; // a tap skips on the groove; on the timeline it does nothing
     if (up && waiting) { waiting = false; film.muted = false; }
   };
   bar.addEventListener('pointerup', drop); bar.addEventListener('pointercancel', drop); bar.addEventListener('lostpointercapture', drop);

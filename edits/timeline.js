@@ -5,10 +5,25 @@
 window.TIMELINE = canvas => {
   const W = window.WORK, ctx = W && canvas.getContext && canvas.getContext('2d'); if (!ctx) return null;
   const GREY = '#a3ada8', SOFT = '#c2c9c5', DARK = '#6c7672', PINK = '#e6465a', ROSE = '#f08296', CUT = 'rgba(29,36,34,.17)';
-  const HEAD = .34, EDGE = 18, TOP = 5, PULSE = 15, LANES = TOP + PULSE + 5; // where the line sits across the width; the strip above the rows
+  const HEAD = .34, EDGE = 18, TOP = 5, PULSE = 15; // where the line sits across the width; the strip above the rows
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bar = (x, y, bw, bh, r) => { if (bw <= 0) return; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, bw, bh, Math.min(r, bw / 2)) : ctx.rect(x, y, bw, bh); ctx.fill(); };
   const kits = {};
+  // Five pastels from top to bottom (his call 12-18): the tune pink, the quiet notes lavender, then a blue of its own for each of the three rows of shots. Each: still to come, gone by, now.
+  const TUNE = ['#eec9cf', '#f2b3bf', '#f08fa2'], MIX = ['#d9cdda', '#d0bdd6', '#b79fd0'], SHOT = [['#c5cce8', '#b1bce6', '#8a9add'], ['#c0d8ea', '#a6cbe8', '#76b2e0'], ['#bfe0e2', '#a2d6da', '#6cc3ca']];
+  // With the songs' notes on the page (songs.js), the strip above the rows is the song itself: its tune, and one quiet line under it, on the same clock as the shots.
+  let strip = PULSE, lanes = TOP + PULSE + 5;
+  function song(key) {
+    const s = window.SONGS?.[key]; if (!s) return null;
+    const N = s.notes.map(([t, d, p, tune]) => ({ t: t / 1000, d: d / 1000, p, tune })), longest = Math.max(...N.map(n => n.d));
+    const span = v => { const l = N.filter(n => n.tune === v).map(n => n.p).sort((a, b) => a - b); return [l[Math.floor(l.length * .02)], l[Math.floor((l.length - 1) * .98)]]; }, R = [span(0), span(1)];
+    return (t, t0, t1, X, pps) => { for (const n of N) {
+      if (n.t > t1) break; if (n.t < t0 - longest) continue;
+      const into = t - n.t, on = into >= 0 && into < n.d, pop = !n.tune || into < 0 ? 0 : on ? Math.min(1, into / .05) : Math.max(0, 1 - (into - n.d) / .25), at = Math.min(1, Math.max(0, (n.p - R[n.tune][0]) / Math.max(1, R[n.tune][1] - R[n.tune][0])));
+      const bh = n.tune ? 4.5 + 2 * pop : 2.5, y = TOP + (n.tune ? 3 + (strip * .66 - 3) * (1 - at) : strip - 1 - 3 * at);
+      ctx.fillStyle = (n.tune ? TUNE : MIX)[on ? 2 : into >= 0 ? 1 : 0]; bar(X(n.t), y - bh / 2, Math.max(n.d * pps - 1.5, n.tune ? 4.5 : 2), bh, bh / 2);
+    } };
+  }
 
   { // Story: the layers of the drawn film. On a phone the places are left out, and Piplup shares a row with whoever is off screen.
     const s = W.story, f = 1 / s.fps, T = s.tracks;
@@ -48,8 +63,9 @@ window.TIMELINE = canvas => {
 
   let kit, w = 0, h = 0, dpr = 1, rows = [], pitch = 0, th = 0, pps = 1, P = -1, held = false, dirty = true, ready = false, now = '';
   function lay() { // how many rows fit, and how fast the film runs across them
-    if (!kit || !w) return; const n = w >= 400 && h >= 165 ? 4 : 3;
-    rows = kit.rows(n); pitch = (h - LANES - 3) / n; th = pitch - 6; pps = kit.pps(th, n); dirty = true;
+    if (!kit || !w) return; const n = !kit.song && w >= 400 && h >= 165 ? 4 : 3;
+    strip = kit.song ? h >= 180 ? 36 : 28 : PULSE; lanes = TOP + strip + 5;
+    rows = kit.rows(n); pitch = (h - lanes - 3) / n; th = pitch - 6; pps = kit.pps(th, n); dirty = true;
   }
   function size() {
     w = canvas.clientWidth; h = canvas.clientHeight; dpr = Math.min(devicePixelRatio || 1, 3);
@@ -71,15 +87,16 @@ window.TIMELINE = canvas => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
 
     ctx.fillStyle = CUT; for (const c of k.cuts) if (c >= t0 && c <= t1) ctx.fillRect(X(c) - .5, 0, 1, h);
-    k.pulse(t, t0, t1, X, pps);
+    (k.song || k.pulse)(t, t0, t1, X, pps);
+    const line = k.song ? 'notes' : 'pulse'; if (canvas.dataset.line !== line) canvas.dataset.line = line; // which strip is above the rows, for the checks
 
     const live = [], ids = [];
     const pic = (l, a) => { ctx.save(); ctx.globalAlpha = a; if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(l[4], l[5], l[6], l[7], 4); ctx.clip(); } ctx.drawImage(k.img, ...l); ctx.restore(); };
     rows.forEach((list, r) => {
-      const y = LANES + r * pitch, reach = th * 3 / pps; let c = list.length, i0 = -1, i1 = -1;
+      const y = lanes + r * pitch, reach = th * 3 / pps; let c = list.length, i0 = -1, i1 = -1;
       for (let i = 0; i < list.length; i++) { const p = list[i]; if (p.b > t && c > i) c = i; if (p.b > t0 - reach && p.a < t1) { if (i0 < 0) i0 = i; i1 = i; } }
       if (i0 < 0) return;
-      for (let i = i0; i <= i1; i++) { const p = list[i], on = p.a <= t && t < p.b, x = X(p.a) + 1; ctx.fillStyle = on ? DARK : GREY; bar(x, y + th + 2, Math.max(2, X(p.b) - 1 - x), 2.5, 1.25); if (on) ids.push(p.id); }
+      for (let i = i0; i <= i1; i++) { const p = list[i], on = p.a <= t && t < p.b, x = X(p.a) + 1; ctx.fillStyle = k.song ? SHOT[r][on ? 2 : p.b <= t ? 1 : 0] : on ? DARK : GREY; bar(x, y + th + 2, Math.max(2, X(p.b) - 1 - x), 2.5, 1.25); if (on) ids.push(p.id); }
       if (!fade) return;
       const put = i => { // held at the line while it is on screen; before and after, at rest against its own ends
         const p = list[i], [sx, sy, sw, sh] = p.c, z = th / Math.max(sh, sw / 3), dw = sw * z, dh = sh * z, a = X(p.a), b = X(p.b);
@@ -99,7 +116,7 @@ window.TIMELINE = canvas => {
 
   new ResizeObserver(size).observe(canvas);
   return {
-    show(which) { kit = kits[which]; P = -1; lay(); fetchPic(kit); dirty = true; },
+    show(which) { kit = kits[which]; if (kit.song === undefined) kit.song = song(which); P = -1; lay(); fetchPic(kit); dirty = true; },
     start() { if (ready) return; ready = true; if (kit) fetchPic(kit); }, // the pictures may load from now on
     draw,
     get dirty() { return dirty; }, set dirty(v) { dirty = v; },
