@@ -11,7 +11,11 @@
     $$('.seg button').forEach(b => { const on = b.dataset.plan === p; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     if (F !== films[p]) show(p);
   }
-  $('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.plan); });
+  $('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.plan); back(); } });
+  // The picker rides along over the film as the page scrolls. Choosing the other kind from down there brings the film back into view.
+  const stage = $('.stage'), rider = $('#pick');
+  function back() { const r = $('.screen').getBoundingClientRect(); if (r.top + r.height * .45 < 0) stage.scrollIntoView({ block: 'start', behavior: still ? 'instant' : 'smooth' }); }
+  const ride = () => rider.classList.toggle('riding', rider.offsetTop > 2); addEventListener('scroll', ride, { passive: true });
   $('.seg').addEventListener('keydown', e => { if (!/^Arrow/.test(e.key)) return; e.preventDefault(); pick(order[1 - order.indexOf(plan)]); $('.seg [aria-checked=true]').focus(); });
 
   // ---- The player: one of his films over its own timeline. Drag the timeline to pull the film along; the groove under it is the whole film ----
