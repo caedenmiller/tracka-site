@@ -81,7 +81,7 @@
       for (;;) {
         const { done, value } = await rd.read(); if (me !== run) { rd.cancel().catch(() => {}); return; } if (done) break;
         if (n + value.length > room.length) { const big = new Uint8Array(Math.max(room.length * 2, n + value.length)); big.set(room); room = big; }
-        room.set(value, n); n += value.length; buf = room; have = n;
+        room.set(value, n); n += value.length; buf = room; have = n; say('progress');
         if (!m && (m = read(room, n))) { if (t > m.dur) t = 0; say('loadedmetadata'); from = performance.now(); } if (m) wake();
       }
     }
@@ -89,7 +89,7 @@
     const prop = (n, g, s) => Object.defineProperty(c, n, { get: g, set: s });
     prop('src', () => src, v => {
       src = v; run++; load = 0; clear(); hush(); on = false; m = buf = null; have = next = t = 0; seeking = shown = told = false;
-      const id = v.split('/'), me = run; a.src = `sound/${id[1] === 'film.mp4' ? id[0] : id[1].replace('.mp4', '')}.mp4`;
+      const id = v.split('?')[0].split('/'), me = run; a.src = `sound/${id[1] === 'film.mp4' ? id[0] : id[1].replace('.mp4', '')}.mp4`;
       if (poster) { const p = new Image(); p.onload = () => { if (me === run && !shown) ctx.drawImage(p, 0, 0, c.width, c.height); }; p.src = poster; }
       say('emptied');
     });

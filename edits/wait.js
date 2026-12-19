@@ -24,10 +24,27 @@
   if (!tape) bar.classList.add('bare'); // no timeline data: the groove alone is the bar
   let F, dur = 1, fresh = true, drag = false, grab = null, want = 0, asked = 0, playAfter = false, auto = false, seen = true, inView = true, lineNow = -1, secNow = -1, last = -1, tile = null;
   const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  const start = () => film.play().catch(() => {});
+  // A film that fails to load, or stops getting an answer, stays dead until it is asked for again (his Instagram, 12-18: Play did nothing until he reopened the app).
+  // So it is asked for again: by itself when it should be playing and nothing comes, and at once when someone taps Play.
+  let wish = false, begun = false, sign = 0, moved = 0, eager = false, late = -1e9, tries = 0, again = 0, hopped = null; const now = () => performance.now(), dead = () => !!film.error;
+  const hung = ms => now() - moved > ms && (film.readyState > 2 || now() - sign > ms); // it has all it needs and stands still, or nothing comes in any more
+  const play = () => { wish = true; if (dead()) return revive(); if (film.paused) sign = moved = now(); return film.play(); };
+  const start = () => play().catch(x => { if (x.name === 'NotAllowedError') wish = false; });
+  const halt = () => { wish = false; film.pause(); };
+  function revive() {
+    const at = Math.max(0, last); tries++; sign = moved = now(); wish = true; begun = false; hopped = at > .1 ? at : null;
+    film.src = `${F.src}?again=${++again}`; return film.play(); // a new address, or the browser may wait behind the one that hangs; and in the same breath as the tap, or a phone won't allow the sound
+  }
+  film.addEventListener('loadedmetadata', () => { if (hopped !== null) { film.currentTime = hopped; hopped = null; } });
+  film.addEventListener('progress', () => sign = now()); film.addEventListener('playing', () => { if (eager) late = now(); eager = false; begun = true; sign = moved = now(); });
+  film.addEventListener('error', () => { if (wish && tries < 5) setTimeout(() => { if (wish && dead() && !document.hidden) revive().catch(() => {}); }, 600 * 2 ** tries); });
+  setInterval(() => {
+    if (!wish || drag || document.hidden || film.paused && !dead()) { if (!dead()) sign = moved = now(); return; }
+    if (hung(tries ? 8000 : 5000) && tries < 5) revive().catch(() => {});
+  }, 1000);
   function show(p) {
     const go = F ? !film.paused || auto : !still;
-    F = films[p]; dur = F.length; fresh = true; auto = false; lineNow = secNow = last = -1;
+    F = films[p]; dur = F.length; fresh = true; auto = false; wish = begun = eager = false; tries = 0; hopped = null; lineNow = secNow = last = -1;
     film.poster = F.poster; film.src = F.src; film.setAttribute('aria-label', F.label); if (go) tile ? auto = true : start();
     $('#views').textContent = F.views ? `${F.views} views on ${F.on}` : '';
     tape?.show(p); bar.setAttribute('aria-valuemax', Math.round(dur)); paint(0);
@@ -41,13 +58,13 @@
     bar.setAttribute('aria-valuenow', s); bar.setAttribute('aria-valuetext', `${clock(t)} of ${clock(dur)}, ${F.shots[i][1]}`);
   }
   // Nothing is drawn unless the film's time moved or the timeline asked to be (a picture arrived, it changed size), and never off screen.
-  function frame() { requestAnimationFrame(frame); if (home.hidden || drag) return; const t = film.currentTime; if (t !== last) paint(last = t); else if (tape?.dirty && inView) tape.draw(t); }
+  function frame() { requestAnimationFrame(frame); if (home.hidden || drag) return; const t = film.currentTime; if (hopped !== null) return; if (t !== last) { if (!film.paused && t > last) { moved = now(); if (begun) tries = 0; } paint(last = t); } else if (tape?.dirty && inView) tape.draw(t); }
   film.addEventListener('loadedmetadata', () => { if (isFinite(film.duration) && film.duration > 1) dur = film.duration; });
   // While a finger is dragging, the timeline follows it at once and the film catches up one seek at a time.
   const seek = t => { t = Math.min(dur - .05, Math.max(0, t)); fresh = false; want = t; if (!drag || !film.seeking) film.currentTime = asked = t; paint(last = t); };
   film.addEventListener('seeked', () => { if (drag && want !== asked) film.currentTime = asked = want; });
   const under = e => { const r = map.getBoundingClientRect(); return (e.clientX - r.left) / r.width * dur; };
-  const hold = () => { if (drag) return; drag = true; bar.classList.add('held'); if (tape) tape.held = true; playAfter = !film.paused; film.pause(); };
+  const hold = () => { if (drag) return; drag = true; bar.classList.add('held'); if (tape) tape.held = true; playAfter = !film.paused; halt(); };
   // A finger takes hold once it has gone 10px, more across than up or down. Until then nothing happens, and it is never locked out: a thumb moves in a curve
   // (he found the stricter rule of 12-18 "stuck"). A real scroll is taken over by the browser (touch-action), which ends the touch here, so the music plays on.
   // The timeline stays draggable so a sideways swipe here doesn't send the browser back a page.
@@ -92,22 +109,29 @@
     soundBtn.setAttribute('aria-checked', !film.muted); tap.hidden = !film.muted;
   }
   ['play', 'pause', 'volumechange', 'emptied'].forEach(n => film.addEventListener(n, state));
-  const toggle = () => { auto = false; fresh = false; film.paused ? start() : film.pause(); };
+  const toggle = () => {
+    auto = false; if (film.paused) { start(); fresh = false; return; }
+    if (!begun || hung(1500)) { // it says it plays but nothing is there yet: a tap means get on with it, and with the sound, not pause
+      eager = true; waiting = false; if (!off) film.muted = false; let go; if (hung(1500)) { tries = 0; go = revive(); } else go = film.play();
+      go.catch(x => { if (x.name === 'NotAllowedError') { film.muted = true; start(); } });
+    } else if (now() - late > 1200) halt(); // a film that has only just come after a wait isn't called off by the last of the taps
+    fresh = false;
+  };
   // Sound is on by default, but browsers hold it back until the first touch. So it comes on at that touch, wherever it lands,
   // and the edit starts over so the song is heard from its first note. Turning it off by hand, or pausing, ends the waiting.
-  let waiting = true;
+  let waiting = true, off = false; // off: they turned the sound off by hand
   async function sound(on) {
     auto = false; waiting = false; if (!on) { film.muted = true; return; }
-    film.muted = false; if (fresh) film.currentTime = 0; fresh = false;
-    try { await film.play(); } catch (x) { if (x.name === 'NotAllowedError') { film.muted = true; waiting = true; if (!still) start(); } }
+    if (!begun) eager = true; film.muted = false; if (fresh) film.currentTime = last = 0; fresh = false;
+    try { await play(); } catch (x) { if (x.name === 'NotAllowedError') { wish = false; film.muted = true; waiting = true; if (!still) start(); } }
   }
-  playBtn.onclick = () => { const ask = waiting && film.paused; waiting = false; ask ? sound(true) : toggle(); };
-  film.onclick = () => waiting ? sound(true) : toggle();
-  soundBtn.onclick = () => sound(film.muted); tap.onclick = () => sound(true);
+  playBtn.onclick = () => { const ask = film.paused && film.muted && !off; waiting = false; tries = 0; ask ? sound(true) : toggle(); }; // Play means with sound
+  film.onclick = () => { tries = 0; waiting ? sound(true) : toggle(); };
+  soundBtn.onclick = () => { off = !film.muted; sound(film.muted); }; tap.onclick = () => sound(true);
   const touched = e => { if (waiting && seen && !tile && !home.hidden && !drag && !e.target.closest?.('.deck,.tile')) sound(true); };
   addEventListener('click', touched); addEventListener('touchend', e => { if (navigator.userActivation?.isActive) touched(e); }, { passive: true }); // iPhones send no click for a touch on plain page
   // Leaving: a silent film stops and starts again by itself; one with sound stops and waits to be asked.
-  const rest = () => { if (!film.paused) { auto = film.muted; film.pause(); } };
+  const rest = () => { if (!film.paused) { auto = film.muted; halt(); } };
   const wake = () => { if (auto && seen && !tile && !home.hidden && !document.hidden) { auto = false; start(); } };
   document.addEventListener('visibilitychange', () => document.hidden ? rest() : wake());
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); else if (film.muted) rest(); }).observe(film);
@@ -133,7 +157,8 @@
         v.addEventListener('ended', () => { v.currentTime = 0; b.classList.remove('live'); if (tile === t) hush(true); });
         b.prepend(v);
       }
-      tile = t; mark(t, true); t.v.play().catch(() => { if (tile === t) hush(true); });
+      if (t.v.error || t.asked && !t.v.readyState) t.v.src = `posted/${e.id}.mp4`; // it didn't come last time: ask again
+      t.asked = true; tile = t; mark(t, true); t.v.play().catch(() => { if (tile === t) hush(true); });
     };
   });
   film.addEventListener('play', () => { if (!film.paused) hush(false); }); // the main film starting stops a tile
