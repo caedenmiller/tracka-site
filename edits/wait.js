@@ -15,7 +15,7 @@
   $('.seg').addEventListener('keydown', e => { if (!/^Arrow/.test(e.key)) return; e.preventDefault(); pick(order[1 - order.indexOf(plan)]); $('.seg [aria-checked=true]').focus(); });
 
   // ---- The player: one of his films over its own timeline. Drag the timeline to pull the film along; the groove under it is the whole film ----
-  const film = $('#film'), bar = $('#bar'), map = $('#map'), tape = window.TIMELINE?.($('#tape'));
+  const film = window.INLINE ? INLINE($('#film')) : $('#film'), bar = $('#bar'), map = $('#map'), tape = window.TIMELINE?.($('#tape'));
   if (!tape) bar.classList.add('bare'); // no timeline data: the groove alone is the bar
   let F, dur = 1, fresh = true, drag = false, grab = null, want = 0, asked = 0, playAfter = false, auto = false, seen = true, inView = true, lineNow = -1, secNow = -1, last = -1, tile = null;
   const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
@@ -114,7 +114,7 @@
       if (tile === t) return hush(true); // a second tap pauses it
       hush(false); rest();
       if (!t.v) { // the film is asked for only now
-        const v = t.v = document.createElement('video'); v.playsInline = true; v.preload = 'none'; v.src = `posted/${e.id}.mp4`;
+        const v = t.v = window.INLINE ? INLINE() : document.createElement('video'); v.playsInline = true; v.preload = 'none'; v.src = `posted/${e.id}.mp4`;
         const z = Math.max(1, TALL / e.box[1]) * 100; // every tile is one shape: the film is sized so its picture, without the black bars, fills it
         v.style.cssText = `width:${z.toFixed(2)}%;left:${((100 - z) / 2).toFixed(2)}%;top:${(50 - (e.box[0] + e.box[1] / 2) / TALL * z).toFixed(2)}%`;
         v.addEventListener('playing', () => b.classList.add('live'));
