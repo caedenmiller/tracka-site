@@ -59,7 +59,7 @@
   if (k < 0) return; document.documentElement.lang = lang;
 
   const word = s => W[s]?.[k] || s, big = (n, u) => { const v = parseFloat(n) * (u === 'M' ? 1e6 : 1e3); try { return new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 1 }).format(v); } catch { return n + u; } };
-  const views = (n, on) => [`${n} visualizaciones${on ? ' en ' + on : ''}`, `${on ? on + 'で' : ''}${n}回再生`, `${n} Aufrufe${on ? ' auf ' + on : ''}`, `${n} vues${on ? ' sur ' + on : ''}`, `${n} visualizações${on ? ' no ' + on : ''}`][k];
+  const views = (n, on) => [`${n} vistas${on ? ' en ' + on : ''}`, `${on ? on + 'で' : ''}${n}回再生`, `${n} Aufrufe${on ? ' auf ' + on : ''}`, `${n} vues${on ? ' sur ' + on : ''}`, `${n} visualizações${on ? ' no ' + on : ''}`][k];
   const tile = (play, p) => (play ? [`Reproducir con sonido: ${p}`, `${p}を音ありで再生`, `${p} mit Ton abspielen`, `Lire avec le son : ${p}`, `Reproduzir com som: ${p}`] : [`Pausar: ${p}`, `${p}を一時停止`, `${p} pausieren`, `Mettre en pause : ${p}`, `Pausar: ${p}`])[k];
   function say(s) {
     if (W[s]) return word(s); let m;

@@ -46,6 +46,30 @@ html[lang=ja] body{font-family:Geist,"Hiragino Sans","Hiragino Kaku Gothic ProN"
 html[lang=ja] .hero h1{font-size:min(52px,(87vw - 464px)/10.8)}@media(max-width:940px){html[lang=ja] .hero h1{font-size:min(50px,(100vw - max(36px,8vw))/10.6)}}
 html:not([lang=en]) .seg b,html:not([lang=en]) footer a{white-space:nowrap}
 @media(max-width:380px){html:not([lang=en]) .seg b,html:not([lang=en]) .sw{font-size:14px;letter-spacing:-.02em}html:not([lang=en]) .seg button{padding-inline:4px}html:not([lang=en]) .sw{gap:4px;font-size:13px}html:not([lang=en]) .pill .pour{padding-inline:14px;font-size:16px}html:not([lang=en]) .pill input{font-size:16px;padding-inline:14px 2px}}
+/* The whole first screen on a phone without scrolling, logo to view count (his call 12-19, for his iPhone 17: Safari gives it 402 x 714), in the proportions of
+   his picture design/edits-page-shots-2026-12/twinleaf-sunset-iphone.png: that page is 560 wide, so every size here is the old one times .718.
+   The picture has 90 more points of height. They come out of the timeline, the gaps, the view count (beside the buttons) and a sliver off the film's top.
+   --h is the height left for the film. It gives up at most 7% of it; on a shorter phone it gets narrower instead. */
+@media(max-width:600px){@supports(height:100svh){
+.hero{--wide:min(84.3vw,472px);--rest:312px;--low:clamp(78px,100svh - 630px,84px);--h:max(226px,100svh - var(--rest) - var(--low));--film:min(var(--wide),var(--h)*1.075);--tall:min(var(--h),var(--film));--tape:clamp(var(--low),100svh - var(--rest) - var(--tall),130px);padding-top:0;row-gap:0}
+header{padding-block:5px 0}.mark{min-height:32px;gap:8px;font-size:13.6px}.mark svg{width:24.4px}.tongue{min-height:29px;padding-inline:12px;font-size:12px}
+html .hero h1{font-size:min(42px,(100vw - 37px)/8.7);line-height:1.03;margin-top:2px}html[lang=ja] .hero h1{font-size:min(36px,(100vw - 37px)/10.6)}html[lang=de] .hero h1{font-size:min(36px,(100vw - 37px)/10.2)}
+.hero .lead .say{width:auto;margin:5px 0 9px;font-size:11.5px;line-height:15px}
+.hero .lead .join{width:var(--wide);margin-top:0}.hero .pill{gap:4px;padding:5px}html .hero .pill input{height:39px;padding-inline:15px 3px;font-size:16px}.hero .pill input::placeholder{font-size:13px} /* 16 while typing, or an iPhone zooms the page */
+html .hero .pill .pour{min-height:39px;padding-inline:18.5px;font-size:12.2px}.hero .joined{min-height:49px;gap:9px;font-size:15px}.hero .joined svg{width:26px}
+.hero .stage{margin-top:6px}.pick{width:var(--wide);padding:4.3px;margin-bottom:86px}.hero .pick .seg{padding:3.6px}.pick .seg button{min-height:33px;padding-block:2px}html .hero .pick .seg b{font-size:12px}.pick .seg i{inset:3.6px 50% 3.6px 3.6px}
+.hero .stage .deck{position:relative;width:calc(var(--film) + 20px);margin:-78px auto 0;padding:10px 10px 7px;border-radius:30px;container:deck/inline-size}
+.hero .screen{aspect-ratio:auto;height:var(--tall);border-radius:21.5px}.hero .screen :is(video,canvas){object-position:50% 80%;transform:scale(1.006)}.hero .tapme{bottom:9px;gap:5px;min-height:33px;padding:0 13px 0 9px;font-size:11.5px}.hero .tapme svg{width:18px}.hero .tapme::after{content:"";position:absolute;inset:-8px 0}
+.hero .bar{margin-top:7px;border-radius:16px}.hero .tape{height:var(--tape);border-radius:13px}.hero .map{height:18px;margin-inline:12px}.hero .map::before{inset:-6px -12px -2px}.hero .groove{inset:6px -7px auto;height:6px}.hero .knob{top:9px;width:14.4px;height:14.4px;margin:-7.2px 0 0 -7.2px}
+.hero .keys{margin-top:1px;gap:11px}.hero .round{position:relative;width:40px;height:40px}.hero .round::after{content:"";position:absolute;inset:-4px}.hero .round svg{width:18px}
+html .hero .sw{min-height:40px;gap:8px;padding-left:4px;font-size:12.2px;letter-spacing:0}.hero .tog{width:49px;height:29px}.hero .tog b{top:3.5px;left:3.5px;width:22px;height:22px}.hero .sw[aria-checked=true] .tog b{transform:translateX(20px)}
+.hero .clock{white-space:nowrap;padding-bottom:14px;font-size:11px;line-height:15px}.hero .meta{position:absolute;left:61px;bottom:11px;margin:0;font-size:10.5px;line-height:14px;white-space:nowrap}
+html[lang=es] .hero{--rest:327px}@media(max-width:360px){html:is([lang=fr],[lang=pt],[lang=de]) .hero{--rest:327px}} /* their line under the headline takes two */
+@container deck (max-width:285px){html .hero .sw{font-size:0;gap:7px}.hero .sw::before{content:"";width:18px;height:18px;background:var(--mute);-webkit-mask:var(--spk) center/contain no-repeat;mask:var(--spk) center/contain no-repeat;--spk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10v4h3l4 3.500v-11L8 10z'/%3E%3Cpath d='M15.500 9.500a3.600 3.600 0 0 1 0 5M18 7a7 7 0 0 1 0 10'/%3E%3C/svg%3E")}} /* no room for the word beside the view count: a speaker */
+@container deck (min-width:286px) and (max-width:345px){html:is([lang=es],[lang=de],[lang=pt],[lang=fr]) .hero .clock{display:none}html:is([lang=es],[lang=de],[lang=pt],[lang=fr]) .hero .meta{right:110px;bottom:13px;line-height:13px;white-space:normal;text-wrap:balance}}
+@container deck (max-width:285px){html:is([lang=es],[lang=de],[lang=pt],[lang=fr]) .hero .clock{display:none}html:is([lang=es],[lang=de],[lang=pt],[lang=fr]) .hero .meta{right:90px;bottom:13px;line-height:13px;white-space:normal;text-wrap:balance}}
+@container deck (max-width:262px){.hero .clock{display:none}.hero .meta{right:90px;bottom:13px;line-height:13px;white-space:normal;text-wrap:balance}} /* nor for the time, which the line above shows: the count takes two lines */
+}}
 /* What the kit walks you through: four steps, each shown working. */
 .say{font-size:18px;line-height:1.35;color:var(--mute);letter-spacing:-.01em;text-wrap:balance}
 .hero .say{grid-area:3/1;margin-top:25px}.hero .join{grid-area:4/1;margin-top:33px}

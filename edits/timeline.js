@@ -64,8 +64,8 @@ window.TIMELINE = canvas => {
   let kit, w = 0, h = 0, dpr = 1, rows = [], pitch = 0, th = 0, pps = 1, P = -1, held = false, dirty = true, ready = false, now = '';
   function lay() { // how many rows fit, and how fast the film runs across them
     if (!kit || !w) return; const n = !kit.song && w >= 400 && h >= 165 ? 4 : 3;
-    strip = kit.song ? h >= 180 ? 36 : 28 : PULSE; lanes = TOP + strip + 5;
-    rows = kit.rows(n); pitch = (h - lanes - 3) / n; th = pitch - 6; pps = kit.pps(th, n); dirty = true;
+    const tiny = h < 110; strip = kit.song ? h >= 180 ? 36 : tiny ? 17 : 28 : PULSE; lanes = TOP + strip + (tiny ? 3 : 5); // tiny: the first screen of a phone, where the pictures need the room
+    rows = kit.rows(n); pitch = (h - lanes - (tiny ? 1 : 3)) / n; th = pitch - (tiny ? 4.5 : 6); pps = kit.pps(th, n); dirty = true;
   }
   function size() {
     w = canvas.clientWidth; h = canvas.clientHeight; dpr = Math.min(devicePixelRatio || 1, 3);
