@@ -28,7 +28,10 @@
   // So it is asked for again: by itself when it should be playing and nothing comes, and at once when someone taps Play.
   let wish = false, begun = false, sign = 0, moved = 0, eager = false, late = -1e9, tries = 0, again = 0, hopped = null; const now = () => performance.now(), dead = () => !!film.error;
   const hung = ms => now() - moved > ms && (film.readyState > 2 || now() - sign > ms); // it has all it needs and stands still, or nothing comes in any more
-  const play = () => { wish = true; if (dead()) return revive(); if (film.paused) sign = moved = now(); return film.play(); };
+  // An iPhone decides by itself whether a page is playing media, and lets go of that between two films: the next one could then run without sound,
+  // always with the phone on silent (his Safari, 12-19: the edits at the bottom). So it is told, at the tap, and told again when only a silent film is left.
+  const loud = on => { try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch {} };
+  const play = () => { wish = true; if (!film.muted) loud(true); if (dead()) return revive(); if (film.paused) sign = moved = now(); return film.play(); };
   const start = () => play().catch(x => { if (x.name === 'NotAllowedError') wish = false; });
   const halt = () => { wish = false; film.pause(); };
   function revive() {
@@ -86,7 +89,7 @@
     const g = grab; if (!g) return; grab = null; const up = e.type === 'pointerup';
     if (drag) { drag = false; bar.classList.remove('held'); if (tape) tape.held = false; if (want !== asked) film.currentTime = asked = want; if (playAfter) start(); }
     else if (up && g.map && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 10) seek(under(e)); else return; // a tap skips on the groove; on the timeline it does nothing
-    if (up && waiting) { waiting = false; film.muted = false; }
+    if (up && waiting) { waiting = false; film.muted = false; loud(true); }
   };
   bar.addEventListener('pointerup', drop); bar.addEventListener('pointercancel', drop); bar.addEventListener('lostpointercapture', drop);
   bar.addEventListener('blur', () => bar.classList.remove('quiet'));
@@ -112,8 +115,8 @@
   const toggle = () => {
     auto = false; if (film.paused) { start(); fresh = false; return; }
     if (!begun || hung(1500)) { // it says it plays but nothing is there yet: a tap means get on with it, and with the sound, not pause
-      eager = true; waiting = false; if (!off) film.muted = false; let go; if (hung(1500)) { tries = 0; go = revive(); } else go = film.play();
-      go.catch(x => { if (x.name === 'NotAllowedError') { film.muted = true; start(); } });
+      eager = true; waiting = false; if (!off) { film.muted = false; loud(true); } let go; if (hung(1500)) { tries = 0; go = revive(); } else go = film.play();
+      go.catch(x => { if (x.name === 'NotAllowedError') { film.muted = true; loud(false); start(); } });
     } else if (now() - late > 1200) halt(); // a film that has only just come after a wait isn't called off by the last of the taps
     fresh = false;
   };
@@ -121,9 +124,9 @@
   // and the edit starts over so the song is heard from its first note. Turning it off by hand, or pausing, ends the waiting.
   let waiting = true, off = false; // off: they turned the sound off by hand
   async function sound(on) {
-    auto = false; waiting = false; if (!on) { film.muted = true; return; }
+    auto = false; waiting = false; if (!on) { film.muted = true; if (!tile) loud(false); return; }
     if (!begun) eager = true; film.muted = false; if (fresh) film.currentTime = last = 0; fresh = false;
-    try { await play(); } catch (x) { if (x.name === 'NotAllowedError') { wish = false; film.muted = true; waiting = true; if (!still) start(); } }
+    try { await play(); } catch (x) { if (x.name === 'NotAllowedError') { wish = false; film.muted = true; loud(false); waiting = true; if (!still) start(); } }
   }
   playBtn.onclick = () => { const ask = film.paused && film.muted && !off; waiting = false; tries = 0; ask ? sound(true) : toggle(); }; // Play means with sound
   film.onclick = () => { tries = 0; waiting ? sound(true) : toggle(); };
@@ -132,7 +135,7 @@
   addEventListener('click', touched); addEventListener('touchend', e => { if (navigator.userActivation?.isActive) touched(e); }, { passive: true }); // iPhones send no click for a touch on plain page
   // Leaving: a silent film stops and starts again by itself; one with sound stops and waits to be asked.
   const rest = () => { if (!film.paused) { auto = film.muted; halt(); } };
-  const wake = () => { if (auto && seen && !tile && !home.hidden && !document.hidden) { auto = false; start(); } };
+  const wake = () => { if (auto && seen && !tile && !home.hidden && !document.hidden) { auto = false; loud(!film.muted); start(); } };
   document.addEventListener('visibilitychange', () => document.hidden ? rest() : wake());
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); else if (film.muted) rest(); }).observe(film);
 
@@ -148,7 +151,7 @@
     name.textContent = e.place; n.textContent = e.views + ' views'; b.append(img, dot); li.append(b, name, n); row.append(li); mark(t, false); away.observe(b);
     b.onclick = () => {
       if (tile === t) return hush(true); // a second tap pauses it
-      hush(false); rest();
+      loud(true); hush(false); rest();
       if (!t.v) { // the film is asked for only now
         const v = t.v = window.INLINE ? INLINE() : document.createElement('video'); v.playsInline = true; v.preload = 'none'; v.src = `posted/${e.id}.mp4`;
         const z = Math.max(1, TALL / e.box[1]) * 100; // every tile is one shape: the film is sized so its picture, without the black bars, fills it
