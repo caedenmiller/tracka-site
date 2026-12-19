@@ -186,13 +186,14 @@
       if (!real) return joined();
       busy = go.disabled = true; say('');
       try {
-        const r = await fetch('https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/edit-waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, kit: plan, source, tk_hp_9: f.querySelector('.trap input').value }) });
+        const r = await fetch('https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/edit-waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, kit: plan, source, lang: window.LANG || 'en', tk_hp_9: f.querySelector('.trap input').value }) });
         const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || '');
-        window.tvTrack?.('web_edits_waitlist_joined', { kit: plan }); joined(); // never the email
+        window.tvTrack?.('web_edits_waitlist_joined', { kit: plan, lang: window.LANG || 'en' }); joined(); // never the email
       } catch (x) { say(x.message && x.name === 'Error' ? x.message : "That didn't go through. Try again."); }
       busy = go.disabled = false;
     };
   });
   $$('.roll').forEach(c => window.ROLL?.(c, film)); // the note roll in the boxes keeps the film's time
+  if (real) window.tvTrack?.('web_edits_lang', { lang: window.LANG || 'en', phone: String(navigator.language || '').slice(0, 2).toLowerCase() }); // which languages are worth having
   pick(plan); state(); frame(); // frame: the shop's loop that moves the timeline with the film
 }
