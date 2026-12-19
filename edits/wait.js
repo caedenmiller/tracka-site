@@ -142,13 +142,18 @@
   // ---- More of his edits: a row of posted ones. Nothing but the covers loads until one is tapped, and only one thing plays at a time ----
   const TALL = 406, row = $('#posted'), glyph = on => `<svg viewBox="0 0 24 24" aria-hidden="true">${on ? '<path d="M9 7v10M15 7v10"/>' : '<path d="M9 6.5v11l8.5-5.5z" fill="currentColor"/>'}</svg>`;
   const mark = (t, on) => { t.b.setAttribute('aria-pressed', on); t.b.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} the ${t.e.place} edit${on ? '' : ' with sound'}`); t.b.lastElementChild.innerHTML = glyph(on); };
+  // What people wrote under it on TikTok: their words, where it's from, and the likes once there are ten.
+  const TT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>', HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.500 3.500 9.300A4.800 4.800 0 0 1 12 6.300a4.800 4.800 0 0 1 8.500 3c0 6.200-8.500 11.200-8.500 11.200z"/></svg>';
+  const talk = said => { const ul = document.createElement('ul'); ul.className = 'wrote'; said.forEach(([likes, words]) => {
+    const li = document.createElement('li'), p = document.createElement('p'), foot = document.createElement('div'), from = document.createElement('span'); p.textContent = words; p.lang = 'en'; from.innerHTML = TT; from.append('TikTok'); foot.append(from);
+    if (likes >= 10) { const h = document.createElement('em'); h.innerHTML = HEART; h.append(likes.toLocaleString(document.documentElement.lang || 'en')); foot.append(h); } li.append(p, foot); ul.append(li); }); return ul; };
   function hush(andWake) { if (!tile) return; const t = tile; tile = null; t.v.pause(); mark(t, false); if (andWake) wake(); }
   const away = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && tile?.b === e.target) hush(true); }));
   (window.POSTED || []).forEach(e => {
     const li = document.createElement('li'), b = document.createElement('button'), img = new Image(), dot = document.createElement('i'), name = document.createElement('b'), n = document.createElement('small'), t = { e, b, v: null };
     b.type = 'button'; b.className = 'tile'; b.dataset.edit = e.id;
     img.src = `posted/${e.id}.jpg`; img.alt = ''; img.loading = 'lazy';
-    name.textContent = e.place; n.textContent = e.views + ' views'; b.append(img, dot); li.append(b, name, n); row.append(li); mark(t, false); away.observe(b);
+    name.textContent = e.place; n.textContent = e.views + ' views'; b.append(img, dot); li.append(b, name, n); if (e.said) li.append(talk(e.said)); row.append(li); mark(t, false); away.observe(b);
     b.onclick = () => {
       if (tile === t) return hush(true); // a second tap pauses it
       loud(true); hush(false); rest();
