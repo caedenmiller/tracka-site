@@ -87,6 +87,7 @@ html[lang=es] .hero{--rest:327px}@media(max-width:360px){html:is([lang=fr],[lang
 @keyframes ink{0%,12%{clip-path:inset(0 0 0 88%)}88%,100%{clip-path:inset(0 0 0 12%)}}@keyframes inkline{0%,12%{left:88%}88%,100%{left:12%}}
 .flip img{opacity:0;animation:flip 2.4s steps(1) infinite}.flip img:nth-child(1){animation-name:flip1}.flip img:nth-child(2){animation-name:flip2}.flip img:nth-child(3){animation-name:flip3}
 @keyframes flip1{0%{opacity:1}40%,100%{opacity:0}}@keyframes flip2{0%{opacity:0}40%{opacity:1}50%,100%{opacity:0}}@keyframes flip3{0%{opacity:0}50%,100%{opacity:1}}
+/* Animate (story) is story/leaves.webp: frames of his film from 23.5 s, at its own 12 a second, so he crashes in, points and bolts (his word 12-19: three stills read laggy and never left). */
 .four img{animation-duration:1.5s}.four img:nth-child(1){animation-name:beat1}.four img:nth-child(2){animation-name:beat2}.four img:nth-child(3){animation-name:beat3}
 @keyframes beat1{0%{opacity:1}33.3%,100%{opacity:0}}@keyframes beat2{0%{opacity:0}33.3%{opacity:1}66.6%,100%{opacity:0}}@keyframes beat3{0%{opacity:0}66.6%,100%{opacity:1}}
 .roll{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 84%,transparent)} /* the song's own notes, drawn by roll.js */
