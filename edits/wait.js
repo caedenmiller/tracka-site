@@ -168,5 +168,6 @@
       busy = go.disabled = false;
     };
   });
+  $$('.roll').forEach(c => window.ROLL?.(c, film)); // the note roll in the boxes keeps the film's time
   pick(plan); state(); frame(); // frame: the shop's loop that moves the timeline with the film
 }
