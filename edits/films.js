@@ -1,7 +1,7 @@
 window.FILMS = {
   story: {
     src: 'story/film.mp4', poster: 'story/poster.jpg', length: 75,
-    views: '450K', on: 'Instagram', // his count, the evening of 12-18
+    views: '600K', on: 'Instagram', // his call 12-19: it was at 590K and climbing
     label: 'A story edit of Twinleaf Town',
     shots: [
       [0, 'The TV clicks off'], [1.83, 'Bored on the rug'], [5.92, "Mom's warning"], [11.92, 'Out the front door'],
