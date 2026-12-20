@@ -206,7 +206,7 @@
       if (!real) return joined();
       busy = go.disabled = true; say('');
       try {
-        const r = await fetch('https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/edit-waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, kit: plan, source, lang: window.LANG || 'en', tk_hp_9: f.querySelector('.trap input').value }) });
+        const r = await fetch('https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/edit-waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, kit: plan, source, lang: window.LANG || 'en', box: f.closest('.hero') ? 'top' : 'bottom', seconds: Math.round(performance.now() / 1000), zone: Intl.DateTimeFormat().resolvedOptions().timeZone, tk_hp_9: f.querySelector('.trap input').value }) });
         const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || '');
         window.tvTrack?.('web_edits_waitlist_joined', { kit: plan, lang: window.LANG || 'en' }); joined(); // never the email
       } catch (x) { count('web_edits_signup_error', { why: x.name === 'Error' ? 'server' : 'network' }); say(x.message && x.name === 'Error' ? x.message : "That didn't go through. Try again."); }
