@@ -4,9 +4,9 @@
 // Place names are the games' own (Bulbapedia and PokeAPI, 12-19); Spanish ones are those of Spain, which the games used everywhere.
 (() => {
   const L = ['es', 'ja', 'de', 'fr', 'pt'], W = {
-    'Make your viral edit.': ['Crea tu edit viral.', 'バズる動画を作ろう。', 'Mach dein virales Edit.', 'Crée ton edit viral.', 'Crie seu edit viral.'],
-    'The all-in-one creation tool, from idea to post.': ['La herramienta de creación todo en uno, de la idea a la publicación.', 'アイデアから投稿まで、これひとつで。', 'Das All-in-one-Tool, von der Idee bis zum Post.', "L'outil de création complet, de l'idée à la publication.", 'A ferramenta de criação tudo em um, da ideia ao post.'],
-    'Join waitlist': ['Unirme a la lista', '先行登録する', 'Auf die Warteliste', 'Rejoindre la liste', 'Entrar na lista'],
+    'Make content people remember.': ['Crea contenido inolvidable.', '記憶に残る\u200b動画を作ろう。', 'Content, der im Kopf bleibt.', 'Crée du contenu qui marque.', 'Crie conteúdo inesquecível.'],
+    'Your all-in-one tool for bringing ideas to life.': ['Tu herramienta todo en uno para dar vida a tus ideas.', 'アイデアをかたちにする、オールインワンツール。', 'Dein All-in-one-Tool, das Ideen zum Leben erweckt.', 'Ton outil tout-en-un pour donner vie à tes idées.', 'Sua ferramenta tudo em um para dar vida às ideias.'],
+    'Get early access': ['Acceso anticipado', '先行登録する', 'Früher Zugang', 'Accès anticipé', 'Acesso antecipado'],
     'Your email': ['Tu correo', 'メールアドレス', 'E-Mail', 'E-mail', 'Seu e-mail'],
     'Story edits': ['Edits de historia', 'ストーリー編集', 'Story-Edits', 'Edits histoire', 'Edits de história'],
     'Game edits': ['Edits de juegos', 'ゲーム編集', 'Game-Edits', 'Edits de jeux', 'Edits de jogos'],
@@ -17,8 +17,8 @@
     'The edit': ['El edit', '編集動画', 'Das Edit', "L'edit", 'O edit'], 'Where the edit is': ['Momento del edit', '再生位置', 'Stelle im Edit', "Position dans l'edit", 'Momento do edit'],
     'Earlier edits': ['Edits anteriores', '前の動画', 'Vorherige Edits', 'Edits précédents', 'Edits anteriores'], 'More edits': ['Más edits', '次の動画', 'Weitere Edits', "Plus d'edits", 'Mais edits'],
     'Tracka Edit helps you': ['Tracka Edit te ayuda a', 'Tracka Editでできること', 'Tracka Edit hilft dir', "Tracka Edit t'aide à", 'O Tracka Edit te ajuda a'],
-    'Write the story': ['Escribir la historia', 'ストーリーを書く', 'Story schreiben', "Écrire l'histoire", 'Escrever a história'],
-    'Create every shot': ['Crear cada toma', 'カットを全部作る', 'Szenen erstellen', 'Créer les plans', 'Criar cada cena'],
+    'Plan the story': ['Planear la historia', 'ストーリーを練る', 'Story planen', "Préparer l'histoire", 'Planejar a história'],
+    'Dream every shot': ['Soñar cada toma', 'カットを思い描く', 'Szenen erträumen', 'Rêver chaque plan', 'Sonhar cada cena'],
     'Animate': ['Animar', '絵を動かす', 'Animieren', 'Animer', 'Animar'],
     'Sync the music': ['Sincronizar la música', '音楽に合わせる', 'Musik abstimmen', 'Caler la musique', 'Sincronizar a música'],
     'Pick the moments': ['Elegir los momentos', '名場面を選ぶ', 'Momente auswählen', 'Choisir les moments', 'Escolher os momentos'],
@@ -26,7 +26,7 @@
     'Cut on the beat': ['Cortar al ritmo', 'ビートで切り替える', 'Im Takt schneiden', 'Couper en rythme', 'Cortar no ritmo'],
     'Post it': ['Publicarlo', '投稿する', 'Posten', 'Publier', 'Postar'],
     'More of mine': ['Más de mis edits', 'ほかの作品', 'Mehr von mir', 'Mes autres edits', 'Mais edits meus'],
-    'Get early access': ['Consigue acceso anticipado', 'いち早く使ってみよう', 'Sei als Erstes dabei', "Profite de l'accès anticipé", 'Tenha acesso antecipado'],
+    'Join the first 1,000': ['Únete a los primeros 1000', '最初の1,000人に加わろう', 'Sei unter den ersten 1.000', 'Rejoins les 1 000 premiers', 'Entre para os primeiros 1.000'],
     'Privacy': ['Privacidad', 'プライバシー', 'Datenschutz', 'Confidentialité', 'Privacidade'], 'Tracka, the app': ['Tracka, la app', 'Trackaアプリ', 'Tracka, die App', "Tracka, l'appli", 'Tracka, o app'],
     "You're on the list.": ['Ya estás en la lista.', '登録できました。', 'Du bist auf der Liste.', 'Tu es sur la liste.', 'Você está na lista.'],
     'This is a preview. Nothing was saved.': ['Es una vista previa. No se guardó nada.', 'プレビューです。何も保存されていません。', 'Das ist eine Vorschau. Nichts wurde gespeichert.', "C'est un aperçu. Rien n'a été enregistré.", 'Isto é uma prévia. Nada foi salvo.'],

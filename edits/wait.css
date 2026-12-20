@@ -6,7 +6,7 @@
 .pick{position:sticky;z-index:5;top:12px;width:calc(100% - 40px);margin:0 auto 132px;padding:6px;border-radius:99px;background:linear-gradient(145deg,#f5f7f5,#e3e6e4);box-shadow:10px 12px 26px rgba(163,173,167,.55),-8px 4px 16px rgba(255,255,255,.8),inset 1px 1px 1px #fff; /* no glow upwards: it washed out the email box */transition:box-shadow .25s,background .25s}
 .pick.riding{background:rgba(240,243,241,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 14px 32px rgba(29,36,34,.28),inset 1px 1px 1px #fff}
 .hero .pick .seg{grid-area:auto;width:100%;margin:0;padding:5px}.pick .seg button{min-height:46px;padding-block:4px}.pick .seg b{font-size:16px}.pick .seg i{inset:5px 50% 5px 5px}
-/* The headline is sized to its space (it is about 8.7 letters-heights wide) so it stays on one line; only a very narrow phone stacks it. */
+/* The headline: two lines beside the player on a computer, one line everywhere else, sized to its space (English is 14.1 letter-heights wide, the others 12.5 at most). */
 .hero h1{font-size:min(62px,(87vw - 464px)/8.8)}
 .mark svg{width:34px;stroke:none}.mark path:first-of-type{fill:url(#t)}.mark path:last-of-type{fill:var(--p3)}.mark path{stroke:none}
 /* The email box and the picker are both as wide as the film inside the player (the player less its rim). */
@@ -24,8 +24,8 @@
 @media(max-width:940px){.joined{justify-content:center}.hero .stage{order:1;width:min(500px,100%);justify-self:center;margin-top:10px}.join{width:min(460px,100% - 40px)}}
 @media(max-width:600px){footer{padding-bottom:44px}.line{margin-bottom:22px}}
 @media(max-width:380px){.pill .pour{padding-inline:20px}.pill input{padding-left:16px}}
-@media(max-width:940px){.hero h1{font-size:min(60px,(100vw - max(36px,8vw))/8.8)}.hero .join{margin-top:28px}}
-@media(max-width:370px){.hero h1{font-size:40px}}
+@media(max-width:940px){.hero h1{font-size:min(60px,(100vw - max(36px,8vw))/14.2)}.hero .join{margin-top:28px}}
+#more .tally{margin-left:.2em;color:var(--mute);white-space:nowrap}
 /* Depth on the row of edits, and frosted glass where something floats over a film. */
 .row{padding-block:14px 26px;margin-block:-10px -22px}.tile{box-shadow:7px 12px 22px -4px rgba(120,134,126,.62)}
 .tapme,.tile i{background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -42,30 +42,29 @@ footer{display:grid;grid-template-columns:1fr auto 1fr}footer nav{justify-self:e
 /* English and back, only on phones set to another language (lang.js). The finger gets more room than the eye. */
 .tongue{position:relative;display:flex;align-items:center;min-height:38px;padding-inline:17px;border-radius:99px;font-size:15px;font-weight:500;background:linear-gradient(145deg,#f5f7f5,#e3e6e4);box-shadow:var(--up-s);transition:box-shadow .2s ease-out}.tongue::after{content:"";position:absolute;inset:-5px -8px}.tongue:active{box-shadow:var(--in-s)}
 /* The other languages (lang.js). English never gets any of this. */
+html[lang=ja] .hero h1{word-break:keep-all} /* breaks only at the mark in lang.js, never inside a word */
 html[lang=ja] body{font-family:Geist,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif}
-html[lang=ja] .hero h1{font-size:min(52px,(87vw - 464px)/10.8)}@media(max-width:940px){html[lang=ja] .hero h1{font-size:min(50px,(100vw - max(36px,8vw))/10.6)}}
+html[lang=ja] .hero h1{font-size:min(52px,(87vw - 464px)/10.8)}@media(max-width:940px){html:not([lang=en]) .hero h1{font-size:min(54px,(100vw - max(36px,8vw))/12.6)}}
 html:not([lang=en]) .seg b,html:not([lang=en]) footer a{white-space:nowrap}
 @media(max-width:380px){html:not([lang=en]) .seg b,html:not([lang=en]) .sw{font-size:14px;letter-spacing:-.02em}html:not([lang=en]) .seg button{padding-inline:4px}html:not([lang=en]) .sw{gap:4px;font-size:13px}html:not([lang=en]) .pill .pour{padding-inline:14px;font-size:16px}html:not([lang=en]) .pill input{font-size:16px;padding-inline:14px 2px}}
-/* The whole first screen on a phone without scrolling, logo to view count (his call 12-19, for his iPhone 17: Safari gives it 402 x 714), in the proportions of
-   his picture design/edits-page-shots-2026-12/twinleaf-sunset-iphone.png: that page is 560 wide, so every size here is the old one times .718.
-   The picture has 90 more points of height. They come out of the timeline, the gaps, the view count (beside the buttons) and a sliver off the film's top.
-   The timeline keeps that one small height everywhere (his call 12-19: it grew while scrolling in Instagram, whose bar slides away). --vh is the page's height as it opened (wait.js).
-   --h is the height left for the film. It gives up at most 7% of it; on a shorter phone it gets narrower instead. */
+/* A phone. The words up top get the size and air of the rest of the page (his call 12-20: fitting the whole player on the first screen had cramped them), so the
+   player may run past the bottom. The player itself keeps the proportions of his picture design/edits-page-shots-2026-12/twinleaf-sunset-iphone.png (that page is 560 wide,
+   every size in it is times .718), and the timeline one small height everywhere (his call 12-19: it grew while scrolling in Instagram, whose bar slides away). */
 @media(max-width:600px){@supports(height:100svh){
-.hero{--wide:min(84.3vw,472px);--rest:312px;--low:clamp(78px,var(--vh,100svh) - 630px,84px);--h:max(226px,var(--vh,100svh) - var(--rest) - var(--low));--film:min(var(--wide),var(--h)*1.075);--tall:min(var(--h),var(--film));--tape:var(--low);padding-top:0;row-gap:0}
-header{padding-block:5px 0}.mark{min-height:32px;gap:8px;font-size:13.6px}.mark svg{width:24.4px}.tongue{min-height:29px;padding-inline:12px;font-size:12px}
-html .hero h1{font-size:min(42px,(100vw - 37px)/8.7);line-height:1.03;margin-top:2px}html[lang=ja] .hero h1{font-size:min(36px,(100vw - 37px)/10.6)}html[lang=de] .hero h1{font-size:min(36px,(100vw - 37px)/10.2)}
-.hero .lead .say{width:auto;margin:5px 0 9px;font-size:11.5px;line-height:15px}
-.hero .lead .join{width:var(--wide);margin-top:0}.hero .pill{gap:4px;padding:5px}html .hero .pill input{height:49px;margin-block:-5px;padding-inline:15px 3px;font-size:16px}.hero .pill input::placeholder{font-size:13px} /* 16 while typing, or an iPhone zooms the page */
-html .hero .pill .pour{min-height:49px;margin:-5px;border:5px solid transparent;background-clip:padding-box;padding-inline:18.5px;font-size:12.2px}.hero .joined{min-height:49px;gap:9px;font-size:15px}.hero .joined svg{width:26px}
-.hero .stage{margin-top:6px}.pick{width:var(--wide);padding:4.3px;margin-bottom:86px}.hero .pick .seg{padding:3.6px}.pick .seg button{min-height:33px;padding-block:2px}.pick .seg button::after{content:"";position:absolute;inset:-8px 0} /* a thumb gets 48 or so everywhere here; only the look is this small */html .hero .pick .seg b{font-size:12px}.pick .seg i{inset:3.6px 50% 3.6px 3.6px}
+.hero{--wide:min(84.3vw,472px);--low:105px;--film:var(--wide);--tall:var(--film);--tape:var(--low);padding-top:0;row-gap:0}
+header{padding-block:16px 0}.mark{min-height:36px;gap:9px;font-size:17px}.mark svg{width:30px}.tongue{min-height:34px;padding-inline:14px;font-size:14px}
+html .hero h1,html:not([lang=en]) .hero h1{font-size:min(44px,(100vw - 37px)/8.2);line-height:1.04;margin-top:34px;text-wrap:balance}
+.hero .lead .say{width:auto;margin:16px 0 0;font-size:16px}
+.hero .lead .join{width:var(--wide);margin-top:26px}
+.pill{padding:6px}.pill input{height:48px;padding-inline:18px 4px}html .pill .pour{min-height:48px;padding-inline:20px;font-size:15px}.joined{min-height:60px}@media(max-width:380px){html:not([lang=en]) .pill .pour{padding-inline:13px;font-size:14px}} /* the email box and the picker under it are one height; the pink button fills its box more than the white one does (his calls 12-20) */
+.hero .stage{margin-top:6px}.pick{width:var(--wide);padding:5px;margin-bottom:92px}.hero .pick .seg{padding:4px}.pick .seg button{min-height:42px;padding-block:2px}.pick .seg button::after{content:"";position:absolute;inset:-4px 0} /* a thumb gets 48 or so everywhere here; only the look is this small */html .hero .pick .seg b{font-size:15px}.pick .seg i{inset:4px 50% 4px 4px}
 .hero .stage .deck{position:relative;width:calc(var(--film) + 20px);margin:-78px auto 0;padding:10px 10px 7px;border-radius:30px;container:deck/inline-size}
 .hero .screen{aspect-ratio:auto;height:var(--tall);border-radius:21.5px}.hero .screen :is(video,canvas){object-position:50% 80%;transform:scale(1.006)}.hero .tapme{bottom:9px;gap:5px;min-height:33px;padding:0 13px 0 9px;font-size:11.5px}.hero .tapme svg{width:18px}.hero .tapme::after{content:"";position:absolute;inset:-8px 0}
 .hero .bar{margin-top:7px;border-radius:16px}.hero .tape{height:var(--tape);border-radius:13px}.hero .map{height:18px;margin-inline:12px}.hero .map::before{inset:-6px -12px -2px}.hero .groove{inset:6px -7px auto;height:6px}.hero .knob{top:9px;width:14.4px;height:14.4px;margin:-7.2px 0 0 -7.2px}
 .hero .keys{margin-top:1px;gap:11px}.hero .round{position:relative;width:40px;height:40px}.hero .round::after{content:"";position:absolute;inset:-4px}.hero .round svg{width:18px}
 .hero .sw{position:relative}.hero .sw::after{content:"";position:absolute;inset:-2px 0 -6px}html .hero .sw{min-height:40px;gap:8px;padding-left:4px;font-size:12.2px;letter-spacing:0}.hero .tog{width:49px;height:29px}.hero .tog b{top:3.5px;left:3.5px;width:22px;height:22px}.hero .sw[aria-checked=true] .tog b{transform:translateX(20px)}
 .hero .clock{white-space:nowrap;padding-bottom:14px;font-size:11px;line-height:15px}.hero .meta{position:absolute;left:61px;bottom:11px;margin:0;font-size:10.5px;line-height:14px;white-space:nowrap}
-html[lang=es] .hero{--rest:327px}@media(max-width:360px){html:is([lang=fr],[lang=pt],[lang=de]) .hero{--rest:327px}} /* their line under the headline takes two */
+html:not([lang=en]) #more .tally{display:block;margin-left:0} /* the longer ones wrapped in the middle of the words */
 @container deck (max-width:285px){html .hero .sw{font-size:0;gap:7px}.hero .sw::before{content:"";width:18px;height:18px;background:var(--mute);-webkit-mask:var(--spk) center/contain no-repeat;mask:var(--spk) center/contain no-repeat;--spk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10v4h3l4 3.500v-11L8 10z'/%3E%3Cpath d='M15.500 9.500a3.600 3.600 0 0 1 0 5M18 7a7 7 0 0 1 0 10'/%3E%3C/svg%3E")}} /* no room for the word beside the view count: a speaker */
 @container deck (min-width:286px) and (max-width:345px){html:is([lang=es],[lang=de],[lang=pt],[lang=fr]) .hero .clock{display:none}html:is([lang=es],[lang=de],[lang=pt],[lang=fr]) .hero .meta{right:110px;bottom:13px;line-height:13px;white-space:normal;text-wrap:balance}}
 @container deck (max-width:285px){html:is([lang=es],[lang=de],[lang=pt],[lang=fr]) .hero .clock{display:none}html:is([lang=es],[lang=de],[lang=pt],[lang=fr]) .hero .meta{right:90px;bottom:13px;line-height:13px;white-space:normal;text-wrap:balance}}
@@ -95,4 +94,4 @@ html[lang=es] .hero{--rest:327px}@media(max-width:360px){html:is([lang=fr],[lang
 @media(max-width:940px){.hero .say{margin-top:18px}.hero .join{margin-top:24px}.parts4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.say{font-size:16px}.hero .say{margin-top:17px}.hero .join{margin-top:23px}.parts4{gap:14px}.parts4 li{padding:9px 9px 16px;border-radius:30px}.pane{border-radius:22px}.parts4 h3{font-size:17px;margin:12px 6px 0}.fan img{border-radius:12px;border-width:2px}}
 @media(prefers-reduced-motion:reduce){.pane *,.pane::after{animation:none!important}.flip img:last-child{opacity:1}}
-@media(min-width:941px){.lead .say{width:min(424px,100%);text-align:center}} /* centred over the email box */
+@media(min-width:941px){.lead .say{text-align:left}} /* starts where the headline does */

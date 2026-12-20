@@ -195,17 +195,19 @@
   $$('.join').forEach(f => {
     const input = f.querySelector('[type=email]'), err = f.querySelector('.err'), go = f.querySelector('button');
     const say = t => { err.textContent = t; t ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); };
+    const count = (what, more) => real && window.tvTrack?.(what, { kit: plan, lang: window.LANG || 'en', box: f.closest('.hero') ? 'top' : 'bottom', ...more }); // never the email
+    input.addEventListener('focus', () => count('web_edits_email_tap'), { once: true });
     input.oninput = () => say('');
     f.onsubmit = async e => {
       e.preventDefault(); if (busy) return; const email = input.value.trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say(email ? "That email doesn't look right." : 'Enter your email.'); return input.focus(); }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { count('web_edits_signup_error', { why: email ? 'format' : 'empty' }); say(email ? "That email doesn't look right." : 'Enter your email.'); return input.focus(); }
       if (!real) return joined();
       busy = go.disabled = true; say('');
       try {
         const r = await fetch('https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/edit-waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, kit: plan, source, lang: window.LANG || 'en', tk_hp_9: f.querySelector('.trap input').value }) });
         const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || '');
         window.tvTrack?.('web_edits_waitlist_joined', { kit: plan, lang: window.LANG || 'en' }); joined(); // never the email
-      } catch (x) { say(x.message && x.name === 'Error' ? x.message : "That didn't go through. Try again."); }
+      } catch (x) { count('web_edits_signup_error', { why: x.name === 'Error' ? 'server' : 'network' }); say(x.message && x.name === 'Error' ? x.message : "That didn't go through. Try again."); }
       busy = go.disabled = false;
     };
   });
