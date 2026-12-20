@@ -138,7 +138,9 @@
   playBtn.onclick = () => { const ask = film.paused && film.muted && !off; waiting = false; tries = 0; ask ? sound(true) : toggle(); }; // Play means with sound
   film.onclick = () => { tries = 0; waiting ? sound(true) : toggle(); };
   soundBtn.onclick = () => { off = !film.muted; sound(film.muted); }; tap.onclick = () => sound(true);
-  const touched = e => { if (waiting && seen && !tile && !home.hidden && !drag && !e.target.closest?.('.deck,.tile')) sound(true); };
+  // Not while someone is giving their email (his call 12-20): a touch on that box, or the one that puts the keyboard away, leaves the film as it is.
+  const atForm = () => !!document.activeElement?.closest?.('.join'); let wrote = -1e9; document.addEventListener('focusout', e => { if (e.target.closest?.('.join')) wrote = now(); });
+  const touched = e => { if (waiting && seen && !tile && !home.hidden && !drag && !e.target.closest?.('.deck,.tile,.join') && !atForm() && now() - wrote > 600) sound(true); };
   addEventListener('click', touched); addEventListener('touchend', e => { if (navigator.userActivation?.isActive) touched(e); }, { passive: true }); // iPhones send no click for a touch on plain page
   // Leaving: a silent film stops and starts again by itself; one with sound stops and waits to be asked.
   const rest = () => { if (!film.paused) { auto = film.muted; halt(); } };
