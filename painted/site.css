@@ -314,7 +314,7 @@ html:not([lang=en]) #more .tally{display:block;margin-left:0} /* the longer ones
 /* The film without its paint, wiped over it (under.js). */
 .unpainted{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;object-position:50% 50%!important;pointer-events:none;clip-path:inset(0 calc(100% - var(--w,0)*100%) 0 0);cursor:pointer}
 .wipe{display:none;position:absolute;inset-block:0;left:calc(22px + (100% - 44px)*var(--w,0));width:56px;margin-left:-28px;touch-action:none;cursor:ew-resize;outline:none}.has-under .wipe{display:block}
-.wipe::before{content:"";position:absolute;inset-block:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 9px rgba(20,40,70,.45);opacity:min(1,var(--w,0)*9)}
+.wipe::before{content:"";position:absolute;inset-block:0;left:50%;width:3px;margin-left:-1.5px;transform:translateX(calc((var(--w,0)*44 - 22)*1px));/* the line stays on the film's edge; only the round handle keeps clear of the sides */background:#fff;box-shadow:0 0 9px rgba(20,40,70,.45);opacity:min(1,var(--w,0)*9)}
 .wipe i{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 4px 14px rgba(20,30,45,.35)}.wipe i svg{width:24px}.wipe:focus-visible i{outline:2px solid var(--p4);outline-offset:3px}
 .bare{position:absolute;left:14px;bottom:14px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.92);font-size:13px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none}.wiped .bare{opacity:1}
 /* The sun */
@@ -327,7 +327,7 @@ html:not([lang=en]) #more .tally{display:block;margin-left:0} /* the longer ones
 #ai h2{margin-bottom:14px}#ai p{font-size:20px;line-height:1.45;color:var(--mute);max-width:36em;text-wrap:pretty}
 .last h2{margin-bottom:24px}
 /* A small button in the middle, not a bar across the screen (his call 12-25). */
-.stick{left:50%!important;right:auto!important;padding:5px!important;translate:-50% 0}.stick .pour{min-height:42px!important;padding-inline:20px;font-size:15px}
+.stick{left:50%!important;right:auto!important;padding:5px!important;translate:-50% 0}.stick .pour{min-height:42px!important;padding-inline:20px;font-size:15px}.stick.up{transform:translateY(calc(var(--lift,0px)*-1))}
 footer{grid-template-columns:1fr auto}
 @media(max-width:940px){.hero h1{font-size:min(68px,(100vw - 37px)/7.6)}.play,#sun{grid-template-columns:minmax(0,1fr)}#sun .words{order:0;margin-bottom:26px}#sun .deck{order:1;width:min(500px,100%);justify-self:center!important}.play .stage{justify-self:center;width:min(500px,100%);margin-top:34px}}
 @media(max-width:600px){
