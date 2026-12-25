@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" style="--n:3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://xnqpgtpgzpctuyretdwe.supabase.co https://us.i.posthog.com; base-uri 'none'; form-action 'self'">
+<script src="/track.js?v=9"></script>
+<title>Painted Why</title>
+<meta name="description" content="Not generated. Painted in code. Learn to make films like this.">
+<meta property="og:title" content="Painted Why">
+<meta property="og:description" content="Not generated. Painted in code.">
+<meta property="og:image" content="https://gettracka.com/painted/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f9fafc">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=0f4e8457">
+</head>
+<body data-at="home">
+<header class="wrap"><a class="mark" href="#top"><img src="logo.svg" width="27" height="38" alt=""><span>Painted Why</span></a></header>
+<main id="home">
+  <section class="wrap hero" id="top">
+    <div class="lead">
+    <h1>Not generated.<br>Painted in code.</h1>
+    <p class="say">Learn to make films like this with just an idea.</p>
+    <form class="join" novalidate><div class="pill"><input type="email" aria-label="Your email" autocomplete="email" inputmode="email" placeholder="Your email" aria-describedby="err-1"><button class="pour">Get early access</button></div><p class="err" id="err-1" role="alert"></p><label class="trap" aria-hidden="true">Leave this empty<input type="text" name="tk_hp_9" tabindex="-1" autocomplete="off"></label></form>
+    </div>
+    <div class="stage" id="steps">
+      <div class="deck"><div class="screen"><img data-src="stills/step-0.jpg" width="720" height="900" alt=""><img data-src="stills/step-1.jpg" width="720" height="900" alt=""><img data-src="stills/step-2.jpg" width="720" height="900" alt=""><img data-src="stills/step-3.jpg" width="720" height="900" alt=""><img data-src="stills/step-4.jpg" width="720" height="900" alt=""><img data-src="stills/step-5.jpg" width="720" height="900" alt=""><img data-src="stills/step-6.jpg" width="720" height="900" alt=""><video class="build" data-src="films/build.mp4" poster="stills/step-0.jpg" muted playsinline preload="auto" aria-label="A painted snake, built from nothing but points"></video><u></u></div>
+      <div class="tell" aria-hidden="true"><p class="on"><b>Points</b><span>It starts as points in empty space.</span></p><p><b>Lines</b><span>Lines join them, and a snake rises.</span></p><p><b>Shape</b><span>Every square fills with clay.</span></p><p><b>Light</b><span>The sun swings round. So does the shadow.</span></p><p><b>Color</b><span>Color runs along its coils.</span></p><p><b>Brush</b><span>Brush strokes land, one by one.</span></p><p><b>Motion</b><span>Then it comes alive.</span></p></div>
+      <div class="marks" role="radiogroup" aria-label="How it is made"><button type="button" role="radio" data-step="0" aria-label="Points" aria-checked="true"><i></i></button><button type="button" role="radio" data-step="1" aria-label="Lines" aria-checked="false" tabindex="-1"><i></i></button><button type="button" role="radio" data-step="2" aria-label="Shape" aria-checked="false" tabindex="-1"><i></i></button><button type="button" role="radio" data-step="3" aria-label="Light" aria-checked="false" tabindex="-1"><i></i></button><button type="button" role="radio" data-step="4" aria-label="Color" aria-checked="false" tabindex="-1"><i></i></button><button type="button" role="radio" data-step="5" aria-label="Brush" aria-checked="false" tabindex="-1"><i></i></button><button type="button" role="radio" data-step="6" aria-label="Motion" aria-checked="false" tabindex="-1"><i></i></button></div></div>
+    </div>
+  </section>
+  <section class="wrap play" id="films">
+    <div class="list"><h2>The films</h2>
+    <div class="covers" id="pick" role="radiogroup" aria-label="Which film"><button type="button" role="radio" data-plan="snake" aria-checked="true" aria-label="That is not a spider"><img src="covers/snake.jpg" width="600" height="1067" loading="lazy" alt=""><b>That is not a spider</b></button>
+      <button type="button" role="radio" data-plan="moth" aria-checked="false" tabindex="-1" aria-label="The moth that got away"><img src="covers/moth.jpg" width="600" height="1067" loading="lazy" alt=""><b>The moth that got away</b></button>
+      <button type="button" role="radio" data-plan="cuckoo" aria-checked="false" tabindex="-1" aria-label="This is not her baby"><img src="covers/cuckoo.jpg" width="600" height="1067" loading="lazy" alt=""><b>This is not her baby</b></button></div></div>
+    <div class="stage">
+    <div class="deck" role="group" aria-label="The film">
+      <div class="screen">
+        <video id="film" muted loop playsinline preload="metadata" poster="films/snake.jpg"></video>
+        <button type="button" class="tapme" id="tap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3.5v-11L8 10z"/><path d="m16 10 4 4m0-4-4 4"/></svg>Tap for sound</button>
+      </div>
+      <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Where the film is" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+        <div class="tape"><canvas id="tape"></canvas></div>
+        <div class="map" id="map"><div class="groove"><div class="fill"></div></div><div class="knob"></div></div>
+      </div>
+      <div class="keys">
+        <button type="button" class="round" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="play-icon" aria-hidden="true"><path d="M9 6.5v11l8.5-5.5z" fill="currentColor"/></svg></button>
+        <span class="clock" id="clock"></span>
+        <button type="button" class="sw" id="sound" role="switch" aria-checked="false">Sound<span class="tog"><i></i><b></b></span></button>
+      </div>
+      <p class="meta"><span id="views"></span></p>
+    </div>
+    </div>
+  </section>
+  <section class="wrap" id="big">
+    <dl class="sums">
+      <div><dt>10M</dt><dd>views across 2 platforms</dd></div>
+      <div><dt>200<i>+</i>M</dt><dd>views across similar videos in this niche</dd></div>
+    </dl>
+  </section>
+  <section class="wrap" id="ai">
+    <h2>Is this AI?</h2>
+    <p>This does not use any sort of AI image generation. Instead, you work with an AI tool to build shots from the ground up, using code and math: every shape, shadow and brush stroke is worked out, not generated.</p>
+  </section>
+  <section class="wrap" id="sun">
+    <div class="words"><h2>Move the sun</h2><p class="say">Every shadow follows, because the light is worked out. Drag it.</p></div>
+    <div class="deck"><div class="screen"><canvas width="600" height="750" role="img" aria-label="The snake in the desert, in the light of the hour you pick"></canvas></div>
+      <div class="arc"><input type="range" min="0" max="1000" value="180" step="1" aria-label="Time of day" aria-valuetext="Morning"></div></div>
+  </section>
+  <section class="wrap" id="kit">
+    <h2>What you’ll learn</h2>
+    <ol class="parts4">
+      <li><div class="pane script" aria-hidden="true"><div class="lines"></div></div><h3>Write the story</h3></li>
+      <li><div class="pane fan"><img src="stills/snake-00.9.jpg" loading="lazy" alt=""><img src="stills/snake-04.9.jpg" loading="lazy" alt=""><img src="stills/snake-11.3.jpg" loading="lazy" alt=""></div><h3>Plan every shot</h3></li>
+      <li><div class="pane ink"><img src="stills/step-1.jpg" loading="lazy" alt=""><img src="stills/step-5.jpg" loading="lazy" alt=""></div><h3>Paint the world</h3></li>
+      <li><div class="pane"><canvas class="voice" aria-hidden="true"></canvas></div><h3>Give it a voice</h3></li>
+    </ol>
+  </section>
+  <section class="wrap last">
+    <h2 class="count">Join the first 1,000</h2><form class="join" novalidate><div class="pill"><input type="email" aria-label="Your email" autocomplete="email" inputmode="email" placeholder="Your email" aria-describedby="err-2"><button class="pour">Get early access</button></div><p class="err" id="err-2" role="alert"></p><label class="trap" aria-hidden="true">Leave this empty<input type="text" name="tk_hp_9" tabindex="-1" autocomplete="off"></label></form>
+  </section>
+</main>
+<footer class="wrap"><span>Painted Why</span><nav><a href="https://gettracka.com/privacy.html#website">Privacy</a></nav></footer>
+<div class="stick" id="stick"><a class="pour" href="#top">Get early access</a></div>
+<script src="inline.js?v=0f4e8457"></script>
+<script src="films.js?v=0f4e8457"></script>
+<script src="steps.js?v=0f4e8457"></script>
+<script src="timeline.js?v=0f4e8457"></script>
+<script src="panes.js?v=0f4e8457"></script>
+<script src="under.js?v=0f4e8457"></script>
+<script src="wait.js?v=0f4e8457"></script>
+<script src="sun.js?v=0f4e8457"></script>
+<script src="extras.js?v=0f4e8457"></script>
+</body>
+</html>
