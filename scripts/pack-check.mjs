@@ -302,10 +302,11 @@ try {
     {
       const { b, p } = await open(chromium, TT, watch);
       await p.goto(GO);
-      await p.waitForSelector('a.badge', { state: 'attached' });
-      check('M  TikTok: the line under the badge says press and hold', /Press and hold/.test(await p.textContent('#hint')) && await p.isVisible('#hint'));
-      await p.evaluate(() => document.querySelector('a.badge').click());
-      check('M  TikTok: a badge tap opens the hold sheet with the code', await p.waitForSelector('.tt-hold.on .tt-code b', { timeout: 3000 }).then(() => true, () => false) && /\/go\/faithlovesfish\/$/.test(p.url()), p.url());
+      // 12-26: the creator pages are the front page cut down, the creator in a bar at the foot (scripts/build-go.mjs)
+      await p.waitForSelector('a.get', { state: 'attached' });
+      check('M  TikTok: the bar holds the creator\'s code beside the button', (await p.textContent('#by #code b')).trim() === 'FAITHLOVESFISH' && await p.isVisible('#by a.get'));
+      await p.evaluate(() => document.querySelector('a.get').click());
+      check('M  TikTok: a tap on Get the app opens the hold sheet with the code', await p.waitForSelector('.tt-hold.on .tt-code b', { timeout: 3000 }).then(() => true, () => false) && /\/go\/faithlovesfish\/$/.test(p.url()), p.url());
       check('M  TikTok: the code on the sheet is the creator\'s', (await p.textContent('.tt-hold .tt-code b')).trim() === 'FAITHLOVESFISH');
       check('M  TikTok: the held button carries the creator ct', /[?&]ct=c-FAITHLOVESFISH(&|$)/.test(await p.evaluate(() => document.querySelector('.tt-go').href)));
       check('M  TikTok: no store navigation', !store.length, store.join(' '));

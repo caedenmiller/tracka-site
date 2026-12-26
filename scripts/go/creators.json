@@ -1,0 +1,9 @@
+[
+  { "slug": "pink", "code": "PINK", "name": "PinkMorpeko", "handle": "pinkmorpeko", "platform": "tiktok", "picture": "/home/img/review-pink.webp", "quote": true },
+  { "slug": "faithlovesfish", "code": "FAITHLOVESFISH", "name": "Faith", "handle": "faithlovesfish", "platform": "tiktok", "picture": "/home/img/review-faith.webp", "quote": true },
+  { "slug": "sampark", "code": "SAMPARK", "name": "Samparktcg30", "handle": "samparktcg30", "platform": "tiktok", "quote": true, "cover": "mint" },
+  { "slug": "logan", "code": "LOGAN", "name": "LoganP96", "handle": "LoganP96", "platform": "app", "cover": "sky" },
+  { "slug": "straw", "code": "STRAW", "name": "officialstrawhatluffy", "handle": "officialstrawhatluffy", "platform": "tiktok", "cover": "butter" },
+  { "slug": "vintagemisery", "code": "VINTAGEMISERY", "name": "Vintage Misery", "handle": "vintagemisery", "platform": "instagram", "cover": "lavender" },
+  { "slug": "maya", "code": null, "ct": "ugc-maya", "name": "Maya", "handle": "maya.collects", "platform": "instagram", "cover": "pistachio" }
+]

@@ -1,0 +1,91 @@
+/* CREATOR PAGES (12-26), on top of kit/kit.css and home/home.css. The page is the front page cut down: its first
+   screen, its reviews, its shelves, its features. This file is the one thing it adds: the bar at the foot, where who
+   sent the visitor, their code and the way to the App Store stay while the app goes by above. Then the two sheets
+   escape.js and android.js open over these pages, in the pale look. scripts/build-go.mjs writes the pages. */
+
+/* Nothing pinned at the head: TikTok and Instagram keep their own bars there. The name goes up with the page. */
+.gopage .nav{position:absolute}
+.gopage .brand{cursor:default}
+
+/* ---- the bar. The page's own ground, no edge: what goes under it fades into the page. It sticks to the foot of
+   the screen and ends in its own place under the page, so nothing has to guess its height. On a phone: who and the
+   code beside their picture, the button under them from edge to edge, the same for a code of four letters and of
+   fourteen. */
+.by{position:sticky;bottom:0;z-index:200;background:var(--bg);padding:4px max(var(--pad),env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
+.by::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(var(--bg-0),var(--bg));pointer-events:none}
+.by-in{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px;max-width:1440px;margin-inline:auto}
+.who{flex:1 1 100%;display:flex;align-items:center;gap:11px;min-width:0}
+.face{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover}
+i.face{display:grid;place-items:center;background:var(--cover);color:var(--on);font-style:normal;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.who p{min-width:0;margin:0;font-size:min(15px,4.2vw);line-height:1.34;letter-spacing:-.01em;white-space:nowrap}
+.who .name{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+/* The code can be pressed: it goes to the clipboard (go.js). It lies flat, as words do. */
+.code,.only{display:block;color:var(--mute)}
+.gopage .code{position:relative;padding:0;background:none;color:var(--mute);letter-spacing:inherit;text-align:left;white-space:nowrap;-webkit-user-select:text;user-select:text}
+.code::after{content:"";position:absolute;inset:-15px -10px -7px}
+.code b{font-weight:600;color:var(--ink);letter-spacing:.01em;-webkit-user-select:all;user-select:all}
+.code .k-i{font-size:1.02em;margin-left:.45em;vertical-align:-.14em}
+.k-i-copy{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.500' y='8.500' width='12' height='12' rx='2.600'/%3E%3Cpath d='M15.500 5.500v-.4a1.600 1.600 0 0 0-1.600-1.600H5.100a1.600 1.600 0 0 0-1.600 1.600v8.800a1.600 1.600 0 0 0 1.600 1.600h.4'/%3E%3C/svg%3E")}
+.code[data-done] .k-i{color:var(--accent-word)}
+.get{flex:1 0 auto;--k:.9;display:flex}
+.get>*{flex:1}
+/* Before kit.js has the binder (and with no script at all) its still hangs past the right edge: it ends at the
+   screen, so the page never moves sideways and the bar stays where the foot of the screen is. */
+@media (max-width:999px){.gopage .hero{overflow-x:clip}}
+/* A short screen (an in-app browser's): the first screen gives its room to the binder. */
+@media (max-width:999px) and (max-height:640px){.gopage .hero{padding-top:64px}.gopage .hero k-binder{margin-top:calc(var(--w)*.135)}}
+/* A whole slide, its words and its dots still stand on the screen, above the bar. */
+@media (max-width:699px){.gopage .features{--H:clamp(280px,84vh - 240px,680px);--H:clamp(280px,84svh - 240px,680px)}}
+/* The last words on the page clear the bar's fade. */
+.gopage .faq{padding-bottom:clamp(20px,3vw,48px)}
+.gopage .foot-in{padding-bottom:36px}
+/* Wider than a phone: one row, in the middle. */
+@media (min-width:700px){
+  .by{padding-top:8px}.by-in{flex-wrap:nowrap;justify-content:center;gap:28px}
+  .who{flex:0 1 auto}.who p{font-size:16px}.face{width:46px;height:46px}i.face{font-size:19px}
+  .get{flex:none;--k:1}
+}
+/* On a desk it is the front page's own header: the name at the left, and at the right, where Get the app is there,
+   the creator beside it. It stays at the head of the screen, the page's ground behind it. */
+@media (min-width:1000px){
+  .by{position:fixed;inset:0 0 auto;padding:14px max(var(--pad),50vw - 720px + var(--pad)) 6px}
+  .by::before{top:100%;bottom:auto;background:linear-gradient(var(--bg),var(--bg-0))}
+  .by-in{justify-content:flex-end;gap:30px}
+  .gopage .nav-in{padding-top:26px}
+  .gopage .foot-in{padding-bottom:20px}
+}
+
+/* ---- TikTok's hold sheet on these pages (escape.js draws it dark where a code is on screen): the same sheet,
+   pale. Words flat, the code large, the button to be held in the pink. Only these pages load this file. */
+body.gopage .tt-hold{background:rgba(29,36,34,.42);font-family:Geist,"Helvetica Neue",Arial,sans-serif}
+body.gopage .tt-hold .tt-panel{background:var(--bg);color:var(--ink);border-top:0;padding-top:34px}
+body.gopage .tt-hold .tt-x{background:var(--raised);color:var(--ink);box-shadow:5px 6px 13px var(--s-up-s),-5px -5px 11px var(--hi)}
+body.gopage .tt-hold .tt-x svg{stroke-width:1.9}
+body.gopage .tt-code{padding:0;border:0;border-radius:0;background:none}
+body.gopage .tt-code-sm{margin-top:22px}
+/* A page with no code: the sheet's own name for the app, in ink, its picture with no glow. */
+body.gopage .tt-panel h2{font-weight:500;letter-spacing:-.03em}
+body.gopage .tt-panel h2 span{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+body.gopage .tt-icon{border:0;box-shadow:none}
+body.gopage .tt-code small{font-size:16px;font-weight:400;letter-spacing:0;padding:0;text-transform:none;color:var(--mute)}
+body.gopage .tt-code b{margin:2px 0 4px;font-weight:600;letter-spacing:-.02em;padding:0;color:var(--ink);font-size:min(56px,calc((100vw - 56px) / var(--n,7) / .72))}
+body.gopage .tt-code span{font-size:16px;font-weight:400;color:var(--mute)}
+body.gopage .tt-hold .tt-go{min-height:64px;border:6px solid transparent;background:var(--pour) padding-box,var(--tray) border-box;color:var(--on-pour);font-size:17px;font-weight:600;
+  box-shadow:5px 6px 13px var(--s-up-s),-5px -5px 11px var(--hi),inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
+body.gopage .tt-hold .tt-go svg{stroke-width:1.9}
+/* The old way out (a page opened in Safari with ?app=): the same screen, pale. */
+body.gopage .tt-sheet{background:var(--bg);color:var(--ink);font-family:Geist,"Helvetica Neue",Arial,sans-serif}
+body.gopage .tt-sheet .tt-get{background:var(--pour);color:var(--on-pour);font:600 17px Geist,"Helvetica Neue",Arial,sans-serif;box-shadow:inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
+body.gopage .tt-sheet .tt-close{border:0;background:var(--raised);color:var(--ink);font:500 16px Geist,"Helvetica Neue",Arial,sans-serif;box-shadow:5px 6px 13px var(--s-up-s),-5px -5px 11px var(--hi)}
+
+/* ---- Android's waitlist sheet (android.js), pale as well. */
+body.gopage .aw-scrim{background:rgba(29,36,34,.42)}
+body.gopage .aw-sheet{background:var(--bg);color:var(--ink);border-top:0;border-radius:28px 28px 0 0;font:400 16px/1.42 Geist,"Helvetica Neue",Arial,sans-serif}
+body.gopage .aw-sheet h2{font-weight:500;font-size:24px;letter-spacing:-.03em}
+body.gopage .aw-head img{border-radius:22%}
+body.gopage .aw-input{height:52px;border:0;border-radius:99px;padding:0 20px;background:var(--sunk);color:var(--ink);font:400 16px Geist,"Helvetica Neue",Arial,sans-serif;box-shadow:inset 3px 4px 7px var(--s-in-s),inset -3px -3px 6px var(--in-hi)}
+body.gopage .aw-input::placeholder{color:var(--mute)}
+body.gopage .aw-input:focus{outline:2px solid var(--accent-word);outline-offset:3px}
+body.gopage .aw-go{height:54px;background:var(--pour);color:var(--on-pour);font:600 16px Geist,"Helvetica Neue",Arial,sans-serif;box-shadow:inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
+body.gopage .aw-close{background:var(--raised);color:var(--ink);box-shadow:5px 6px 13px var(--s-up-s),-5px -5px 11px var(--hi)}
+body.gopage .aw-err{color:#b3261e}
