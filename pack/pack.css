@@ -181,3 +181,8 @@ html.tp-hide body>:not(.tp):not(.tt-sheet):not(.tt-hold):not(.aw-scrim){visibili
   .tp-e.on .tp-bloom,.tp-e.on .tp-x::before{animation:none}
   .tp-e.on .tp-x::before{display:none}
 }
+
+/* The light behind a big pull. */
+.tp-light { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; will-change: transform; animation: tp-turn 70s linear infinite; }
+.tp-light-silk { opacity: .5; animation-duration: 52s; animation-direction: reverse; }
+@keyframes tp-turn { to { transform: rotate(360deg); } }

@@ -671,15 +671,15 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<meta name="
 <meta name="color-scheme" content="light">
 <meta name="apple-itunes-app" content="app-id=6778956833, affiliate-data=pt=129011221&amp;ct=shows-banner">
 <link rel="canonical" href="${esc(url)}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
-<link rel="icon" type="image/png" href="/favicon.png?v=6">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7">
+<link rel="icon" type="image/png" href="/favicon.png?v=7">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
 <meta property="og:title" content="${esc(title.replace(/ \| Tracka$/, ''))}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tracka">
-<meta property="og:image" content="${SITE}/og.jpg?v=10">
+<meta property="og:image" content="${SITE}/og.jpg?v=12">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -695,7 +695,7 @@ ${SYMBOLS}
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav solid">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Tracka home" translate="no"><img src="/art/v2/icon.png?v=3" width="30" height="30" alt="">Tracka</a>
+    <a class="brand" href="/" aria-label="Tracka home" translate="no"><img src="/art/v2/icon.png?v=4" width="30" height="30" alt="">Tracka</a>
     <a class="pill pill-sm nav-cta" style="margin-left:auto" href="${esc(STORE(ct))}">Get the app</a>
   </div>
 </header>
@@ -721,7 +721,7 @@ ${body}
 
 function cta(ct) {
   return `    <aside class="sh-cta">
-      <img src="/art/v2/icon.png?v=3" width="40" height="40" alt="">
+      <img src="/art/v2/icon.png?v=4" width="40" height="40" alt="">
       <p>Get the full details in the Tracka app</p>
       <a class="sh-get" href="${esc(STORE(ct))}">Get the app</a>
     </aside>`;

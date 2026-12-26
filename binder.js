@@ -1,15 +1,29 @@
 /* Public binder pages (11-26): gettracka.com/b/?u=<handle>&b=<slug> (12-02). b/index.html is a
    real page, so a shared link answers 200 (GitHub Pages has no routes; the first address,
    /@<handle>/<slug>, only lived on 404.html, which answers 404, and 404.html now forwards it
-   here). It fetches the binder from the public-binder Edge Function and draws it over the 404 page
-   (board 6A: dark, like the creator pages). A miss (404, error, bad answer) is a plain dark
-   "This binder isn't public" with the same Get Tracka bar, never a blank page.
-   The open page uses the app's own numbers: spreadGeometry in components/binder/binder-art.tsx
-   and binderMaterial / BINDER_COLORS in lib/binders.ts (copied below; keep them in step).
+   here). It fetches the binder from the public-binder Edge Function and draws it. A miss (404,
+   error, bad answer) is "This binder isn't public" with the same way to the app, never a blank page.
    Get Tracka is a plain App Store link (ct=binder, or c-<CODE> when a creator is attached), so
    track.js counts the tap, escape.js turns it into the hold sheet in TikTok (the creator's code
-   sits in #code b, which gives the dark sheet with the code, like /go pages) and android.js
-   into the Android waitlist. Every string from the server is user text: escaped.
+   sits in #code b, which gives the sheet with the code, like /go pages) and android.js into the
+   Android waitlist. Every string from the server is user text: escaped, its numbers checked.
+
+   THE LOOK (12-23, app 1.6.0) is the web kit's: kit/kit.css has the colours, the type and every part of
+   the binder (k-c the shut cover, k-os to k-sh the board and the pile of pages, k-fr a page, k-bk what lies on
+   the left, k-pk a pocket, k-lk a linked picture's cell, k-ct a cast shadow), each a share of --w, each
+   the app's own (next/components/binder/binder-art.tsx). binder.css has only what is this page's.
+   kit.js is not loaded: its <k-binder> turns by itself; this one is the visitor's, and keeps
+   what was learned about in-app browsers since 11-26 (below).
+   Whose it is and the count are the app's line for somebody else's binder (next/screens/people-binder.tsx).
+
+   THE PICTURES ON ITS PAGES (12-23, the Michi method). data.art, by page: where each lies is
+   next/lib/page-art-geometry.ts, copied below (pocketArtFrame, linkCell); how it is drawn is
+   next/components/binder/page-art.tsx. CHANGE THEM TOGETHER, or a shared page stops matching its owner's.
+   A pocket's own part lies under its card and the sleeve clips it, so the white gap stays. A linked
+   pocket is a cell that goes on to the middle of the gap, the same thin line on all four sides. A page that holds only a picture
+   isn't in data.pages (the server's own note), so it is put in here, by its index. A picture that doesn't
+   load is gone, lines and all, and its pockets are empty ones.
+
    Pokémon binders (12-03): the server lays out their pages exactly as the app does (each
    Pokémon on a fresh page, null pockets where one's run ends, drawn empty here like any
    empty pocket) and names each page's Pokémon (page.name), shown beside the count.
@@ -18,27 +32,25 @@
    BinderCover (colour, spine, the set logo when the server sends one, the name). A tap, Enter or
    a swipe left swings it open to page 1 (one web_binder_opened); ‹ on page 1 swings it shut.
    While the binder loads, the cover's shape holds its place.
-   Page turns (12-03, his ask: "look just like it does on the app"): app/binder/[id].tsx BinderFrame
-   and binder-art.tsx Leaf. A page is a leaf (the board and its page) hinged on the spine: it rises
-   toward you, goes edge-on, and lands on the left showing its back (the same sleeves, the frame
-   widened like leafWiden). The page it uncovers sits in its shadow (0.35 x sin, deepest mid-turn).
-   The left side (12-09, his phone test: "the pages are really squished on the left"): a page lying
-   on the left, and the open cover on page 1, rest as the app's do, REST degrees over under the
-   app's PERSPECTIVE, the eye over the page's middle: a wide wedge at its natural shape, running
-   off the screen's left edge. The binder sits right (the app's HINGE_MIN and RIGHT_MARGIN) to
-   give it room, and #bp-root clips it (binder.css), so it never scrolls the page sideways. It
-   used to be a thin strip (board 6A's sliver) that held the whole page, all three columns.
-   An arrow, a key or a quick swipe turns a page in 520 ms on the app's ease; a finger dragging the page moves it with the finger (a
-   width x 1.15 of travel is a whole turn) and on release a fling (500 px/s) decides, else past
+   A picture on the cover (12-23): binder.cover is the app's cover word as saved
+   (binders.cover_set_id, next/lib/cover-art.ts): `scene:<name>` a painted page, `scene:card-<id>@x.y.w`
+   a card, either with `:<sticker>` after it. It is bound round the whole board, spine and edge, as
+   binder-art.tsx CoverPrint draws it. A word not known here, or a picture that doesn't load, is the
+   plain coloured cover. A server that doesn't send `cover` changes nothing.
+   Page turns (12-03, his ask: "look just like it does on the app"): binder-frame.tsx and binder-art.tsx
+   Leaf. A page is a sheet hinged on the spine: it rises toward you, goes edge-on, and lands on the
+   left showing its back, a band of light crossing it as it lifts and its shadow going before it over the page it
+   uncovers. The cover stands open REST degrees over, so its edge and corners are on the screen, and turned pages lie on it.
+   An arrow, a key or a quick swipe turns a page in 520 ms on the app's ease; a finger dragging the page moves it with
+   the finger (held where it took it, dragTurn) and on release a fling (500 px/s) decides, else past
    45%, finishing on an ease-out in what's left of 520 (at least 140). Taps made mid-turn queue,
    like the app's aim (lib/binder-page-queue): the turn in flight lands, then the next goes,
    240 ms while 2+ are left and 340 for the last; ‹ queued past page 1 closes the binder. A swipe
    made while a page turns or lands queues the same way. The count shows where the taps are
    heading. Every leaf is built and its pictures decoded before it shows, so no pocket fills in
    mid-turn. Reduce Motion: a fade straight to where you're going.
-   The pager (12-08, his phone test): one row as wide as the binder, bare ‹ and › at its edges and
-   `1 / 2 · Happiny` between them, the name in the second ink, cut with an ellipsis if it's long.
-   The header's page count is the pages shown, as the pager's is. */
+   The pager (12-08, his phone test): one row as wide as the binder, ‹ and › at its edges and
+   `1 / 2 · Happiny` between them, the name in the second ink, cut with an ellipsis if it's long. */
 (function () {
   if (!/^\/b\/(index\.html)?$/.test(location.pathname)) return;
   function param(k) {
@@ -51,112 +63,204 @@
   var valid = /^[a-z0-9_]{3,24}$/.test(handle) && /^[a-z0-9-]{1,60}$/.test(slug);
   var API = 'https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/public-binder';
   var STORE = 'https://apps.apple.com/app/apple-store/id6778956833?pt=129011221&ct=';
-  var ICON = '/go/icon.png?v=3';
   var android = /Android/i.test(navigator.userAgent) || /[?&]preview_android=1(&|$)/.test(location.search);
-
-  // lib/binders.ts BINDER_COLORS: [cover, spine, tone]. pack-graphite is the pack binder's own cover.
-  var COLORS = {
-    strawberry: ['#f8afaf', '#f58989', 'light'], peach: ['#fdcc9b', '#fcb873', 'light'], butter: ['#fed986', '#fecc5e', 'light'],
-    pistachio: ['#cfe5a7', '#bedc88', 'light'], mint: ['#95d4ca', '#78c8bb', 'light'], sky: ['#b6e3e8', '#97d7de', 'light'],
-    lavender: ['#bab6dc', '#a09acf', 'light'], bubblegum: ['#f6a1c0', '#f27ca7', 'light'],
-    wine: ['#8e3b45', '#722f37', 'deep'], terracotta: ['#9a5a34', '#7b482a', 'deep'], ochre: ['#8a6d22', '#6e571b', 'deep'],
-    moss: ['#4f6b35', '#3f562a', 'deep'], 'deep-teal': ['#2f6f66', '#255952', 'deep'], ocean: ['#2c5f7a', '#234c62', 'deep'],
-    indigo: ['#4c4380', '#3d3666', 'deep'], raspberry: ['#8a3561', '#6e2a4e', 'deep'],
-    'pack-graphite': ['#2a2b2e', '#1c1d20', 'deep']
-  };
-  var LEGACY = { green: 'deep-teal', red: 'wine', blue: 'ocean', gold: 'ochre', purple: 'indigo', black: 'indigo' };
-  var INK = '#0b0b0c';
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
-  function mix(a, b, t) {
-    var out = '#';
-    for (var i = 0; i < 3; i++) {
-      var x = parseInt(a.slice(1 + i * 2, 3 + i * 2), 16), y = parseInt(b.slice(1 + i * 2, 3 + i * 2), 16);
-      out += ('0' + Math.round(x + (y - x) * t).toString(16)).slice(-2);
-    }
-    return out;
-  }
-  // lib/binders.ts binderMaterial
-  function material(key) {
+
+  // The colours a cover can have: kit.css [data-cover], and the pack binder's graphite (binder.css). next/lib/binders.ts DRAWN.
+  var COLORS = ' stone rose ink strawberry peach butter pistachio mint sky lavender bubblegum wine terracotta ochre moss deep-teal azure ocean navy indigo raspberry black pack-graphite ';
+  // next/lib/binders.ts LEGACY_COLORS. Azure and Navy are saved as blue and purple.
+  var LEGACY = { green: 'deep-teal', red: 'wine', gold: 'ochre', blue: 'azure', purple: 'navy', orange: 'peach' };
+  // Or any colour at all, a hex (b/shade.js, the app's own rules): next/lib/ombre.ts gives a shelf its shades.
+  var SHADE = window.trackaShade;
+  function color(key) {
+    if (SHADE && SHADE.is(key)) return SHADE.of(key).tone === 'deep' ? 'shade-deep' : 'shade';
     var k = typeof key === 'string' && has(LEGACY, key) ? LEGACY[key] : key;
-    var c = typeof k === 'string' && has(COLORS, k) ? COLORS[k] : COLORS.mint, light = c[2] === 'light';
-    return {
-      cover: c[0], spine: c[1], light: light, edge: mix(c[1], INK, 0.35),
-      page: mix(INK, c[0], 0.14), sleeve: mix(INK, c[0], 0.24), inside: mix(c[0], '#000000', 0.14),
-      ink: light ? 'rgba(0,0,0,0.22)' : 'rgba(255,255,255,0.24)', insideLine: light ? 'rgba(70,16,20,0.28)' : 'rgba(0,0,0,0.4)'
-    };
+    return typeof k === 'string' && /^[a-z-]+$/.test(k) && COLORS.indexOf(' ' + k + ' ') >= 0 ? k : 'mint';
   }
-  // components/binder/binder-art.tsx spreadGeometry
-  function geo(w) {
-    var frame = w * 0.026, pageW = w - frame * 2, pad = w * 0.028, gap = w * 0.022;
-    var pw = Math.floor(((pageW - pad * 2 - gap * 2) / 3) * 100) / 100;
-    var ph = pw * 342 / 245;
-    var pageH = ph * 3 + gap * 2 + pad * 2;
-    return { w: w, h: Math.round(pageH + frame * 2), frame: frame, pageW: pageW, pageH: pageH, pad: pad, gap: gap, pw: pw, ph: ph, radius: w * 0.02 };
+
+  // The spread in its colour: a hex's own cover and spine, and for every colour the cover as it deepens under a white name.
+  function dress(spread, key) {
+    if (!SHADE || !spread) return;
+    var set = function (k, v) { spread.style.setProperty(k, v); };
+    if (SHADE.is(key)) {
+      var c = SHADE.of(key);
+      set('--cover', c.cover); set('--spine', c.spine);
+    }
+    var css = getComputedStyle(spread), cover = css.getPropertyValue('--cover').trim(), spine = css.getPropertyValue('--spine').trim();
+    if (!SHADE.is(cover) || !SHADE.is(spine)) return;
+    var f = SHADE.face(cover, spine, css.getPropertyValue('--tone-edge').trim() === '40%');
+    set('--face', f.cover); set('--face-spine', f.spine); set('--face-edge', f.edge); set('--face-foot', f.foot); set('--glow', f.glow);
   }
-  // components/binder/binder-art.tsx REST_DEG and PERSPECTIVE: a page lying on the left, and the
-  // open cover, turned this far on the hinge (tilted up toward you, not flat), seen from this far.
-  // app/binder/[id].tsx HINGE_MIN and RIGHT_MARGIN: at least this share of the screen's width
-  // shows of what lies on the left, and the open page ends this far from the right edge.
-  var REST = 122, PERSPECTIVE = 1400, HINGE_MIN = 0.16, RIGHT = 6;
-  // lib/binders.ts leafWiden at rest: how much wider the frame of what lies on the left is drawn.
-  var WIDEN = 1 / Math.max(Math.abs(Math.cos(REST * Math.PI / 180)), 0.4);
-  // The binder (w) in a box `t` taller above and below: the free edge of what lies on the left is
-  // nearer the eye, so it stands a little taller than the page. Nothing else is in the box: the
-  // wedge on the left reaches out of it, to the screen's edge.
-  function box(w) {
-    var t = 8 * w / 300, g = geo(w);
-    return { g: g, t: t, width: w, height: g.h + t * 2 };
+
+  // ---------- the picture on a cover ----------
+  // next/lib/michi-pages.ts SCENES: each painted page's three tones, there at once while it loads, and
+  // the board's edge under it (its middle tone, 0.6 of the way to #101318: binder-art.tsx printEdge).
+  var SCENES = {
+    ember: ['#b0507c', '#f2a06e', '#5a2430', '#6a4b3a'], moon: ['#3a5590', '#7fd0dc', '#1b4458', '#3c5f66'], storm: ['#9a9cae', '#eec38a', '#c79a48', '#695946'],
+    night: ['#d1aafc', '#b085c2', '#563f8a', '#50415c'], sea: ['#4a6786', '#7c9fb0', '#2c6a80', '#3b4b55'], blossom: ['#d3c6e6', '#e3cfe2', '#a9cc92', '#645e69'],
+    forest: ['#8cc27c', '#b5dc9a', '#3f7f58', '#52634c']
+  };
+  // next/lib/page-art-geometry.ts: a pocket is 1 wide and R high, the gap between two is SEAM.
+  var R = 342 / 245, SEAM = 33 / 424;
+  function artBox(align) { var s = align ? SEAM : 0; return { w: 3 + 2 * s, h: 3 * R + 2 * s, stepX: 1 + s, stepY: R + s }; }
+  // boxShape(true): the picture's width over its height. A card's picture is CARD_PICTURE.
+  var SHAPE = artBox(true).w / artBox(true).h;
+  function cropHeight(cw) { return cw * 1000 / (1397 * SHAPE); }
+  // lib/binders.ts coverParts
+  function coverParts(word) {
+    if (typeof word !== 'string' || word.indexOf('scene:') !== 0) return { art: null, sticker: word || null };
+    var p = word.slice(6).split(':');
+    return { art: p[0] || null, sticker: p[1] || null };
   }
-  // The stage's width: the column (440 at most), the screen on a phone.
-  function stageW() { return Math.min(document.documentElement.clientWidth || window.innerWidth || 390, 440); }
-  // The binder sits centred while closed; open, it slides this far right, to RIGHT from the right
-  // edge, the hinge HINGE_MIN or more in (more when the binder is held smaller by the height).
-  function openX(w) { return stageW() / 2 - RIGHT - w / 2; }
-  function width() {
-    var s = stageW();
-    var byWidth = s - Math.round(s * HINGE_MIN) - RIGHT;
-    var byHeight = ((window.innerHeight || 800) - 372) / 1.337;
-    return Math.round(Math.max(240, Math.min(byWidth, Math.max(byHeight, 270))));
+  // next/lib/cover-art.ts publicCoverArt: what a word draws, null for one not known here.
+  function picture(word) {
+    var art = coverParts(word).art;
+    if (!art) return null;
+    if (has(SCENES, art)) return { tones: SCENES[art].slice(0, 3), src: ['/art/covers/' + art + '.webp?v=2'], edge: SCENES[art][3] };
+    var m = /^card-([\w.%!?-]{1,40})@(\d{1,3})\.(\d{1,3})\.(\d{1,4})$/.exec(art);
+    if (!m) return null;
+    var x = m[2] / 1000, y = m[3] / 1000, cw = m[4] / 1000;
+    // a place that isn't on the card is the usual one, its art window
+    if (cw < 0.2 || x + cw > 1.002 || y + cropHeight(cw) > 1.002) { x = 0.315; y = 0.118; cw = 0.37; }
+    var card = 'https://images.scrydex.com/pokemon/' + m[1].replace(/\?/g, '%3F');
+    return { crop: { x: x, y: y, w: cw, h: cropHeight(cw) }, src: [card + '/small', card + '/large'], edge: '#33373d' };
   }
+  // lib/binders.ts coverSticker, over the one logo the server sends (a set binder's own set, else the set
+  // named by the whole word). Another set's is never drawn in its place, nor any over a picked None.
+  function coverLogo(b) {
+    var logo = url(b.logo), pick = coverParts(b.cover).sticker;
+    if (!logo || !pick) return logo;
+    if (pick === 'none') return null;
+    return logo.indexOf('/' + pick + '-logo/') > 0 ? logo : null;
+  }
+
+  // ---------- where the binder stands ----------
+  // binder-art.tsx REST_DEG and PERSPECTIVE (the kit's 6.9565 of the width): how far over the cover stands, the eye over
+  // the page's middle. binder-frame.tsx HINGE_MIN and RIGHT_MARGIN: the least share of the screen left of the hinge, and what is right of the page.
+  var REST = 94.5, EYE = 6.9565, HINGE_MIN = 0.16, RIGHT = 6, ASPECT = 1.33575;
+  // Where a leaf goes edge-on to that eye, and over how many degrees its back then comes in.
+  var EDGE = Math.atan(EYE * 2) * 180 / Math.PI, FADE = 2.5;
+  // spreadGeometry in shares of the width: the page's own frame, a pocket, a step across and down.
+  var FRAME = 0.026, PAD = 0.028, POCKET = 0.282667, STEP = 0.304667, STEPY = 0.416583;
+  var DPR = window.devicePixelRatio || 1;
+  // On a whole pixel of the screen, so a line is as thick as the next one.
+  function snap(v) { return Math.round(v * DPR) / DPR; }
   function px(n) { return n.toFixed(2) + 'px'; }
+  function pct(v) { return 'calc(var(--w)*' + v.toFixed(5) + ')'; }
+  // The words on the left and the binder on the right (binder.css has the same line).
+  function desk() { return !!(window.matchMedia && window.matchMedia('(min-width:1000px)').matches); }
+  // The binder's width, and how far right it slides as it opens: shut it is centred.
+  // On a phone as binder-frame.tsx spreadPlace has it: the page as wide as the screen lets it be, the cover standing on what is left; held
+  // smaller by the height, what is left over goes half to each side. Open on a desk, cover and page together are centred.
+  function place() {
+    var H = window.innerHeight || 800, s = document.documentElement.clientWidth || window.innerWidth || 390;
+    if (desk()) {
+      var d = Math.round(Math.max(300, Math.min(s * 0.4, (H - 210) / ASPECT, 660)));
+      return { w: d, x: Math.round(d * 0.085) };
+    }
+    s = Math.min(s, 760);
+    var hinge = Math.round(s * HINGE_MIN), most = s - hinge - RIGHT;
+    // all that is above and under it on the page (binder.css: the words lie over it from 740 up, beside the mark below that)
+    var room = H - (H >= 740 ? 306 : 236);
+    var w = Math.max(230, Math.min(most, Math.floor(room / ASPECT)));
+    var spare = most - w + hinge * (1 - w / most);
+    return { w: w, x: Math.round(s - RIGHT - w - spare / 2 - (s - w) / 2) };
+  }
 
   // ---------- the cover (12-03, his ask: a shared link opens on the closed binder) ----------
-  // components/binder/binder-art.tsx BinderCover: the board's thickness (edge) right and below, the
-  // spine, its catch of light, the set logo when there is one, the name pressed into the board, the
-  // zip pull riding the top edge. All proportional to the width, like the app.
-  function coverFront(mat, name, logo, w, h) {
-    var t = Math.max(2, w * 0.012), spine = w * 0.075, l = w * 0.035, r = w * 0.075;
-    var radii = 'border-radius:' + px(l) + ' ' + px(r) + ' ' + px(r) + ' ' + px(l);
-    return '<span class="bp-cv-edge" style="' + radii + ';background:' + mat.edge + '"></span>' +
-      '<span class="bp-cv-board" style="right:' + px(t) + ';bottom:' + px(t) + ';' + radii + ';background:' + mat.cover + '">' +
-        '<span class="bp-cv-light"></span>' +
-        '<span class="bp-cv-spine" style="width:' + px(spine) + ';background:' + mat.spine + '"></span>' +
-        '<span class="bp-cv-catch" style="left:' + px(spine) + ';width:' + px(Math.max(1.5, w * 0.006)) + ';background:' + (mat.light ? 'rgba(255,255,255,.6)' : 'rgba(255,255,255,.16)') + '"></span>' +
-        (logo ? '<img class="bp-cv-logo" src="' + esc(logo) + '" alt="" style="top:' + px(h * 0.14) + ';left:' + px(spine + w * 0.1) + ';width:' + px(w * 0.8 - spine - t) + ';height:' + px(h * 0.22) + '">' : '') +
-        '<span class="bp-cv-name" style="left:' + px(spine + w * 0.08) + ';right:' + px(w * 0.08) + ';bottom:' + px(h * 0.065) + ';font-size:' + px(w * 0.1) +
-          ';letter-spacing:' + px(-w * 0.002) + ';color:' + mat.ink + ';text-shadow:0 ' + px((mat.light ? 1 : -1) * w * 0.004) + ' 0 ' + (mat.light ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.28)') + '">' + esc(name) + '</span>' +
-      '</span>' +
-      '<span class="bp-cv-pull" style="left:' + px(spine + w * 0.05) + ';top:' + px(-w * 0.03) + ';width:' + px(w * 0.05) + ';height:' + px(w * 0.085) +
-        ';border-radius:' + px(w * 0.018) + ';box-shadow:0 ' + px(w * 0.004) + ' ' + px(w * 0.008) + ' rgba(0,0,0,.3)"></span>';
+  // binder-art.tsx BinderCover, in the kit's parts. pic (picture()): bound round all of it (CoverPrint, PrintBinding).
+  function coverFront(name, logo, pic) {
+    var c = pic && pic.crop;
+    var at = c ? ' style="left:' + (-c.x / c.w * 100).toFixed(3) + '%;top:' + (-c.y / c.h * 100).toFixed(3) + '%;width:' + (100 / c.w).toFixed(3) + '%;height:' + (100 / c.h).toFixed(3) + '%"' : '';
+    var print = !pic ? '' : '<span class="k-ci"' + (pic.tones ? ' style="background:linear-gradient(' + pic.tones.join(',') + ')"' : '') + '>' +
+      pic.src.map(function (s) { return '<img src="' + esc(s) + '" alt="" draggable="false"' + at + '>'; }).join('') + '</span><i class="k-cd"></i>';
+    return '<span class="k-c' + (pic ? ' k-art' : '') + '"><i class="k-ce"' + (pic ? ' style="background:' + pic.edge + '"' : '') + '></i><span class="k-cf">' + print +
+      '<i class="k-cs"></i>' + (pic ? '<i class="k-cb"></i>' : '') + '<i class="k-cl"></i>' +
+      (logo ? '<span class="k-cg"><img src="' + esc(logo) + '" alt="" draggable="false"></span>' : '') +
+      (name ? '<span class="k-cn">' + esc(name) + '</span>' : '') + '</span><i class="k-cz"></i></span>';
   }
-  // LeafFace 'inside': the inside of the front cover, its free edge on the left (this face is the
-  // leaf's back, turned), the panel's frame widened for the tilt (leafWiden at rest).
-  function coverBack(mat, g) {
-    var w = g.w, fx = g.frame * WIDEN, round = w * 0.075, hinge = w * 0.012;
-    return '<span class="bp-cv-in" style="border-radius:' + px(round) + ' ' + px(hinge) + ' ' + px(hinge) + ' ' + px(round) + ';background:' + mat.cover + '">' +
-      '<span style="left:' + px(fx) + ';top:' + px(g.frame) + ';width:' + px(w - fx * 2) + ';height:' + px(g.pageH) + ';border-radius:' + px(g.radius * WIDEN) +
-        ';background:' + mat.inside + ';box-shadow:inset 0 0 0 1px ' + mat.insideLine + '"></span>' +
-      '<span class="bp-cv-inlight"></span></span>';
-  }
+  // What stands on the left with the binder open: the inside of the front cover (CoverInside).
+  var COVER_BACK = '<i class="k-in"></i><i class="k-ib"></i><i class="k-if"></i><i class="k-il"></i><i class="k-is"></i>';
+  // The open binder under its pages (BinderBase): the board, the fold, the pile of pages still to come and its one shadow.
+  var BASE = '<div class="bp-base" aria-hidden="true"><i class="k-os"></i><i class="k-of"></i><i class="k-oh"></i><i class="k-sh bp-block"></i><i class="k-sh k-2"></i><i class="k-sh"></i></div>';
+
   // binder-art.tsx Leaf: a leaf of width w turned `deg` on its left edge (0 flat on the right, 180
-  // flat on the left), seen from PERSPECTIVE away with the eye over the leaf's middle. The CSS
-  // origin is the leaf's centre (binder.css), so it moves to the hinge to turn and back, as the
-  // app's does.
+  // flat on the left), the eye over its middle. The CSS origin is the leaf's centre (binder.css), so
+  // it moves to the hinge to turn and back, as the app's does.
   function leafAt(w, deg) {
-    return 'perspective(' + PERSPECTIVE + 'px) translateX(' + px(-w / 2) + ') rotateY(' + (-deg).toFixed(2) + 'deg) translateX(' + px(w / 2) + ')';
+    return 'perspective(' + px(w * EYE) + ') translateX(' + px(-w / 2) + ') rotateY(' + (-deg).toFixed(2) + 'deg) translateX(' + px(w / 2) + ')';
   }
-  // binder-art.tsx edgeOnDeg: where the leaf goes edge-on to that eye, and its back takes over.
-  function edgeOn(w) { return Math.atan(PERSPECTIVE / (w / 2)) * 180 / Math.PI; }
+  function backOn(deg) { return Math.min(1, Math.max(0, (deg - EDGE) / FADE)); }
+  // LeafCast: the shadow a leaf `deg` off the page throws on it, ahead of its own edge, gone as it comes to stand.
+  function castAt(deg) {
+    var a = deg * Math.PI / 180;
+    return {
+      opacity: deg > 0.01 ? Math.min(1, deg / 8, Math.max(0, (88 - deg) / 14)) : 0,
+      transform: 'scaleX(' + Math.min(1, Math.max(0, Math.cos(a) + 0.3 * Math.sin(a))).toFixed(4) + ')'
+    };
+  }
+  // The band of light over a sheet as it lifts: past its free edge flat, past the hinge edge-on.
+  function sheenAt(deg) { return 'translateX(' + (347.6 - 479.4 * Math.min(1, deg / EDGE)).toFixed(1) + '%) skewX(-12deg)'; }
+  // binder-swipe.ts dragTurn: how far over a leaf is when the spot held has gone `q` of the way across, so the page stays under the finger.
+  function dragTurn(q) {
+    var r = REST * Math.PI / 180, held = Math.acos(1 - q * (1 - Math.cos(r))) / r, k = Math.min(1, q / 0.12);
+    return q * (1 - k) + held * k;
+  }
+
+  // ---------- the pictures under the cards (next/lib/page-art-geometry.ts, whole and in its words) ----------
+  // The two pockets a seam parts: 0 to 5 side by side, 6 to 11 one above the other.
+  function seamPockets(seam) { var a = seam < 6 ? Math.floor(seam / 2) * 3 + seam % 2 : seam - 6; return [a, seam < 6 ? a + 1 : a + 3]; }
+  function seamBetween(a, b) {
+    var lo = Math.min(a, b), hi = Math.max(a, b);
+    if (lo < 0 || hi > 8) return -1;
+    if (hi === lo + 1 && lo % 3 < 2) return Math.floor(lo / 3) * 2 + lo % 3;
+    return hi === lo + 3 ? 6 + lo : -1;
+  }
+  // The pocket on that side of one (left -1, right 1, top -3, bottom 3), or -1 at the page's edge.
+  function beside(i, side) { return seamBetween(i, i + side) < 0 ? -1 : i + side; }
+  /** Where the WHOLE picture lies for a pocket `p` wide, from that pocket's top left. */
+  function pocketArtFrame(crop, i, p, align) {
+    var b = artBox(align), width = p * b.w / crop.w, height = p * b.h / crop.h;
+    return { left: -crop.x * width - (i % 3) * b.stepX * p, top: -crop.y * height - Math.floor(i / 3) * b.stepY * p, width: width, height: height };
+  }
+  /** What pocket i of a linked piece paints, in pocket widths from its own top left. links: the ones showing; art: every pocket of the page a picture shows in; line: the line's thickness. */
+  function linkCell(i, links, art, line) {
+    var goesOn = function (n, side) { var to = beside(n, side); return to >= 0 && links.indexOf(seamBetween(n, to)) >= 0; };
+    var reach = SEAM / 2 + line / 2, showing = function (n) { return art.indexOf(n) >= 0; };
+    var past = function (side) {
+      if (beside(i, side) < 0) return 0;
+      if (goesOn(i, side)) return reach;
+      // The straight edge it is part of, both ways along the piece, so it has no step: a picture over the gap anywhere, or an end in line with another pocket's edge, keeps the gap.
+      if (showing(beside(i, side))) return 0;
+      var ways = Math.abs(side) === 1 ? [-3, 3] : [-1, 1];
+      for (var w = 0; w < 2; w++) {
+        for (var at = i; beside(at, ways[w]) >= 0;) {
+          if (!goesOn(at, ways[w])) return 0;
+          at = beside(at, ways[w]);
+          if (goesOn(at, side)) break;
+          if (showing(beside(at, side))) return 0;
+        }
+      }
+      return reach;
+    };
+    var l = past(-1), t = past(-3), r = past(1), b = past(3);
+    return { x: -l, y: -t, w: 1 + l + r, h: R + t + b, on: { left: goesOn(i, -1), top: goesOn(i, -3), right: goesOn(i, 1), bottom: goesOn(i, 3) } };
+  }
+  // The answer's `art`, by page. Its shape is lib/page-art.ts PageArt; anything that isn't one is left out.
+  function artByPage(list) {
+    var out = {};
+    (Array.isArray(list) ? list : []).forEach(function (a) {
+      if (!a || typeof a !== 'object' || !a.crop || typeof a.crop !== 'object') return;
+      var c = { x: num(a.crop.x), y: num(a.crop.y), w: num(a.crop.w), h: num(a.crop.h) }, page = num(a.page), image = url(a.image);
+      var whole = function (l, most) { return (Array.isArray(l) ? l : []).filter(function (n) { return typeof n === 'number' && n % 1 === 0 && n >= 0 && n <= most; }); };
+      var slots = whole(a.slots, 8);
+      if (!image || page === null || page < 0 || page % 1 || !slots.length) return;
+      if (c.x === null || c.y === null || c.w === null || c.h === null || !(c.w >= 0.02 && c.w <= 20 && c.h >= 0.02 && c.h <= 20) || Math.abs(c.x) > 20 || Math.abs(c.y) > 20) return;
+      var align = a.align_seams !== false;
+      (out[page] = out[page] || []).push({ image: image, slots: slots, crop: c, align: align, links: align ? whole(a.links, 11) : [] });
+    });
+    return out;
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -170,40 +274,35 @@
   function money(v, cents) {
     return '$' + v.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
   }
-  function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   function track(event, props) { try { if (window.tvTrack) window.tvTrack(event, props); } catch (e) { /* fine */ } }
 
-  function setMeta(name, value) {
-    var m = document.querySelector('meta[name="' + name + '"]');
-    if (m) m.setAttribute('content', value);
-  }
 
-  // ---------- the bar ----------
+  // ---------- the page round the binder ----------
+  // The one way to the app. A creator's code beside it: words, not a thing to press.
   function bar(code) {
-    var ct = code ? 'c-' + code : 'binder';
-    var left = code
-      ? '<div class="bp-code" id="code"><small>CREATOR CODE</small><b style="font-size:' + Math.min(22, 150 / (code.length * 0.8)).toFixed(1) + 'px">' + esc(code) + '</b></div>'
-      : '<div class="bp-app"><img src="' + ICON + '" width="42" height="42" alt=""><div><b>Tracka</b><span>' + (android ? 'iPhone only right now' : 'Free on iPhone') + '</span></div></div>';
-    return '<div class="bp-bar">' + left +
-      '<a class="bp-get" href="' + STORE + ct + '&amp;mt=8">' + (android ? 'Get notified' : 'Get Tracka') + '</a></div>';
+    return '<div class="bp-bar">' +
+      (code ? '<div class="bp-code" id="code"><small>Creator code</small><b>' + esc(code) + '</b></div>' : '') +
+      '<a class="bp-get k-pour" href="' + STORE + (code ? 'c-' + code : 'binder') + '&amp;mt=8"><span>' + (android ? 'Get notified' : 'Get Tracka') + '</span></a></div>';
   }
-  var LOCK = '<a class="bp-lock" href="/" aria-label="Tracka home"><img src="' + ICON + '" width="30" height="30" alt=""><span translate="no">TRACKA</span></a>';
+  var LOCK = '<a class="bp-lock" href="/" aria-label="Tracka home" translate="no"><svg viewBox="207 216 610 610" aria-hidden="true"><defs><linearGradient id="bp-t" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#f9a9b8"/><stop offset="1" stop-color="#e8607a"/></linearGradient></defs>' +
+    '<path d="M222 235.2C222 230.05 226.05 226 231.2 226L792.8 226C797.95 226 802 230.05 802 235.2L802 378.8C802 383.95 797.95 388 792.8 388L690.1 388C642.44 388 605 425.44 605 473.1L605 564L419 611L419 473.1C419 425.44 381.56 388 333.9 388L231.2 388C226.05 388 222 383.95 222 378.8Z" fill="url(#bp-t)"/>' +
+    '<path d="M605 618L605 806.8C605 811.95 600.95 816 595.8 816L428.2 816C423.05 816 419 811.95 419 806.8L419 665Z" fill="#e6465a"/></svg><span>Tracka</span></a>';
 
   function mount(html) {
-    var old = document.querySelectorAll('header.nav, main.lost, #bp-root');
-    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    var old = document.getElementById('bp-root');
+    if (old) old.parentNode.removeChild(old);
     var root = document.createElement('div');
     root.id = 'bp-root';
     root.innerHTML = html;
     document.body.insertBefore(root, document.body.firstChild);
-    setMeta('color-scheme', 'dark');
-    setMeta('theme-color', '#08080A');
     return root;
   }
 
+  // Not there, or not to be seen: a shut binder with nothing on it.
   function miss() {
     document.title = 'Tracka';
-    mount('<main class="bp-main">' + LOCK + '<div class="bp-miss"><h1>This binder isn’t public</h1></div></main>' + bar(null));
+    mount('<main class="bp-main bp-gone">' + LOCK + '<div class="bp-miss"><div class="bp-spread" data-cover="bubblegum" aria-hidden="true">' + coverFront('', null, null) + '</div><h1 class="bp-name">This binder isn’t public</h1></div>' + bar(null) + '</main>');
+    dress(document.querySelector('.bp-miss .bp-spread'), null);
   }
 
   // ---------- the binder ----------
@@ -213,57 +312,56 @@
     var name = str(b.name, 80) || 'Binder';
     var kind = b.kind === 'master' ? 'master' : 'custom';
     var code = data.creator && typeof data.creator.code === 'string' && /^[A-Za-z0-9-]{1,30}$/.test(data.creator.code) ? data.creator.code.toUpperCase() : null;
-    var mat = material(b.color);
-    var pages = (Array.isArray(data.pages) ? data.pages : []).filter(function (p) { return p && Array.isArray(p.pockets); });
-    if (!pages.length) pages = [{ pockets: [] }];
+    // The pages that hold a card of theirs are all the server sends, so that is what the pager counts (12-08); and
+    // since 12-23 the ones that hold only a picture, each in its place. Pictures are on a person's own binders only.
+    var arts = kind === 'custom' ? artByPage(data.art) : {};
+    var pages = (Array.isArray(data.pages) ? data.pages : []).filter(function (p) { return p && Array.isArray(p.pockets); })
+      .map(function (p, i) { var n = num(p.index); return { index: n === null ? i : n, pockets: p.pockets, name: p.name }; });
+    Object.keys(arts).forEach(function (k) {
+      if (!pages.some(function (p) { return p.index === +k; })) pages.push({ index: +k, pockets: [] });
+    });
+    pages.sort(function (p, q) { return p.index - q.index; });
+    if (!pages.length) pages = [{ index: 0, pockets: [] }];
 
-    var cards = num(b.cards) || 0, total = num(b.total), hearts = num(b.hearts), value = num(b.value);
-    var stat = [kind === 'master' && total != null ? count(cards) + '/' + count(total) + ' cards' : count(cards) + (cards === 1 ? ' card' : ' cards')];
-    // The pages shown, as the pager counts them (12-08). The server's binder.pageCount is the whole
-    // binder's, empty pages and all, but it sends only the pages holding a card of theirs, so a
-    // Pokémon binder said "7 pages" over a pager of 1 / 2.
-    stat.push(count(pages.length) + (pages.length === 1 ? ' page' : ' pages'));
-    if (hearts && hearts > 0) stat.push('♥ ' + count(hearts));
-    if (value != null) stat.push(money(value, false));
+    var cards = num(b.cards) || 0, total = num(b.total);
+    var stat = kind === 'master' && total != null ? count(cards) + '/' + count(total) + ' cards' : count(cards) + (cards === 1 ? ' card' : ' cards');
 
     var avatar = url(owner.avatar);
-    var letter = esc((Array.from ? Array.from(ownerName)[0] : ownerName.charAt(0)).toUpperCase());
+    var letter = (Array.from ? Array.from(ownerName)[0] : ownerName.charAt(0)).toUpperCase();
 
     document.title = name + ' by ' + ownerName + ' · Tracka';
     var root = mount(
       '<main class="bp-main">' + LOCK +
-        '<section class="bp-head">' +
-          '<div class="bp-av" aria-hidden="true">' + (avatar ? '<img src="' + esc(avatar) + '" alt="">' : letter) + '</div>' +
-          '<div class="bp-owner">' + esc(ownerName) + '</div>' +
-          '<h1 class="bp-name">' + esc(name) + '</h1>' +
-          '<div class="bp-stat">' + esc(stat.join(' · ')) + '</div>' +
-        '</section>' +
-        '<div class="bp-stage"><div class="bp-spread" id="bp-spread"></div></div>' +
+        '<div class="bp-title"><h1 class="bp-name">' + esc(name) + '</h1>' +
+          '<p class="bp-line"><b>' + esc(ownerName) + '</b><span>&nbsp;· ' + esc(stat) + '</span></p></div>' +
+        '<div class="bp-av" aria-hidden="true">' + (avatar ? '<img src="' + esc(avatar) + '" alt="">' : esc(letter)) + '</div>' +
+        '<div class="bp-book"><div class="bp-stage"><div class="bp-spread" id="bp-spread" data-cover="' + color(b.color) + '"></div></div>' +
         '<nav class="bp-flip bp-off" aria-label="Pages">' +
-          '<button type="button" class="bp-prev" aria-label="Previous page">' + svg('M15 18l-6-6 6-6') + '</button>' +
+          '<button type="button" class="bp-prev k-round" aria-label="Previous page"><i class="k-i k-i-left"></i></button>' +
           '<span class="bp-count" aria-hidden="true"></span><span class="bp-sr" aria-live="polite"></span>' +
-          '<button type="button" class="bp-next" aria-label="Next page">' + svg('M9 18l6-6-6-6') + '</button>' +
-        '</nav>' +
-      '</main>' + bar(code));
+          '<button type="button" class="bp-next k-round" aria-label="Next page"><i class="k-i k-i-right"></i></button>' +
+        '</nav></div>' + bar(code) +
+      '</main>');
 
     var av = root.querySelector('.bp-av img');
-    if (av) av.addEventListener('error', function () { av.parentNode.textContent = Array.from ? Array.from(ownerName)[0].toUpperCase() : ownerName.charAt(0).toUpperCase(); });
+    if (av) av.addEventListener('error', function () { av.parentNode.textContent = letter; });
 
     // The name on one line, like the app's (and so nothing under it moves when the binder arrives):
-    // a long one shrinks to 80%, then ends in an ellipsis.
+    // a long one shrinks to 80%, then ends in an ellipsis. On a desk it has the room to go on.
     var title = root.querySelector('.bp-name');
     function fitTitle() {
       title.style.fontSize = '';
-      if (title.scrollWidth > title.clientWidth + 0.5) title.style.fontSize = px(27 * Math.max(0.8, title.clientWidth / title.scrollWidth));
+      if (!desk() && title.scrollWidth > title.clientWidth + 0.5) title.style.fontSize = px(parseFloat(getComputedStyle(title).fontSize) * Math.max(0.8, title.clientWidth / title.scrollWidth));
     }
     fitTitle();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTitle(); fit(); });
     var stage = root.querySelector('.bp-stage'), spread = root.querySelector('#bp-spread');
+    dress(spread, b.color);
     var flip = root.querySelector('.bp-flip'), countEl = root.querySelector('.bp-count'), srEl = root.querySelector('.bp-sr');
     var prev = root.querySelector('.bp-prev'), next = root.querySelector('.bp-next');
-    var logo = url(b.logo);
+    var logo = coverLogo(b), pic = picture(b.cover);
     // shut: the binder is closed on its cover (how every link opens, 12-03). busy: the cover is moving.
-    var at = 0, w = 0, shut = true, busy = false, stale = false, opened = false;
+    var at = 0, w = 0, openX = 0, shut = true, busy = false, stale = false, opened = false;
     var motion = typeof Element.prototype.animate === 'function';
     function calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
     function el(sel) { return spread.querySelector(sel); }
@@ -282,68 +380,95 @@
       };
     }
 
-    // Page i's nine sleeves. live: the page you're on (a card is a button); otherwise a drawing of it
-    // on a turning leaf, nothing to tap or read.
-    function pocketsHTML(i, live) {
-      var g = geo(w), r = g.pw * 0.055, pockets = pages[i].pockets, html = '';
-      for (var n = 0; n < 9; n++) {
-        var p = pocketOf(pockets[n]);
-        var col = n % 3, row = Math.floor(n / 3);
-        var pos = 'left:' + (g.pad + col * (g.pw + g.gap)).toFixed(2) + 'px;top:' + (g.pad + row * (g.ph + g.gap)).toFixed(2) + 'px;width:' + g.pw + 'px;height:' + g.ph.toFixed(2) + 'px;border-radius:' + r.toFixed(2) + 'px;background:' + mat.sleeve;
-        var lip = '<span class="bp-lip" style="height:' + (g.ph * 0.06).toFixed(2) + 'px"></span>';
-        var art = p && p.image ? '<img src="' + esc(p.image) + '" alt="" decoding="async">' : '';
-        if (!live) { html += '<span class="bp-pc' + (p && p.missing ? ' bp-gh' : '') + '" style="' + pos + '">' + art + lip + '</span>'; continue; }
-        if (!p) { html += '<div class="bp-pk" style="' + pos + '">' + lip + '</div>'; continue; }
-        html += '<button type="button" class="bp-pk' + (p.missing ? ' bp-gh' : '') + '" data-i="' + n + '" style="' + pos + '" aria-label="' + esc(p.name) + '">' + art + lip + '</button>';
-      }
-      return html;
+    // The pictures on page i that load, its pockets with a card, and the piece in a pocket.
+    var gone = {};
+    function piecesOf(i) { return (arts[pages[i].index] || []).filter(function (a) { return !has(gone, a.image); }); }
+    function pieceAt(pieces, n) { for (var k = 0; k < pieces.length; k++) if (pieces[k].slots.indexOf(n) >= 0) return pieces[k]; return null; }
+    // page-art.tsx `laid`: the whole picture from the top left of what it is drawn in, a hair larger all round.
+    function laid(a, f, dx, dy) {
+      return '<img class="bp-pic" src="' + esc(a.image) + '" alt="" draggable="false" style="left:' + px(f.left - dx - 0.5) + ';top:' + px(f.top - dy - 0.5) + ';width:' + px(f.width + 1) + ';height:' + px(f.height + 1) + '">';
     }
+
+    // Page i's nine sleeves, and over them the cells of its linked pictures. live: the page you're on (a card
+    // is a button); otherwise a drawing of it on a turning leaf, nothing to tap or read.
+    function pocketsHTML(i, live) {
+      var pockets = pages[i].pockets, pieces = piecesOf(i), p = w * POCKET, html = '', cells = '', n;
+      var holds = function (k) { return !!pocketOf(pockets[k]); };
+      var art = [];
+      for (n = 0; n < 9; n++) if (!holds(n) && pieceAt(pieces, n)) art.push(n);
+      var line = Math.max(1 / DPR, snap(p * 0.008)), round = (p * 0.055).toFixed(2) + 'px';
+      for (n = 0; n < 9; n++) {
+        var card = pocketOf(pockets[n]), a = pieceAt(pieces, n), col = n % 3, row = Math.floor(n / 3);
+        var pos = 'left:' + pct(PAD + col * STEP) + ';top:' + pct(PAD + row * STEPY);
+        var linked = a && !card && a.links.some(function (s) { return seamPockets(s).indexOf(n) >= 0; });
+        var frame = a && pocketArtFrame(a.crop, n, p, a.align);
+        var inside = (a && !linked ? '<i class="bp-art">' + laid(a, frame, 0, 0) + '</i>' : '') +
+          (card && card.image ? '<img src="' + esc(card.image) + '" alt="" decoding="async" draggable="false"' + (card.missing ? ' class="k-miss"' : '') + '><i></i>' : '');
+        html += card && live ? '<button type="button" class="k-pk" data-i="' + n + '" style="' + pos + '" aria-label="' + esc(card.name) + (card.missing ? ', missing' : '') + '">' + inside + '</button>'
+          : '<div class="k-pk" style="' + pos + '">' + inside + '</div>';
+        if (!linked) continue;
+        var links = a.links.filter(function (s) { var two = seamPockets(s); return a.slots.indexOf(two[0]) >= 0 && a.slots.indexOf(two[1]) >= 0 && !holds(two[0]) && !holds(two[1]); });
+        // Its four sides on whole pixels of the screen, counted from the binder's own corner.
+        var c = linkCell(n, links, art, line / p), x = (FRAME + PAD + col * STEP) * w, y = (FRAME + PAD + row * STEPY) * w;
+        var l = snap(x + c.x * p), t = snap(y + c.y * p), r = snap(x + (c.x + c.w) * p), bt = snap(y + (c.y + c.h) * p), on = c.on;
+        var corners = [on.top || on.left, on.top || on.right, on.bottom || on.right, on.bottom || on.left].map(function (q) { return q ? '0' : round; }).join(' ');
+        cells += '<i class="bp-cell k-lk" style="--ln:' + (line + 0.02).toFixed(3) + 'px;left:' + px(l - FRAME * w) + ';top:' + px(t - FRAME * w) + ';width:' + px(r - l) + ';height:' + px(bt - t) + ';border-radius:' + corners + '">' +
+          laid(a, frame, l - x, t - y) +
+          // Between two linked pockets only the later one draws the dark line; the light one inside it is on all four sides.
+          '<b style="border-width:var(--ln) ' + (on.right ? '0' : 'var(--ln)') + ' ' + (on.bottom ? '0' : 'var(--ln)') + ' var(--ln)"></b><b></b></i>';
+      }
+      return html + cells;
+    }
+    // A picture not in yet leaves its pockets empty, lines and all; one that won't load is gone for good.
     function nodeOf(html) {
       var d = document.createElement('div');
       d.innerHTML = html;
-      var node = d.firstChild, imgs = node.querySelectorAll('img');
-      for (var j = 0; j < imgs.length; j++) imgs[j].addEventListener('error', function () { if (this.parentNode) this.parentNode.removeChild(this); });
+      var node = d.firstChild;
+      [].forEach.call(node.querySelectorAll('img'), function (img) {
+        var own = img.classList.contains('bp-pic') ? img.parentNode : null;
+        if (own && !(img.complete && img.naturalWidth)) {
+          own.classList.add('bp-wait');
+          img.addEventListener('load', function () { own.classList.remove('bp-wait'); });
+        }
+        img.addEventListener('error', function () {
+          if (own) gone[img.getAttribute('src')] = 1;
+          var out = own || img;
+          if (out.parentNode) out.parentNode.removeChild(out);
+        });
+      });
       return node;
     }
-    function pageStyle(g) {
-      return 'left:' + g.frame.toFixed(2) + 'px;top:' + g.frame.toFixed(2) + 'px;width:' + g.pageW.toFixed(2) + 'px;height:' + g.pageH.toFixed(2) + 'px;border-radius:' + g.radius.toFixed(2) + 'px;background:' + mat.page;
+    // One page as a sheet (BinderSheet): its bound margin into the fold, its pockets, the shade by the hinge and the light over it.
+    function sheet(i, live) {
+      return '<i class="k-st"></i><div class="k-pg">' + pocketsHTML(i, live) + '<i class="k-hs"></i><i class="k-gl"></i>' + (live ? '' : '<i class="k-sn"></i>') + '</div>';
     }
     // The page you're on, lying on the right.
-    function livePage(i) {
-      var g = geo(w);
-      return nodeOf('<div class="bp-page" style="' + pageStyle(g) + '">' + pocketsHTML(i, true) + '<span class="bp-shade" style="width:' + (w * 0.05).toFixed(1) + 'px"></span></div>');
-    }
-    // Page i as a leaf (binder-art.tsx Leaf, PageLeaf): the whole right half (board, page, sleeves)
-    // hinged on the spine. Front: the page lying on the right, as it draws there. Back: the page
-    // lying on the left (LeafFace 'pages': free edge left, the frame widened as leafWiden has it at
-    // rest, where the back is seen most, the sleeves narrowed by only what the frame took, a few
-    // points, the leaf's light). t: 0 flat on the right .. 1 lying on the left.
+    function livePage(i) { return nodeOf('<div class="bp-page k-fr">' + sheet(i, true) + '</div>'); }
+    // Page i as a leaf hinged on the spine. Front: the page as it lies on the right. Back: the same sheet lying on the
+    // left (SheetBack). t: 0 flat on the right .. 1 lying on the left.
     function leafOf(i, t) {
-      var g = geo(w), hinge = w * 0.012, round = w * 0.075, fx = g.frame * WIDEN;
-      var squeeze = Math.max(0.5, (g.pageW - g.frame * 2 * (WIDEN - 1)) / g.pageW);
-      var leaf = nodeOf('<div class="bp-pl" aria-hidden="true" style="width:' + w + 'px;height:' + g.h + 'px">' +
-        '<span class="bp-pl-f">' +
-          '<span style="inset:0;background:' + mat.cover + ';border-radius:' + px(hinge) + ' ' + px(round) + ' ' + px(round) + ' ' + px(hinge) + '"></span>' +
-          '<span style="left:0;top:0;bottom:0;width:' + Math.max(1.5, w * 0.006).toFixed(1) + 'px;background:rgba(0,0,0,.22)"></span>' +
-          '<span class="bp-pgc" style="' + pageStyle(g) + '">' + pocketsHTML(i, false) + '<span class="bp-shade" style="width:' + (w * 0.05).toFixed(1) + 'px"></span></span>' +
-        '</span>' +
-        '<span class="bp-pl-b"><span class="bp-cv-in" style="border-radius:' + px(round) + ' ' + px(hinge) + ' ' + px(hinge) + ' ' + px(round) + ';background:' + mat.cover + '">' +
-          '<span style="left:' + px(fx) + ';top:' + px(g.frame) + ';width:' + px(w - fx * 2) + ';height:' + px(g.pageH) + ';border-radius:' + px(g.radius * WIDEN) + ';background:' + mat.page + ';box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)"></span>' +
-          '<span class="bp-pgc" style="left:' + px(g.frame) + ';top:' + px(g.frame) + ';width:' + px(g.pageW) + ';height:' + px(g.pageH) + ';transform:scaleX(' + squeeze.toFixed(4) + ')">' + pocketsHTML(i, false) + '</span>' +
-          '<span class="bp-cv-inlight"></span>' +
-        '</span></span></div>');
+      var leaf = nodeOf('<div class="bp-pl k-l" aria-hidden="true"><div class="k-fr">' + sheet(i, false) + '</div>' +
+        '<div class="k-bk"><i class="k-st"></i><div class="k-pg">' + pocketsHTML(i, false) + '</div></div></div>');
       poseLeaf(leaf, t);
       return leaf;
     }
     // A leaf t of the way over: REST x t degrees, its front up until it's edge-on.
-    function poseAt(t) { return leafAt(w, t * REST); }
-    function frontUp(t) { return t * REST < edgeOn(w) ? 1 : 0; }
     function poseLeaf(leaf, t) {
-      var f = frontUp(t);
-      leaf.style.transform = poseAt(t);
-      leaf.firstChild.style.opacity = String(f);
-      leaf.lastChild.style.opacity = String(1 - f);
+      var deg = t * REST;
+      leaf.style.transform = leafAt(w, deg);
+      leaf.firstChild.style.opacity = deg < EDGE ? '1' : '0';
+      leaf.lastChild.style.opacity = String(backOn(deg));
+      leaf.querySelector('.k-sn').style.transform = sheenAt(deg);
     }
+    // How many pages lie under the one on top, counted through a turn, so the pile thins toward the back.
+    function pile(under) {
+      var n = Math.min(2, Math.max(0, under)), s = spread.querySelectorAll('.bp-base .k-sh');
+      return [
+        [s[0], { transform: 'translate(' + (0.475 * n).toFixed(3) + '%,' + (0.35 * n).toFixed(3) + '%)' }],
+        [s[1], { opacity: Math.max(0, n - 1) }], [s[2], { opacity: Math.min(1, n) }]
+      ];
+    }
+    function setPile(under) { pile(under).forEach(function (x) { for (var k in x[1]) x[0].style[k] = x[1][k]; }); }
     // Resolves once every picture in the nodes is decoded (or failed), a quarter second at most.
     function ready(nodes) {
       var waits = [];
@@ -357,41 +482,48 @@
     }
 
     function draw() {
-      var bx = box(w), g = bx.g, t = bx.t;
-      var hinge = w * 0.012, round = w * 0.075;
-      spread.style.width = px(bx.width);
-      spread.style.height = px(bx.height);
+      spread.style.setProperty('--w', w + 'px');
       // the pager: one row as wide as the binder, under the open page
       flip.style.width = px(w);
-      flip.style.transform = 'translateX(' + px(openX(w)) + ')';
-      spread.innerHTML =
-        '<div class="bp-binder" style="left:0;top:' + t.toFixed(1) + 'px;width:' + w + 'px;height:' + g.h + 'px">' +
-          '<div style="inset:0;background:' + mat.cover + ';border-radius:' + hinge.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + hinge.toFixed(1) + 'px;box-shadow:0 ' + (w * 0.05).toFixed(1) + 'px ' + (w * 0.065).toFixed(1) + 'px rgba(0,0,0,.32)"></div>' +
-          '<div style="left:0;top:0;bottom:0;width:' + Math.max(1.5, w * 0.006).toFixed(1) + 'px;background:rgba(0,0,0,.22)"></div>' +
-          '<div class="bp-page"></div>' +
-          // the shadow a turning page casts on the page it uncovers, deepest mid-turn
-          '<div class="bp-unc" style="left:0;top:0;width:' + (w * 0.5).toFixed(1) + 'px;height:' + g.h + 'px"></div>' +
-          // the shadow the cover casts on the page as it lifts off it
-          '<div class="bp-cast" style="left:0;top:0;width:' + w + 'px;height:' + g.h + 'px;border-radius:' + hinge.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + round.toFixed(1) + 'px ' + hinge.toFixed(1) + 'px"></div>' +
-          // the front cover: a real button, closed over the page, hinged on the spine; open, it
-          // lies on the left at rest, under the pages turned over it (pose(), lift())
-          '<button type="button" class="bp-leaf" aria-label="Open binder" style="width:' + w + 'px;height:' + g.h + 'px">' +
-            '<span class="bp-leaf-f">' + coverFront(mat, name, logo, w, g.h) + '</span>' +
-            '<span class="bp-leaf-b">' + coverBack(mat, g) + '</span>' +
-          '</button>' +
-        '</div>';
+      flip.style.transform = 'translateX(' + px(openX) + ')';
+      spread.innerHTML = '<div class="bp-binder">' + BASE + '<div class="bp-page"></div>' +
+        // the shadow a turning page throws on the page it uncovers, and the one the cover throws as it lifts
+        '<i class="k-ct bp-unc"></i><i class="k-ct bp-cast"></i>' +
+        // the front cover: a real button, closed over the page, hinged on the spine; open, it
+        // stands on the left at rest, under the pages turned over it (pose(), lift())
+        '<button type="button" class="bp-leaf k-l" aria-label="Open binder"><span class="k-fr">' + coverFront(name, logo, pic) + '</span><span class="k-bk">' + COVER_BACK + '</span></button></div>';
       var slot = el('.bp-page');
       slot.parentNode.replaceChild(livePage(at), slot);
       leftEl = !shut && at > 0 ? leafOf(at - 1, 1) : null;
       if (leftEl) el('.bp-binder').insertBefore(leftEl, el('.bp-unc'));
-      var lg = el('.bp-cv-logo');
-      if (lg) {
-        var shown = function () { lg.classList.add('on'); };
-        if (lg.complete && lg.naturalWidth) shown();
-        else { lg.addEventListener('load', shown); lg.addEventListener('error', function () { if (lg.parentNode) lg.parentNode.removeChild(lg); }); }
-      }
+      coverArt();
       pose();
       ahead();
+    }
+
+    // The logo and the picture as they arrive. A picture that won't load is gone, and with none left the
+    // cover is the plain coloured one.
+    function coverArt() {
+      var lg = el('.k-cg img');
+      if (lg) arrive(lg, function () { if (lg.parentNode) lg.parentNode.removeChild(lg); });
+      var imgs = spread.querySelectorAll('.k-ci img'), left = imgs.length;
+      [].forEach.call(imgs, function (img) {
+        arrive(img, function () {
+          if (!img.parentNode) return;
+          img.parentNode.removeChild(img);
+          if (--left) return;
+          pic = null;
+          el('.bp-leaf').firstChild.innerHTML = coverFront(name, logo, null);
+          coverArt();
+          fit();
+        });
+      });
+    }
+    function arrive(img, lost) {
+      var shown = function () { img.classList.add('on'); };
+      if (img.complete && img.naturalWidth) { shown(); return; }
+      img.addEventListener('load', shown);
+      img.addEventListener('error', lost);
     }
 
     // The count and arrows follow where the taps are taking the binder, like the app's label. A
@@ -417,30 +549,34 @@
     // The art of the pages next on the way, ahead of the turn.
     var warm = {};
     function ahead() {
-      [at + 1, heading() + 1, heading()].forEach(function (i) {
+      [at, at + 1, heading() + 1, heading()].forEach(function (i) {
         var pg = pages[i];
         if (!pg) return;
         for (var n = 0; n < 9; n++) {
           var q = pocketOf(pg.pockets[n]);
-          if (q && q.image && !has(warm, q.image)) { warm[q.image] = 1; new Image().src = q.image; }
+          if (q && q.image) fetchPic(q.image);
         }
+        piecesOf(i).forEach(function (a) { fetchPic(a.image); });
       });
     }
+    function fetchPic(src) { if (!has(warm, src)) { warm[src] = new Image(); warm[src].src = src; } }
 
     // Everything at rest for `shut`: closed, the cover lies on the page and the binder sits centred;
-    // open, the binder slides right and the cover lies on the left at rest, its inside up, a
+    // open, the binder slides right and the cover stands on the left, its inside up, a
     // drawing (nothing to tap or focus) under any page turned over it. ‹ on page 1 closes it.
     function pose() {
       var leaf = el('.bp-leaf'), page = el('.bp-page');
-      spread.style.transform = shut ? '' : 'translateX(' + px(openX(w)) + ')';
+      // shut, the board under the cover has the cover's round at the spine, or its colour shows past the corners
+      el('.bp-binder').classList.toggle('bp-shut', shut);
+      spread.style.transform = shut ? '' : 'translateX(' + px(openX) + ')';
       leaf.style.transform = shut ? '' : leafAt(w, REST);
-      leaf.style.opacity = '';
       leaf.style.cursor = shut ? '' : 'default';
       leaf.firstChild.style.opacity = shut ? '' : '0';
       leaf.lastChild.style.opacity = shut ? '' : '1';
       if (shut) { leaf.removeAttribute('tabindex'); leaf.removeAttribute('aria-hidden'); }
       else { leaf.setAttribute('tabindex', '-1'); leaf.setAttribute('aria-hidden', 'true'); }
       lift(shut);
+      setPile(last - at);
       if (shut) { page.setAttribute('inert', ''); page.setAttribute('aria-hidden', 'true'); }
       else { page.removeAttribute('inert'); page.removeAttribute('aria-hidden'); }
       flip.classList.toggle('bp-off', shut);
@@ -449,19 +585,18 @@
     }
     // One line on the cover, like the app: a long name shrinks to 80%, then ends in an ellipsis.
     function fit() {
-      var n = el('.bp-cv-name');
+      var n = el('.k-cn');
       if (!n) return;
-      var size = w * 0.1;
-      n.style.fontSize = px(size);
-      if (n.scrollWidth > n.clientWidth + 0.5) n.style.fontSize = px(size * Math.max(0.8, n.clientWidth / n.scrollWidth));
+      n.style.removeProperty('--fit');
+      if (n.scrollWidth > n.clientWidth + 0.5) n.style.setProperty('--fit', Math.max(0.8, n.clientWidth / n.scrollWidth).toFixed(3));
     }
-    // The cover on top of everything in the binder (closed, and while it swings), or at the bottom,
+    // The cover on top of everything in the binder (closed, and while it swings), or over the board only,
     // under the pages lying on the left (open, at rest). Moved only when it's somewhere else, so a
     // focused cover keeps its focus.
     function lift(top) {
-      var binder = el('.bp-binder'), leaf = el('.bp-leaf');
+      var binder = el('.bp-binder'), leaf = el('.bp-leaf'), base = el('.bp-base');
       if (top && binder.lastChild !== leaf) binder.appendChild(leaf);
-      if (!top && binder.firstChild !== leaf) binder.insertBefore(leaf, binder.firstChild);
+      if (!top && base.nextSibling !== leaf) binder.insertBefore(leaf, base.nextSibling);
     }
     function settled() {
       busy = false;
@@ -478,9 +613,46 @@
       };
     }
 
-    // The cover swings open on its spine (TIMING.binderOpen's ease, app/binder/[id]) and the binder
+    // A leaf going from one angle to another: its keyframes and those of all that moves with it, laid along the turn so one ease
+    // moves them together. The faces swap where it is edge-on: the front goes at once, the back comes in over FADE degrees. Not left to
+    // backface-visibility: WebKit (Safari, and the in-app browsers on iPhone) drew the inside of the cover from the first frame.
+    function along(from, to, f) {
+      var n = Math.max(2, Math.ceil(Math.abs(to - from) / 4)), out = [];
+      for (var k = 0; k <= n; k++) { var o = f(from + (to - from) * k / n); o.offset = k / n; out.push(o); }
+      return out;
+    }
+    function faces(leaf, from, to, opt) {
+      var where = function (deg) { return (deg - from) / (to - from); }, front = function (deg) { return deg < EDGE ? 1 : 0; };
+      var f = [{ opacity: front(from), offset: 0 }, { opacity: front(to), offset: 1 }];
+      var b = [{ opacity: backOn(from), offset: 0 }, { opacity: backOn(to), offset: 1 }];
+      if (front(from) !== front(to)) f.splice(1, 0, { opacity: front(from), offset: where(EDGE) }, { opacity: front(to), offset: where(EDGE) });
+      var stops = [EDGE, EDGE + FADE].filter(function (d) { return where(d) > 0 && where(d) < 1; });
+      if (to < from) stops.reverse();
+      b.splice.apply(b, [1, 0].concat(stops.map(function (d) { return { opacity: backOn(d), offset: where(d) }; })));
+      return [leaf.firstChild.animate(f, opt), leaf.lastChild.animate(b, opt)];
+    }
+
+    // The cover swings open on its spine (motion.ts binderOpen, binderClose; binder-frame.tsx TURN.swing) and the binder
     // slides right to make room for it on the left; it lands at rest, where pose() holds it.
-    var OPEN_MS = 600, CLOSE_MS = 520, EASE = 'cubic-bezier(.65,0,.35,1)';
+    var OPEN_MS = 480, CLOSE_MS = 340, SWING = 'cubic-bezier(.45,.03,.55,.97)', EASE = 'cubic-bezier(.42,0,.6,.92)';
+    function swing(from, to, ms, done) {
+      var leaf = el('.bp-leaf'), opt = { duration: ms, easing: SWING, fill: 'both' }, opening = to > from;
+      var x = ['translateX(0px)', 'translateX(' + px(openX) + ')'];
+      if (!opening) x.reverse();
+      el('.bp-binder').classList.add('bp-swing');
+      var anims = faces(leaf, from, to, opt).concat([
+        spread.animate([{ transform: x[0] }, { transform: x[1] }], opt),
+        el('.k-os').animate([{ opacity: opening ? 0 : 1 }, { opacity: opening ? 1 : 0 }], opt),
+        el('.bp-cast').animate(along(from, to, castAt), opt),
+        leaf.animate(along(from, to, function (deg) { return { transform: leafAt(w, deg) }; }), opt)
+      ]);
+      anims[anims.length - 1].onfinish = function () {
+        // landed: its last frame is pose()'s rest, so the styles underneath take over unseen
+        anims.forEach(function (a) { a.cancel(); });
+        el('.bp-binder').classList.remove('bp-swing');
+        done();
+      };
+    }
     function openBook() {
       if (!shut || busy) return;
       stopNudge();
@@ -493,20 +665,11 @@
       if (!motion) { pose(); done(); return; }
       busy = true;
       if (calm()) { fade(pose, done); return; }
-      var opt = { duration: OPEN_MS, easing: EASE };
       pose(); // the open layout, the cover at rest; the swing rides over it and ends on the same pose
       onward();
       focused = false;
       lift(true); // over the page while it swings
-      spread.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + px(openX(w)) + ')' }], opt);
-      el('.bp-cast').animate([{ opacity: 0.5 }, { opacity: 0 }], opt);
-      var faces = flipFaces(leaf, edgeOn(w) / REST, true, opt);
-      leaf.animate([{ transform: leafAt(w, 0) }, { transform: leafAt(w, REST) }], opt).onfinish = function () {
-        // landed: its last frame is pose()'s rest, so the styles underneath take over unseen
-        faces[0].cancel(); faces[1].cancel();
-        lift(false);
-        done();
-      };
+      swing(0, REST, OPEN_MS, function () { lift(false); done(); });
     }
     function closeBook() {
       if (shut || busy) return;
@@ -516,24 +679,8 @@
       if (!motion) { pose(); done(); return; }
       busy = true;
       if (calm()) { fade(pose, done); return; }
-      var opt = { duration: CLOSE_MS, easing: EASE };
       pose(); // the closed layout, the cover on top; it swings back over the page
-      spread.animate([{ transform: 'translateX(' + px(openX(w)) + ')' }, { transform: 'translateX(0px)' }], opt);
-      el('.bp-cast').animate([{ opacity: 0 }, { opacity: 0.5 }], opt);
-      flipFaces(el('.bp-leaf'), 1 - edgeOn(w) / REST, false, opt);
-      el('.bp-leaf').animate([{ transform: leafAt(w, REST) }, { transform: leafAt(w, 0) }], opt).onfinish = done;
-    }
-
-    // Front or back, switched where the cover is edge-on. Not left to backface-visibility: WebKit
-    // (Safari, and the in-app browsers on iPhone) drew the inside of the cover from the first frame.
-    function flipFaces(leaf, at, opening, opt) {
-      var on = [{ opacity: 1, offset: 0 }, { opacity: 1, offset: at }, { opacity: 0, offset: at }, { opacity: 0, offset: 1 }];
-      var off = on.map(function (f) { return { opacity: 1 - f.opacity, offset: f.offset }; });
-      var o = { duration: opt.duration, easing: opt.easing, fill: 'forwards' };
-      var f = leaf.querySelector('.bp-leaf-f').animate(opening ? on : off, o);
-      var b = leaf.querySelector('.bp-leaf-b').animate(opening ? off : on, o);
-      if (!opening) { f.onfinish = function () { f.cancel(); }; b.onfinish = function () { b.cancel(); }; }
-      return [f, b];
+      swing(REST, 0, CLOSE_MS, done);
     }
 
     // The closed cover's one hint that it opens: its free edge lifts once and settles. No words.
@@ -561,6 +708,7 @@
         return T;
       }
       T.leaf = leafOf(dir > 0 ? T.from : T.to, T.t);
+      T.under0 = last - (dir > 0 ? T.from : T.to); // the pages under it when it lies flat on the right
       T.page = livePage(T.to); // forward: uncovered at once; back: swapped in when the leaf lies flat on it
       T.under = dir < 0 && T.to > 0 ? leafOf(T.to - 1, 1) : null;
       ready([T.leaf, T.page, T.under]).then(function () {
@@ -584,33 +732,28 @@
       });
       return T;
     }
+    // Everything that goes with a leaf `t` of the way over.
     function paint(T) {
       poseLeaf(T.leaf, T.t);
-      el('.bp-unc').style.opacity = (0.35 * Math.sin(Math.PI * T.t)).toFixed(3);
+      var c = castAt(T.t * REST), u = el('.bp-unc');
+      u.style.opacity = c.opacity;
+      u.style.transform = c.transform;
+      setPile(T.under0 - T.t);
     }
-    // The leaf from where it is to `to` (0 or 1), the faces swapping where it's edge-on, the page
-    // under it in its shadow. Keyframes are laid along the turn, so the ease moves them all as one.
+    // The leaf from where it is to `to` (0 or 1), and with it the light on it, its shadow and the pile under it.
     function play(T, to, ms, easing) {
       var from = T.t;
       if (from === to) { land(T); return; }
-      var n = Math.max(2, Math.ceil(Math.abs(to - from) * 24)), turnF = [], shadeF = [];
-      for (var k = 0; k <= n; k++) {
-        var u = k / n, t = from + (to - from) * u;
-        turnF.push({ transform: poseAt(t), offset: u });
-        shadeF.push({ opacity: 0.35 * Math.sin(Math.PI * t), offset: u });
-      }
-      var a = frontUp(from), b = frontUp(to), edge = (edgeOn(w) / REST - from) / (to - from);
-      var faceF = function (o0, o1) {
-        return o0 === o1 ? [{ opacity: o0 }, { opacity: o0 }] :
-          [{ opacity: o0, offset: 0 }, { opacity: o0, offset: edge }, { opacity: o1, offset: edge }, { opacity: o1, offset: 1 }];
-      };
-      var opt = { duration: ms, easing: easing, fill: 'forwards' };
+      var a = from * REST, b = to * REST, opt = { duration: ms, easing: easing, fill: 'forwards' };
       T.anims = [
-        T.leaf.animate(turnF, opt),
-        T.leaf.firstChild.animate(faceF(a, b), opt),
-        T.leaf.lastChild.animate(faceF(1 - a, 1 - b), opt),
-        el('.bp-unc').animate(shadeF, opt)
-      ];
+        T.leaf.animate(along(a, b, function (deg) { return { transform: leafAt(w, deg) }; }), opt),
+        T.leaf.querySelector('.k-sn').animate(along(a, b, function (deg) { return { transform: sheenAt(deg) }; }), opt),
+        el('.bp-unc').animate(along(a, b, castAt), opt)
+      ].concat(faces(T.leaf, a, b, opt));
+      // only the last pages of a binder thin the pile
+      if (T.under0 - 1 < 2) {
+        pile(T.under0).forEach(function (x, n) { T.anims.push(x[0].animate(along(a, b, function (deg) { return pile(T.under0 - deg / REST)[n][1]; }), opt)); });
+      }
       T.anims[0].onfinish = function () {
         T.t = to;
         paint(T);
@@ -690,7 +833,7 @@
       play(T, T.end, Math.max(140, TURN_MS * Math.abs(T.end - T.t)), OUT);
     }
     function letGo(tc, v) {
-      var T = tc.T, progress = T.dir > 0 ? T.t : 1 - T.t, fling = T.dir > 0 ? -v : v;
+      var T = tc.T, progress = tc.q, fling = T.dir > 0 ? -v : v;
       var landed = Math.abs(v) > 500 ? fling > 0 : progress > 0.45;
       T.end = landed === (T.dir > 0) ? 1 : 0;
       release(T);
@@ -727,11 +870,15 @@
         var dir = dx < 0 ? 1 : -1;
         if (shut || busy || now || aim !== null || !motion || calm() || at + dir < 0 || at + dir > last) { tc.mode = 'no'; return; }
         tc.mode = 'drag';
+        // held where it was taken, never nearer the fold than half the page (binder-frame.tsx TURN.lever); a page off the left has no such place
+        tc.grab = dx;
+        tc.across = (dir > 0 ? Math.min(w, Math.max(w * 0.5, tc.x - el('.bp-binder').getBoundingClientRect().left)) : w * 0.8) * (1 - Math.cos(REST * Math.PI / 180));
         tc.T = startTurn(dir, 0, true);
       }
       if (e.cancelable) e.preventDefault(); // the page is the finger's now: no scroll or bounce under it
-      var T = tc.T, q = clamp01((T.dir > 0 ? -dx : dx) / (w * 1.15));
-      T.t = T.dir > 0 ? q : 1 - q;
+      var T = tc.T;
+      tc.q = clamp01((T.dir > 0 ? -1 : 1) * (dx - tc.grab) / tc.across);
+      T.t = dragTurn(T.dir > 0 ? tc.q : 1 - tc.q);
       if (T.ready && !T.raf) T.raf = requestAnimationFrame(function () { T.raf = 0; if (!T.anims && T.end === null) paint(T); });
     }
     function onEnd(e) {
@@ -767,7 +914,7 @@
       }
       if (e.touches.length > 1) return;
       var p = e.changedTouches[0], tg = e.target;
-      touch = { el: tg, id: p.identifier, x: p.clientX, y: p.clientY, trail: [[p.clientX, e.timeStamp]], mode: null, T: null };
+      touch = { el: tg, id: p.identifier, x: p.clientX, y: p.clientY, trail: [[p.clientX, e.timeStamp]], mode: null, T: null, q: 0 };
       tg.addEventListener('touchmove', onMove, { passive: false });
       tg.addEventListener('touchend', onEnd, { passive: true });
       tg.addEventListener('touchcancel', onCancel, { passive: true });
@@ -777,6 +924,7 @@
     stage.addEventListener('touchmove', function (e) {
       if (touch && touch.mode === 'drag' && e.cancelable) e.preventDefault();
     }, { passive: false });
+
 
     // ---------- a card, big ----------
     var lb = null, back = null;
@@ -790,22 +938,25 @@
         lb.addEventListener('click', close);
         document.body.appendChild(lb);
       }
-      var big = p.image && /\/small$/.test(p.image) ? p.image.replace(/\/small$/, '/large') : p.image;
+      // the small picture is there already: it stands in until the large one is
+      var big = p.image && /\/small$/.test(p.image) ? p.image.replace(/\/small$/, '/large') : null;
       var line = [p.set, p.number ? '#' + p.number : null].filter(Boolean).join(' · ');
       lb.setAttribute('aria-label', p.name);
       lb.innerHTML =
-        '<button type="button" class="bp-lb-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-        '<figure' + (p.missing ? ' class="bp-gh"' : '') + '>' + (big ? '<img src="' + esc(big) + '" alt="">' : '') +
+        '<button type="button" class="bp-lb-x k-round" aria-label="Close"><i class="k-i k-i-x"></i></button>' +
+        '<figure>' + (p.image ? '<div class="bp-big' + (p.missing ? ' bp-gh' : '') + '"><img src="' + esc(p.image) + '" alt="">' + (big ? '<img src="' + esc(big) + '" alt="">' : '') + '</div>' : '') +
           '<figcaption><b>' + esc(p.name) + '</b>' + (line ? '<span>' + esc(line) + '</span>' : '') +
-          (p.value != null ? '<span>' + esc(money(p.value, true)) + '</span>' : '') + '</figcaption></figure>';
-      var img = lb.querySelector('img');
-      if (img) img.addEventListener('error', function () {
-        if (img.getAttribute('src') !== p.image && p.image) img.setAttribute('src', p.image);
-        else img.parentNode.removeChild(img);
-      });
+          (p.value != null ? '<span class="bp-worth">' + esc(money(p.value, true)) + '</span>' : '') + '</figcaption></figure>';
+      [].forEach.call(lb.querySelectorAll('img'), function (img) { img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); }); });
       lb.hidden = false;
       requestAnimationFrame(function () { requestAnimationFrame(function () { lb.classList.add('on'); }); });
       lb.querySelector('.bp-lb-x').focus();
+      // out of its pocket and up, as the app opens one
+      var it = lb.querySelector('.bp-big');
+      if (!it || !motion || calm()) return;
+      var a = from.getBoundingClientRect(), z = it.getBoundingClientRect();
+      if (!a.width || !z.width) return;
+      it.animate([{ transformOrigin: '0 0', transform: 'translate(' + px(a.left - z.left) + ',' + px(a.top - z.top) + ') scale(' + (a.width / z.width).toFixed(4) + ')' }, { transformOrigin: '0 0', transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.9,.3,1)' });
     }
     function close() {
       if (!lb || lb.hidden) return;
@@ -817,7 +968,7 @@
       if (Date.now() - swiped < 400) return;
       if (e.target.closest && e.target.closest('.bp-leaf')) { openBook(); return; }
       if (now) return; // a page is turning: no card opens under it
-      var btn = e.target.closest && e.target.closest('button.bp-pk');
+      var btn = e.target.closest && e.target.closest('button.k-pk');
       if (!btn) return;
       var p = pocketOf(pages[at].pockets[+btn.getAttribute('data-i')]);
       if (p) open(p, btn);
@@ -829,16 +980,14 @@
       if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
     });
-
-    w = width();
-    var across = stageW(); // the binder's place depends on the stage's width as well as w
+    function measure() { var p = place(); w = p.w; openX = p.x; }
+    measure();
     draw();
     window.addEventListener('resize', function () {
       fitTitle();
-      var n = width(), s = stageW();
-      if (Math.abs(n - w) <= 2 && Math.abs(s - across) <= 2) return;
-      w = n;
-      across = s;
+      var n = place();
+      if (Math.abs(n.w - w) <= 2 && Math.abs(n.x - openX) <= 2) return;
+      measure();
       stopNudge();
       if (busy || now) stale = true; else draw();
     });
@@ -846,7 +995,7 @@
       if (!shut || busy) return;
       nudge = el('.bp-leaf').animate([
         { transform: leafAt(w, 0), easing: 'cubic-bezier(.3,0,.2,1)' },
-        { transform: leafAt(w, 30), offset: 0.4, easing: 'cubic-bezier(.5,0,.3,1)' },
+        { transform: leafAt(w, 26), offset: 0.4, easing: 'cubic-bezier(.5,0,.3,1)' },
         { transform: leafAt(w, 0) }
       ], { duration: 1000 });
       nudge.onfinish = function () { nudge = null; };
@@ -858,17 +1007,11 @@
   // While the binder loads: its closed cover's shape, where the cover will be, quiet. No spinner,
   // no words, and nothing moves when the binder arrives.
   function wait() {
-    var bx = box(width()), w = bx.g.w, l = px(w * 0.035), r = px(w * 0.075);
     mount('<main class="bp-main bp-sk" aria-busy="true">' + LOCK +
-      '<section class="bp-head" aria-hidden="true">' +
-        '<div class="bp-av"></div>' +
-        '<div class="bp-sk-owner"><i class="bp-ph" style="width:96px"></i></div>' +
-        '<div class="bp-sk-name"><i class="bp-ph" style="width:168px"></i></div>' +
-        '<div class="bp-sk-stat"><i class="bp-ph" style="width:148px"></i></div>' +
-      '</section>' +
-      '<div class="bp-stage"><div class="bp-spread" style="width:' + px(bx.width) + ';height:' + px(bx.height) + '">' +
-        '<div class="bp-ghost" style="left:0;top:' + bx.t.toFixed(1) + 'px;width:' + w + 'px;height:' + bx.g.h + 'px;border-radius:' + l + ' ' + r + ' ' + r + ' ' + l + '"></div>' +
-      '</div></div></main>');
+      '<div class="bp-title" aria-hidden="true"><div class="bp-name"><i class="bp-ph" style="width:5.6em"></i></div><p class="bp-line"><i class="bp-ph" style="width:8em"></i></p></div>' +
+      '<div class="bp-av" aria-hidden="true"></div>' +
+      '<div class="bp-book"><div class="bp-stage"><div class="bp-spread" style="--w:' + place().w + 'px"><i class="bp-ghost"></i></div></div>' +
+      '<div class="bp-flip bp-off"></div></div></main>');
   }
 
   function load() {

@@ -1,103 +1,140 @@
-/* Public binder pages (11-26), drawn by binder.js over 404.html at /@<handle>/<slug>.
-   Board 6A: dark, like the creator pages (go/pink): #08080A, white ink, #969CA4 second.
-   Everything sits under html.bp, so the 404 page's own look (site.css) is untouched. */
+/* Public binder pages (11-26), gettracka.com/b/, drawn by binder.js. The look is kit/kit.css (12-23, app 1.6.0);
+   here is only what is this page's: where things stand, the leaves' hinge, a card held up.
+   The sheets escape.js and android.js open are set in Jakarta still. */
 @font-face{font-family:"Plus Jakarta Sans";font-weight:500 800;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin.woff2) format("woff2")}
-html.bp{color-scheme:dark;background:#08080A;scroll-padding-top:0}
-html.bp body{--bp-ink:#fff;--bp-ink-2:#969CA4;--bp-line:rgba(255,255,255,.1);--bp-font:"Plus Jakarta Sans",Jakarta,-apple-system,system-ui,sans-serif;margin:0;min-height:100vh;background:#08080A;color:var(--bp-ink);font:500 16px/1.4 var(--bp-font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden;touch-action:manipulation;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
-html.bp .nav,html.bp main.lost{display:none}
-/* What lies on the left of the open binder runs past the screen's left edge, as in the app (12-09):
-   cut there, so it never scrolls the page sideways. Clipped across only (clip), so a page rising
-   mid-turn still shows above and below; hidden where clip isn't known (iOS before 16). */
+html{background:var(--bg)}
+body.k{min-height:100vh;touch-action:manipulation}
+/* What stands on the left of the open binder, and a page in the air, may run past the screen: cut across
+   only (clip), so a page rising mid-turn still shows above and below; hidden where clip isn't known (iOS before 16). */
 #bp-root{overflow-x:hidden;overflow-x:clip}
-.bp-main{box-sizing:border-box;width:100%;max-width:440px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-.bp-lock{display:inline-flex;align-items:center;gap:10px;color:var(--bp-ink);text-decoration:none;margin-left:8px}
-.bp-lock img{display:block;width:30px;height:30px;border-radius:8px;border:1.5px solid rgba(255,255,255,.22);box-sizing:border-box}
-.bp-lock span{font-size:12px;font-weight:800;letter-spacing:.2em;line-height:1}
-.bp-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:10px}
-.bp-av{width:44px;height:44px;border-radius:50%;background:#1B1B20;border:1px solid rgba(255,255,255,.22);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;overflow:hidden}
-.bp-av img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.bp-owner,.bp-sk-owner{margin-top:8px;font-size:14px;font-weight:700;color:var(--bp-ink-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bp-name,.bp-sk-name{margin:2px 0 0;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:31px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bp-stat,.bp-sk-stat{margin-top:10px;font-size:13px;color:var(--bp-ink-2);font-variant-numeric:tabular-nums}
-.bp-stage{position:relative;z-index:1;display:flex;justify-content:center;margin:14px calc(-1 * max(16px,env(safe-area-inset-right))) 0 calc(-1 * max(16px,env(safe-area-inset-left)));touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.bp-spread{position:relative;flex:none}
-.bp-spread>div,.bp-binder>div,.bp-page>*{position:absolute}
-.bp-binder{position:absolute}
-.bp-page,.bp-pgc{overflow:hidden}
-.bp-pgc>*{position:absolute}
-.bp-pk,.bp-pc{overflow:hidden;isolation:isolate;border:.5px solid rgba(255,255,255,.09);box-sizing:border-box;padding:0;margin:0;font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
-button.bp-pk{cursor:zoom-in}
-button.bp-pk:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.bp-pk img,.bp-pc img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;-webkit-user-drag:none}
-.bp-pk.bp-gh img,.bp-pc.bp-gh img{filter:grayscale(1);opacity:.28}
-.bp-lip{position:absolute;left:0;right:0;top:0;border-bottom:.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);pointer-events:none}
-.bp-shade{left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0));pointer-events:none}
-/* The pager (12-08): one row as wide as the binder (binder.js sets its width), ‹ at its left edge, › at its right, the count between, like the app's page label. It never squishes: a long name ends in an ellipsis. */
-.bp-flip{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;box-sizing:border-box;max-width:100%;margin:12px auto 0}
-.bp-flip[hidden]{display:none}
-.bp-flip{transition:opacity .25s ease-out}
+
+/* ---- where things stand. Phone: the mark, the words, their picture in one row; the binder; the pager; the button at the foot. */
+.bp-main{--foot:calc(82px + env(safe-area-inset-bottom));display:grid;grid-template:auto 1fr auto/44px minmax(0,1fr) 44px;align-items:center;column-gap:12px;min-height:100vh;min-height:100svh;max-width:760px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px var(--foot)}
+.bp-lock{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;font-size:20px;letter-spacing:-.03em}
+.bp-lock svg{display:block;width:26px;height:26px;margin-left:4px}
+.bp-lock span{display:none}
+.bp-title{min-width:0;text-align:center}
+.bp-name{margin:0;font-weight:500;font-size:25px;line-height:30px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-line{display:flex;align-items:center;justify-content:center;margin:0;min-height:20px;font-size:15px;line-height:20px;letter-spacing:-.005em;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bp-line b{min-width:0;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.bp-line span{flex:none}
+.bp-av{display:grid;place-items:center;justify-self:end;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--sunk);color:var(--mute);font-weight:500;font-size:17px}
+.bp-av img{display:block;width:100%;height:100%;object-fit:cover}
+/* The binder and its pager: rows of the page on a phone, one thing on a desk. */
+.bp-book{display:contents}
+.bp-stage{position:relative;z-index:1;grid-column:1/-1;display:flex;justify-content:center;align-self:center;margin:20px -16px 0;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bp-flip{grid-column:1/-1;justify-self:center;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:44px;margin:16px 0 12px;transition:opacity .25s ease-out}
 .bp-flip.bp-off{visibility:hidden;opacity:0;transition:none}
-.bp-flip button{width:44px;height:44px;display:flex;align-items:center;padding:0;border:0;border-radius:12px;background:transparent;color:var(--bp-ink-2);cursor:pointer;-webkit-appearance:none;appearance:none}
-.bp-prev{justify-content:flex-start}
-.bp-next{justify-content:flex-end}
-.bp-flip button:disabled{opacity:.3;cursor:default}
-.bp-flip button:not(:disabled):active{background:rgba(255,255,255,.06)}
-.bp-flip button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.bp-flip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bp-count{min-width:0;padding:0 6px;text-align:center;font-size:14px;font-weight:600;line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bp-pn{color:var(--bp-ink-2)}
+.bp-flip .k-round{width:44px;height:44px;font-size:18px}
+.bp-flip .k-round:disabled{background:none;box-shadow:none}
+.bp-count{min-width:0;padding:0 10px;text-align:center;font-weight:500;font-size:15px;line-height:20px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-pn{color:var(--mute);font-weight:400}
 .bp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.bp-miss{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:52vh}
-.bp-miss h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
-.bp-bar{position:fixed;z-index:50;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);box-sizing:border-box;width:min(378px,calc(100% - 24px));height:70px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;border-radius:22px;background:#131316;border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.bp-app{display:flex;align-items:center;gap:10px;min-width:0}
-.bp-app img{display:block;flex:none;width:42px;height:42px;border-radius:10px;border:1.5px solid rgba(255,255,255,.22);box-sizing:border-box}
-.bp-app b{display:block;font-size:16px;font-weight:800;line-height:1.25}
-.bp-app span{display:block;font-size:12.5px;color:var(--bp-ink-2);line-height:1.3;white-space:nowrap}
-.bp-code{min-width:0;padding:5px 14px 6px;border-radius:14px;text-align:center;border:1.5px solid transparent;background:linear-gradient(#131316,#131316) padding-box,linear-gradient(115deg,#cd65e5,#8976ff 30%,#2f9aff 58%,#9cecff 80%,#00decd) border-box}
-.bp-code small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.26em;padding-left:.26em;color:var(--bp-ink-2);white-space:nowrap;line-height:1.4}
-.bp-code b{display:block;font-size:22px;font-weight:800;letter-spacing:.06em;line-height:1.1;white-space:nowrap;-webkit-user-select:all;user-select:all}
-.bp-get{flex:none;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#08080A;font-size:16px;font-weight:800;display:flex;align-items:center;white-space:nowrap;text-decoration:none}
-.bp-get:active{opacity:.85}
-.bp-lb{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:rgba(8,8,10,.94);opacity:0;transition:opacity .18s ease-out;cursor:zoom-out}
+/* The foot: the page itself rising behind the button, no panel. */
+.bp-bar{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:22px;padding:18px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(var(--bg-0),var(--bg) 18px);pointer-events:none}
+.bp-bar>*{pointer-events:auto}
+.bp-get{flex:none;--k:.92}
+.bp-get>*{padding-inline:38px;font-size:17px}
+.bp-code{min-width:0}
+.bp-code small{display:block;font-size:14px;line-height:18px;color:var(--mute)}
+.bp-code b{display:block;font-weight:600;font-size:21px;line-height:26px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-user-select:all;user-select:all}
+.bp-code+.bp-get>*{padding-inline:28px}
+/* A taller screen: the words on their own row, as in the app. (binder.js place() has the same number.) */
+@media (min-width:360px) and (min-height:740px){
+  .bp-main{grid-template-rows:auto auto 1fr auto}
+  .bp-lock{grid-column:1/3}.bp-lock span{display:inline}.bp-lock svg{margin-left:2px}
+  .bp-title{grid-area:2/1/3/-1;margin-top:8px}
+  .bp-av{grid-area:1/3;width:44px;height:44px}
+  .bp-name{font-size:30px;line-height:36px;letter-spacing:-.034em}
+  .bp-line{margin-top:3px;min-height:22px;font-size:16px;line-height:22px}
+  .bp-stage{margin-top:24px}
+}
+/* A desk: the words and the button at the left, the binder beside them. (binder.js desk() has the same number.) */
+@media (min-width:1000px){
+  .bp-main{grid-template:1fr auto auto auto 1fr/minmax(0,.8fr) minmax(0,1.2fr);column-gap:24px;position:relative;max-width:1440px;min-height:max(100vh,600px);padding:0 var(--pad)}
+  .bp-lock{position:absolute;grid-area:auto;left:var(--pad);top:22px;font-size:23px}.bp-lock span{display:inline}.bp-lock svg{width:30px;height:30px;margin-left:0}
+  .bp-av{grid-area:1/1;align-self:end;justify-self:start;width:64px;height:64px;font-size:26px;margin:80px 0 22px}
+  .bp-title{grid-area:2/1;margin:0;text-align:left}
+  .bp-name{font-size:clamp(40px,4.6vw,68px);line-height:1.04;letter-spacing:-.037em;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;padding-bottom:.1em;margin-bottom:-.1em}
+  .bp-line{justify-content:flex-start;margin-top:16px;min-height:26px;font-size:19px;line-height:26px}
+  .bp-bar{position:static;grid-area:3/1;justify-content:flex-start;margin-top:30px;padding:0;background:none}
+  .bp-get{--k:1.12}.bp-get>*{font-size:18px}
+  .bp-code{order:2}.bp-code+.bp-get>*{padding-inline:38px}
+  .bp-book{display:block;grid-area:1/2/6/3}
+  .bp-stage{margin:64px 0 0}
+  .bp-flip{margin:26px auto 0;grid-template-columns:52px minmax(0,1fr) 52px;min-height:52px}
+  .bp-flip .k-round{width:52px;height:52px;font-size:20px}
+  .bp-count{font-size:17px;line-height:24px}
+}
+
+/* ---- the binder. --w is its width; the kit's own names for the rest (k-cover, k-binder have the same list). */
+.bp-spread{--w:300px;--h:calc(var(--w)*1.33575);--t:max(2px,calc(var(--w)*.012));--rl:calc(var(--w)*.035);--rr:calc(var(--w)*.075);--drop:calc(var(--w)*.03) calc(var(--w)*.055) calc(var(--w)*.12) var(--lift);--near:0 0 #0000;position:relative;flex:none;width:var(--w);height:var(--h)}
+@media (min-width:1000px){.bp-spread{--near:calc(var(--w)*.006) calc(var(--w)*.012) calc(var(--w)*.022) var(--s-near)}}
+/* A pack's binder until its owner colours it (next/lib/binders.ts PACK_BINDER). */
+[data-cover=pack-graphite]{--cover:#2a2b2e;--spine:#1c1d20;--tone-edge:40%;--sheen-on:.14;--catch:rgba(255,255,255,.16);--name:rgba(255,255,255,.3);--name-hi:rgba(0,0,0,.28);--name-y:-.004;--in-mix:#000;--in-by:22%;--in-line:rgba(0,0,0,.35)}
+/* A colour of the owner's own, a hex: binder.js dress() gives its cover and spine; a deep one has the kit's deep tone. */
+[data-cover=shade-deep]{--tone-edge:40%;--sheen-on:.22;--catch:rgba(255,255,255,.16);--in-mix:#000;--in-by:22%;--in-line:rgba(0,0,0,.35);--on:#fff;--top-hi:rgba(255,255,255,.12)}
+/* Every name is white (12-23). A pale cover deepens to its foot to carry it, its spine and its edge with it (binder.js dress()). */
+.bp-spread .k-c:not(.k-art) .k-ce{background:var(--face-edge,var(--edge))}
+.bp-spread .k-c:not(.k-art) .k-cf{background:linear-gradient(143.2deg,rgba(255,255,255,var(--sheen-on)),rgba(255,255,255,0) 50%,rgba(29,36,34,var(--face-foot,.1))),var(--face,var(--cover))}
+.bp-spread .k-c:not(.k-art) .k-cs{background:var(--face-spine,var(--spine))}
+.bp-spread .k-c:not(.k-art) .k-cn{color:#fff;text-shadow:0 calc(var(--w)*.004) calc(var(--w)*.06) var(--glow,rgba(12,14,20,.35))}
+.bp-binder{position:absolute;inset:0;--p:calc(var(--w)*.282667);--ph:calc(var(--w)*.394583);--f:calc(var(--w)*.026);--pw:calc(var(--w)*.948);--pgh:calc(var(--w)*1.28375);--rp:calc(var(--w)*.049)}
+.bp-binder *,.bp-spread .k-c *{position:absolute;box-sizing:border-box}
+.bp-base{inset:0}
+.bp-binder .k-fr,.bp-binder .k-bk{left:0;top:0;width:var(--w);height:var(--h)}
+.bp-binder .k-bk{transform:scaleX(-1)}
+/* The shadow the pile of pages throws is one, whichever of them is the lowest. */
+.bp-binder .k-sh{box-shadow:none}
+.bp-binder .bp-block{background:var(--page);border-color:transparent;box-shadow:calc(var(--w)*.009) calc(var(--w)*.014) calc(var(--w)*.022) var(--block);transform:none}
+/* Shut, and as the cover swings: the board is as round at the spine as the cover on it, whose own shadow it is. */
+.bp-shut .k-os,.bp-swing .k-os{border-top-left-radius:var(--rl);border-bottom-left-radius:var(--rl)}
+.bp-shut .k-of,.bp-swing .k-of,.bp-shut .k-oh,.bp-swing .k-oh{border-top-left-radius:var(--rl);border-bottom-left-radius:var(--rl)}
+.bp-shut .k-os{opacity:0}
+/* A leaf turns about its centre: binder.js leafAt moves the hinge there and back, so the eye sits over the page's middle, as in the app. */
+.bp-binder .k-l{transform-origin:50% 50%;will-change:transform}
+.bp-pl{pointer-events:none}
+.bp-binder .k-ct{pointer-events:none}
+/* What lies over the pockets never takes a tap meant for a card. */
+.k-pg>i,.k-pk>i{pointer-events:none}
+.bp-binder button.k-pk{padding:0;cursor:zoom-in}
+.bp-binder button.k-pk:focus-visible{outline-offset:-2px}
+.bp-binder img{display:block;max-width:none;-webkit-user-drag:none}
+.bp-leaf{padding:0;background:none;border-radius:var(--rl) var(--rr) var(--rr) var(--rl);outline-offset:4px}
+.bp-leaf .k-bk{opacity:0}
+/* Until its picture is in, a bound cover is its own colour and spine. */
+.bp-spread .k-art .k-cf{background:linear-gradient(90deg,var(--spine) 7.5%,var(--cover) 0)}
+.bp-leaf img{opacity:0;transition:opacity .15s ease-out}.bp-leaf img.on{opacity:1}
+/* The pictures under the cards: a pocket's own part in its sleeve, a linked pocket's cell over the sleeves and the gaps. */
+.bp-art{inset:0}
+.bp-binder .bp-art>img,.bp-binder .bp-cell>img{object-fit:fill;border-radius:0}
+.bp-wait{visibility:hidden}
+
+/* ---- while it loads: the shut cover's shape and the words', quiet */
+.bp-ghost{position:absolute;inset:0;border-radius:var(--rl) var(--rr) var(--rr) var(--rl);background:linear-gradient(90deg,var(--line) 7.6%,var(--sunk) 0)}
+.bp-ph{display:inline-block;height:.6em;max-width:100%;border-radius:99px;background:var(--sunk);vertical-align:middle}
+
+/* ---- not there, or not to be seen */
+.bp-gone .bp-lock{grid-column:1/-1;justify-self:start}.bp-gone .bp-lock span{display:inline}
+.bp-miss{grid-column:1/-1;grid-row:2/-1;display:grid;justify-items:center;gap:38px;text-align:center}
+.bp-miss .bp-spread{--w:min(52vw,27vh,220px)}
+.bp-miss .bp-name{white-space:normal}
+@media (min-width:1000px){.bp-main.bp-gone{display:grid;grid-template:none;align-content:center;justify-items:center}.bp-gone .bp-miss,.bp-gone .bp-bar{grid-area:auto}.bp-miss .bp-name{font-size:48px}}
+
+/* ---- a card, big */
+.bp-lb{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));cursor:zoom-out}
+.bp-lb::before{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .2s ease-out}
+.bp-lb.on::before{opacity:1}
 .bp-lb[hidden]{display:none}
-.bp-lb.on{opacity:1}
-.bp-lb figure{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%}
-.bp-lb img{display:block;width:auto;height:auto;max-width:min(330px,100%);max-height:62vh;aspect-ratio:245/342;border-radius:12px;background:#1B1B20}
-.bp-lb .bp-gh img{filter:grayscale(1);opacity:.4}
-.bp-lb figcaption{margin-top:16px;display:grid;gap:2px}
-.bp-lb figcaption b{font-size:18px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
-.bp-lb figcaption span{font-size:14px;color:var(--bp-ink-2);font-variant-numeric:tabular-nums}
-.bp-lb-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#24242A;color:#fff;cursor:pointer}
-.bp-lb-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-/* The closed binder (12-03): its front cover is a button hinged on the spine (components/binder/
-   binder-art.tsx BinderCover). binder.js swings it open in 3D; its back is the inside of the cover.
-   Leaves turn about their centre: binder.js leafAt moves the hinge there and back, so the eye sits
-   over the page's middle, as in the app. */
-.bp-cast{background:#000;opacity:0;pointer-events:none}
-.bp-leaf{position:absolute;left:0;top:0;display:block;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none;transform-origin:50% 50%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.bp-leaf span,.bp-leaf img{position:absolute}
-.bp-leaf-f,.bp-leaf-b{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.bp-leaf-b{transform:rotateY(180deg);opacity:0}
-.bp-leaf:focus-visible .bp-cv-edge{outline:2px solid #fff;outline-offset:4px}
-.bp-cv-edge,.bp-cv-in,.bp-cv-light,.bp-cv-inlight{inset:0}
-.bp-cv-board{left:0;top:0;overflow:hidden}
-.bp-cv-light{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%,rgba(0,0,0,.2))}
-.bp-cv-spine,.bp-cv-catch{left:0;top:0;bottom:0}
-.bp-cv-logo{display:block;max-width:none;object-fit:contain;opacity:0;transition:opacity .15s ease-out}
-.bp-cv-logo.on{opacity:1}
-.bp-cv-name{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,"Helvetica Neue",Arial,sans-serif;font-weight:800;line-height:1.2;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bp-cv-pull{background:#f4f1ea}
-.bp-cv-in{overflow:hidden}
-.bp-cv-inlight{background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,0) 45%,rgba(0,0,0,.16))}
-/* While it loads: the closed cover's shape and the head's lines, quiet */
-.bp-ghost{background:linear-gradient(90deg,#111114 0,#111114 7.5%,#17171b 7.5%)}
-.bp-ph{display:inline-block;height:.7em;vertical-align:middle;border-radius:6px;background:#17171b}
-/* A page turning (12-03): a leaf hinged on the spine like the cover, its back the page lying on the
-   left (binder.js leafOf). Never touchable: the page under it is the one you're on. */
-.bp-pl{position:absolute;left:0;top:0;pointer-events:none;transform-origin:50% 50%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
-.bp-pl span{position:absolute}
-.bp-pl-f,.bp-pl-b{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.bp-pl-b{transform:rotateY(180deg)}
-.bp-unc{background:linear-gradient(90deg,#000,rgba(0,0,0,0));opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.bp-flip{transition:none}.bp-lb{transition:none}}
+.bp-lb figure{position:relative;margin:0;display:grid;justify-items:center;text-align:center;max-width:100%}
+.bp-big{--cw:min(80vw,44.5vh,400px);position:relative;width:var(--cw);aspect-ratio:245/342;border-radius:4.5%/3.2%;box-shadow:calc(var(--cw)*.03) calc(var(--cw)*.05) calc(var(--cw)*.11) var(--lift)}
+.bp-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.bp-big.bp-gh{box-shadow:none}.bp-big.bp-gh img{opacity:.4}.bp-big.bp-gh img+img{display:none}
+.bp-lb figcaption{display:grid;gap:3px;margin-top:26px;opacity:0;transition:opacity .2s ease-out .08s}
+.bp-lb.on figcaption{opacity:1}
+.bp-lb figcaption b{font-weight:500;font-size:23px;line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere}
+.bp-lb figcaption span{font-size:15px;line-height:21px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bp-lb figcaption .bp-worth{margin-top:5px;font-weight:500;font-size:18px;line-height:24px;color:var(--ink)}
+.bp-lb-x{position:absolute;z-index:1;top:max(12px,env(safe-area-inset-top));right:16px;width:44px;height:44px;font-size:17px}
+
+@media (prefers-reduced-motion:reduce){.bp-flip,.bp-lb::before,.bp-lb figcaption{transition:none}}

@@ -71,7 +71,7 @@
     sheet.setAttribute('aria-labelledby', 'aw-title');
     sheet.innerHTML =
       '<div class="aw-sheet">' +
-        '<div class="aw-head"><img src="/go/icon.png?v=3" alt=""><h2 id="aw-title">Android waitlist</h2>' +
+        '<div class="aw-head"><img src="/go/icon.png?v=4" alt=""><h2 id="aw-title">Android waitlist</h2>' +
           '<button class="aw-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
         '<form class="aw-form" novalidate>' +
           '<input class="aw-input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email" required>' +
@@ -180,7 +180,7 @@
       });
     }
     var pills = document.querySelectorAll('.nav-cta, .menu .pill');
-    for (var i = 0; i < pills.length; i++) pills[i].textContent = 'Get notified';
+    for (var i = 0; i < pills.length; i++) (pills[i].querySelector('span') || pills[i]).textContent = 'Get notified';
     var close = document.querySelector('.close-pill');
     if (close) close.lastChild.textContent = 'Get notified on Android';
     // the Pro button keeps its arrow icon; only its text changes

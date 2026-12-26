@@ -1291,19 +1291,15 @@
         // so the turn never stretches a picture drawn small. rotate() then scale() about one centre: the same look.
         var rpic = rbox;
         if (DESK) { rbox.style.willChange = 'transform, opacity'; rpic = el('div', 'tp-fill'); rbox.appendChild(rpic); }
-        rpic.appendChild(softGlow(TIER_COLORS[tier].glow, TIER_COLORS[tier].glow2, size, size, 0.7));
-        var n2 = 14, rr = size / 2, path = '';
-        for (var i = 0; i < n2; i++) {
-          var a = (i / n2) * PI * 2, w = (PI / n2) * 0.42;
-          path += 'M' + rr + ' ' + rr + 'L' + (rr + Math.cos(a - w) * rr).toFixed(2) + ' ' + (rr + Math.sin(a - w) * rr).toFixed(2) + 'L' + (rr + Math.cos(a + w) * rr).toFixed(2) + ' ' + (rr + Math.sin(a + w) * rr).toFixed(2) + 'Z';
-        }
-        var svgBox = el('div', 'tp-abs');
-        svgBox.innerHTML = '<svg width="' + size + '" height="' + size + '"><path d="' + path + '" fill="' + TIER_COLORS[tier].ink + '" fill-opacity="0.14"/></svg>';
-        rpic.appendChild(svgBox);
+        // The app's light for this tier, in its own colours (12-25): two pictures turning slowly against each other.
+        ['rays', 'silk'].forEach(function (k) {
+          var im = document.createElement('img');
+          im.src = '/pack/glow/' + tier + '-' + k + '.webp'; im.alt = ''; im.className = 'tp-light tp-light-' + k;
+          rpic.appendChild(im);
+        });
         raysBox.innerHTML = '';
         raysBox.appendChild(rbox);
-        on.go([[0.85, 360, quadOut], [TIER_COLORS[tier].foilText ? 0.5 : 0.36, 940]]);
-        spin.go([[360, 46000, lin], [0, 0]], { loop: true });
+        on.go([[1, 360, quadOut], [0.7, 940]]);
         rays = { el: rbox, pic: rpic !== rbox ? rpic : null, on: on, spin: spin };
       }
       bursts = { p: p, flash: flashEl, flashTo: flashTo, flashMs: flashMs, rings: rings, rays: rays };
@@ -1435,7 +1431,7 @@
     countUp(tv, cards.reduce(function (s, c) { return s + (c.price || 0); }, 0), 600);
     var store = storeLink(o, 'tp-app');
     store.setAttribute('aria-label', ANDROID ? 'Tracka. Get notified on Android' : 'Download Tracka on the App Store');
-    store.innerHTML = '<img src="/go/icon.png?v=3" width="52" height="52" alt="">' +
+    store.innerHTML = '<img src="/go/icon.png?v=4" width="52" height="52" alt="">' +
       '<span class="tp-app-t"><b>Tracka</b><span>' + (ANDROID ? 'Coming to Android' : 'Free on iPhone') + '</span></span>' +
       (ANDROID ? '<span class="tp-get">Notify me</span>' : '<span class="tp-badge tp-badge-foil">' + BADGE + '</span>');
     root.appendChild(topBox);
@@ -1510,6 +1506,8 @@
       };
     });
     var set = { set: data.set, name: data.name, logo: data.logo };
+    // The light behind a big pull, on the phone before its card turns. Not waited for.
+    cards.forEach(function (c) { if (isBig(c.tier)) ['rays', 'silk'].forEach(function (k) { preload('/pack/glow/' + c.tier + '-' + k + '.webp'); }); });
     var wait = [preload(set.logo)].concat(cards.map(function (c) { return preload(c.image); }));
     var timeout = new Promise(function (res) { setTimeout(res, 6000); });
     // The pictures can take seconds on a slow phone: by then a finger may be on the

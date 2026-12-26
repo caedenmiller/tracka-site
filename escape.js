@@ -65,7 +65,7 @@
     // the store, and someone who taps Cancel or comes back must still see the code to type).
     var codeEl = location.pathname.indexOf('/go/') === 0 && document.querySelector('#code b');
     var code = codeEl && codeEl.textContent.trim();
-    var top = '<div class="tt-mark" aria-hidden="true"><img src="/go/icon.png?v=3" width="84" height="84" alt=""><b>Tracka</b></div>';
+    var top = '<div class="tt-mark" aria-hidden="true"><img src="/go/icon.png?v=4" width="84" height="84" alt=""><b>Tracka</b></div>';
     if (code) {
       var t = document.createElement('i');
       t.textContent = code;
@@ -197,7 +197,7 @@
 
   function top() {
     var code = pageCode();
-    if (!code) return '<img class="tt-icon" src="/go/icon.png?v=3" width="60" height="60" alt=""><h2 id="tt-title">Get <span>Tracka</span></h2>';
+    if (!code) return '<img class="tt-icon" src="/go/icon.png?v=4" width="60" height="60" alt=""><h2 id="tt-title">Get <span>Tracka</span></h2>';
     var t = document.createElement('i');
     t.textContent = code;
     return '<h2 id="tt-title" class="tt-vh">Get Tracka</h2><div class="tt-code tt-code-sm"><small>Your code</small><b style="--n:' + Math.max(7, code.length) + '">' + t.innerHTML + '</b><span>Type it when you sign up</span></div>';
