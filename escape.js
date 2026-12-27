@@ -141,14 +141,9 @@
       '.tt-code-sm b{font-size:min(36px,calc((100vw - 76px) / var(--n,7) / .8))}' +
       '.tt-code-sm span{font-size:14px}' +
       '.tt-row{position:relative;width:100%;max-width:420px;margin-top:24px}' +
-      '.tt-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:999px;background:#fff;color:#08080A;font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none;-webkit-touch-callout:default;-webkit-user-select:none;user-select:none}' +
+      '.tt-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:999px;background:linear-gradient(#fff,#fff);color:#08080A;font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none;-webkit-touch-callout:default;-webkit-user-select:none;user-select:none}' +
       '.tt-go svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
-      // 12-27: the button fills while it is held, full as iOS's menu starts to open (0.7 s on his phone): iOS decides how
-      // long a hold is and no page can shorten it, so this shows that it is working. Let go early, it runs back.
-      '.tt-go{position:relative;overflow:hidden}.tt-go>*{position:relative}' +
-      '.tt-go::before{content:"";position:absolute;inset:0;background:var(--tt-fill,rgba(8,8,10,.16));transform:translateX(-100%);transition:transform .2s ease-out}' +
-      '.tt-light .tt-go::before{background:var(--tt-fill,rgba(255,255,255,.26))}' +
-      '.tt-go.tt-holding::before{transform:none;transition:transform .7s linear}' +
+      '.tt-go{position:relative}.tt-go img{position:absolute;inset:0;width:100%;height:100%;opacity:0}' +
       '.tt-shake{animation:tt-shake .4s ease}' +
       '@keyframes tt-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}' +
       '.tt-light{background:rgba(0,0,0,.4)}' +
@@ -156,9 +151,9 @@
       '.tt-light .tt-x{background:#EFEFF2;color:#08080A}' +
       '.tt-light .tt-icon{border-color:rgba(0,0,0,.08);box-shadow:0 10px 28px rgba(139,116,255,.28)}' +
       '.tt-light .tt-panel h2 span{background-image:linear-gradient(105deg,#b44fd0,#7a63f5,#2a86e8,#1fb5c9,#00b3a5)}' +
-      '.tt-light .tt-go{background:#08080A;color:#fff}' +
+      '.tt-light .tt-go{background:linear-gradient(#08080A,#08080A);color:#fff}' +
       '@media(max-height:600px){.tt-panel{padding-top:22px}.tt-row{margin-top:20px}.tt-icon{width:48px;height:48px;border-radius:11px}.tt-panel h2{font-size:22px;margin-top:10px}}' +
-      '@media(prefers-reduced-motion:reduce){.tt-go::before{display:none}.tt-bar svg,.tt-shake{animation:none}.tt-sheet,.tt-hold,.tt-panel{transition:none}}';
+      '@media(prefers-reduced-motion:reduce){.tt-bar svg,.tt-shake{animation:none}.tt-sheet,.tt-hold,.tt-panel{transition:none}}';
     document.head.appendChild(s);
   }
 
@@ -220,7 +215,10 @@
         '<button class="tt-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         top() +
         '<div class="tt-row">' +
-          '<a class="tt-go" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>' + HOLD + '</span></a>' +
+          // 12-27: an empty picture over the whole button. A held link is lifted by iOS as what is in it: only the hand and
+          // the words, cut out with a strip of the pink on a white card (his phone). With this in it the button goes up whole. The card behind it
+          // takes a link's background COLOR, so the button's own is a gradient of one color, and the card is the panel's.
+          '<a class="tt-go" href="#"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>' + HOLD + '</span></a>' +
         '</div>' +
       '</div>';
     go = sheet.querySelector('.tt-go');

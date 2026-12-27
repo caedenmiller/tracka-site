@@ -73,7 +73,9 @@ body.gopage .tt-code span{font-size:16px;font-weight:400;color:var(--mute)}
 body.gopage .tt-hold .tt-go{min-height:64px;border:6px solid transparent;background:var(--pour) padding-box,var(--tray) border-box;color:var(--on-pour);font-size:17px;font-weight:600;
   box-shadow:5px 6px 13px var(--s-up-s),-5px -5px 11px var(--hi),inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
 body.gopage .tt-hold .tt-go svg{stroke-width:1.9}
-body.gopage .tt-hold .tt-go{--tt-fill:rgba(168,28,78,.36)}
+/* Held, iOS lifts a square cut of it, rim and all: without its shadow, or the shadow's cut ends show in the corners. */
+body.gopage .tt-hold .tt-go img{inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);max-width:none}
+body.gopage .tt-hold .tt-go.tt-holding{box-shadow:inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
 /* The old way out (a page opened in Safari with ?app=): the same screen, pale. */
 body.gopage .tt-sheet{background:var(--bg);color:var(--ink);font-family:Geist,"Helvetica Neue",Arial,sans-serif}
 body.gopage .tt-sheet .tt-get{background:var(--pour);color:var(--on-pour);font:600 17px Geist,"Helvetica Neue",Arial,sans-serif;box-shadow:inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
