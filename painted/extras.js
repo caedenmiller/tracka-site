@@ -12,6 +12,4 @@
     if (climb > 14) rising = true; else if (d > 1) rising = false; up();
     clearTimeout(rest); rest = setTimeout(() => { settle(); rest = setTimeout(() => { rising = false; climb = 0; up(); }, 650); }, 200);
   }, { passive: true });
-  // To the box at the top: there it sits high enough that the keyboard can't cover it (at the end of the page it did, his phone 12-25). The jump comes first, then the focus, both inside the tap, or an iPhone won't bring the keyboard.
-  stick.querySelector('a').onclick = e => { e.preventDefault(); const form = document.querySelector('.hero .join'); scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + scrollY - 110), behavior: 'instant' }); form.querySelector('input').focus({ preventScroll: true }); };
 }

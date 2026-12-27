@@ -149,32 +149,5 @@
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); else rest(); }).observe(film);
   function hush() {}
 
-  // ---- Joining the list ----
-  const real = /(^|\.)gettracka\.com$/.test(location.hostname), ua = navigator.userAgent;
-  const source = /TikTok|musical_ly|BytedanceWebview|trill_/i.test(ua) ? 'tiktok' : /Barcelona/i.test(ua) ? 'threads' : /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'facebook' : 'none';
-  const joined = () => $$('.join').forEach(f => {
-    const d = document.createElement('p'); d.className = 'join joined'; d.setAttribute('role', 'status');
-    d.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12.5 3.4 3.4L17 9"/></svg>${real ? "You're on the list." : 'This is a preview. Nothing was saved.'}`; f.replaceWith(d); document.body.classList.add('in');
-  });
-  let busy = false;
-  $$('.join').forEach(f => {
-    const input = f.querySelector('[type=email]'), err = f.querySelector('.err'), go = f.querySelector('button');
-    const say = t => { err.textContent = t; t ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); };
-    const count = (what, more) => real && window.tvTrack?.(what, { kit: plan, lang: window.LANG || 'en', box: f.closest('.hero') ? 'top' : 'bottom', ...more }); // never the email
-    input.addEventListener('focus', () => count('web_painted_email_tap'), { once: true });
-    input.oninput = () => say('');
-    f.onsubmit = async e => {
-      e.preventDefault(); if (busy) return; const email = input.value.trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { count('web_painted_signup_error', { why: email ? 'format' : 'empty' }); say(email ? "That email doesn't look right." : 'Enter your email.'); return input.focus(); }
-      if (!real) return joined();
-      busy = go.disabled = true; say('');
-      try {
-        const r = await fetch('https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/edit-waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, list: 'painted', kit: plan, source, lang: window.LANG || 'en', box: f.closest('.hero') ? 'top' : 'bottom', seconds: Math.round(performance.now() / 1000), zone: Intl.DateTimeFormat().resolvedOptions().timeZone, tk_hp_9: f.querySelector('.trap input').value }) });
-        const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || '');
-        window.tvTrack?.('web_painted_waitlist_joined', { kit: plan, lang: window.LANG || 'en' }); joined(); // never the email
-      } catch (x) { count('web_painted_signup_error', { why: x.name === 'Error' ? 'server' : 'network' }); say(x.message && x.name === 'Error' ? x.message : "That didn't go through. Try again."); }
-      busy = go.disabled = false;
-    };
-  });
   panes = bare = null; pick(plan); panes = window.PANES?.(film, () => F); bare = window.UNDER?.(film, $('.play .screen'), () => F); state(); frame(); // frame: the shop's loop that moves the timeline with the film
 }

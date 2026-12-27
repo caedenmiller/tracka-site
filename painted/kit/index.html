@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://xnqpgtpgzpctuyretdwe.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="shop" content="https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/shop">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>The Painted Kit: your files</title>
+<meta name="theme-color" content="#f9fafc">
+<link rel="icon" href="../logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css?v=5c3f46e0">
+<link rel="stylesheet" href="../shop.css?v=5032c9a3">
+</head>
+<body data-at="kit">
+<header class="wrap"><a class="mark" href="../"><img src="../logo.svg" width="27" height="38" alt=""><span>Painted Why</span></a></header>
+<main class="wrap shopkit" id="shop" data-product="painted" data-name="The Painted Kit" data-edit="../../edits/kit/">
+  <div id="v-files">
+    <h1 tabindex="-1">Your files</h1>
+    <p class="sub" id="sent"></p>
+    <div id="there" hidden>
+      <p class="sub">The Painted Kit runs on a Mac. Open this page there.</p>
+      <div class="join buy" id="mail"><div class="pill"><button type="button" class="pour" aria-disabled="true"><span>Email me the link</span></button></div><p class="err" role="alert"></p></div>
+    </div>
+    <ul class="files" id="list" aria-busy="true"><li class="nub file empty"></li></ul>
+  </div>
+  <div id="v-wait" hidden>
+    <h1 tabindex="-1">Almost there</h1>
+    <p class="sub" id="wait-p">Your payment is still going through.</p>
+    <button type="button" class="nub" id="again" hidden>Check again</button>
+  </div>
+  <div id="v-find" hidden>
+    <h1 tabindex="-1" id="find-h">Find my files</h1>
+    <p class="sub" id="find-p">Enter the email you paid with.</p>
+    <form class="join" id="find-form" novalidate><div class="pill"><input type="email" id="find-email" aria-label="Your email" autocomplete="email" inputmode="email" placeholder="Your email" aria-describedby="find-err"><button class="pour"><span>Send link</span></button></div><p class="err" id="find-err" role="alert"></p></form>
+  </div>
+  <div id="v-found" hidden>
+    <h1 tabindex="-1">Check your email</h1>
+    <p class="sub" id="found-p"></p>
+    <button type="button" class="text" id="other">Use another email</button>
+  </div>
+  <div id="v-down" hidden>
+    <h1 tabindex="-1">That didn't load</h1>
+    <button type="button" class="nub" id="retry">Try again</button>
+  </div>
+  <p class="sr" id="live" role="status"></p>
+</main>
+<footer class="wrap two"><a href="../">The Painted Kit</a><nav><a href="../terms.html">Terms</a><a href="https://gettracka.com/privacy.html#website">Privacy</a></nav></footer>
+<script src="../kit.js?v=76bd6493"></script>
+</body>
+</html>

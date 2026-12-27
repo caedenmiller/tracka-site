@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://xnqpgtpgzpctuyretdwe.supabase.co https://us.i.posthog.com; base-uri 'none'; form-action 'self'">
+<meta name="shop" content="https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/shop">
 <script src="/track.js?v=9"></script>
 <title>Painted Why</title>
-<meta name="description" content="Not generated. Painted in code. Learn to make films like this.">
+<meta name="description" content="Not generated. Painted in code. Make films like this with Claude.">
 <meta property="og:title" content="Painted Why">
 <meta property="og:description" content="Not generated. Painted in code.">
 <meta property="og:image" content="https://gettracka.com/painted/share.jpg">
@@ -16,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=418cb06d">
+<link rel="stylesheet" href="site.css?v=5c3f46e0">
+<link rel="stylesheet" href="shop.css?v=5032c9a3">
 </head>
 <body data-at="home">
 <header class="wrap"><a class="mark" href="#top"><img src="logo.svg" width="27" height="38" alt=""><span>Painted Why</span></a></header>
@@ -24,8 +26,8 @@
   <section class="wrap hero" id="top">
     <div class="lead">
     <h1>Not generated.<br>Painted in code.</h1>
-    <p class="say">Learn to make films like this with just an idea.</p>
-    <form class="join" novalidate><div class="pill"><input type="email" aria-label="Your email" autocomplete="email" inputmode="email" placeholder="Your email" aria-describedby="err-1"><button class="pour">Get early access</button></div><p class="err" id="err-1" role="alert"></p><label class="trap" aria-hidden="true">Leave this empty<input type="text" name="tk_hp_9" tabindex="-1" autocomplete="off"></label></form>
+    <p class="say">Make films like this with just an idea.</p>
+    <div class="join buy"><div class="pill"><button type="button" class="pour" data-buy="painted"><span>Get the Painted Kit</span><b></b></button></div><p class="needs">For Mac. Needs a paid Claude plan.</p><p class="err" role="alert"></p></div>
     </div>
     <div class="stage" id="steps">
       <div class="deck"><div class="screen"><img data-src="stills/step-0.jpg" width="720" height="900" alt=""><img data-src="stills/step-1.jpg" width="720" height="900" alt=""><img data-src="stills/step-2.jpg" width="720" height="900" alt=""><img data-src="stills/step-3.jpg" width="720" height="900" alt=""><img data-src="stills/step-4.jpg" width="720" height="900" alt=""><img data-src="stills/step-5.jpg" width="720" height="900" alt=""><img data-src="stills/step-6.jpg" width="720" height="900" alt=""><video class="build" data-src="films/build.mp4" poster="stills/step-0.jpg" muted playsinline preload="auto" aria-label="A painted snake, built from nothing but points"></video><u></u></div>
@@ -57,6 +59,14 @@
     </div>
     </div>
   </section>
+  <section class="wrap" id="kit">
+    <h2>How it works</h2>
+    <ol class="parts4 three">
+      <li><div class="pane say1"><p>A fox finds a lamp in the snow, at night.</p></div><h3>Say what you want to see</h3><p>In your own words. Claude asks a question or two, or suggests ideas if you have none.</p></li>
+      <li><div class="pane ink"><img src="stills/step-1.jpg" loading="lazy" alt=""><img src="stills/step-5.jpg" loading="lazy" alt=""></div><h3>Watch it get painted</h3><p>You see the shapes first, then a painted picture, then a small moving draft. Change anything you like.</p></li>
+      <li><div class="pane fan"><img src="stills/snake-00.9.jpg" loading="lazy" alt=""><img src="stills/snake-04.9.jpg" loading="lazy" alt=""><img src="stills/snake-11.3.jpg" loading="lazy" alt=""></div><h3>Post it</h3><p>You get a finished vertical video with sound, ready for Reels, Shorts and TikTok.</p></li>
+    </ol>
+  </section>
   <section class="wrap" id="big">
     <dl class="sums">
       <div><dt>10M</dt><dd>views across 2 platforms</dd></div>
@@ -72,29 +82,33 @@
     <div class="deck"><div class="screen"><canvas width="600" height="750" role="img" aria-label="The snake in the desert, in the light of the hour you pick"></canvas></div>
       <div class="arc"><input type="range" min="0" max="1000" value="180" step="1" aria-label="Time of day" aria-valuetext="Morning"></div></div>
   </section>
-  <section class="wrap" id="kit">
-    <h2>What you’ll learn</h2>
-    <ol class="parts4">
-      <li><div class="pane script" aria-hidden="true"><div class="lines"></div></div><h3>Write the story</h3></li>
-      <li><div class="pane fan"><img src="stills/snake-00.9.jpg" loading="lazy" alt=""><img src="stills/snake-04.9.jpg" loading="lazy" alt=""><img src="stills/snake-11.3.jpg" loading="lazy" alt=""></div><h3>Plan every shot</h3></li>
-      <li><div class="pane ink"><img src="stills/step-1.jpg" loading="lazy" alt=""><img src="stills/step-5.jpg" loading="lazy" alt=""></div><h3>Paint the world</h3></li>
-      <li><div class="pane"><canvas class="voice" aria-hidden="true"></canvas></div><h3>Give it a voice</h3></li>
-    </ol>
+  <section class="wrap" id="know">
+    <h2>Good to know</h2>
+    <dl class="know">
+      <div><dt>What is it?</dt><dd>A skill for Claude Code: a folder that teaches Claude how to make these videos. There is no new app to learn. You talk to Claude.</dd></div>
+      <div><dt>What do I need?</dt><dd>A Mac, a paid Claude plan with Claude Code, and Google Chrome. No extension is needed.</dd></div>
+      <div><dt>Do I need to code?</dt><dd>No. You paste one message to set it up. After that, you say what you want to see.</dd></div>
+      <div><dt>How long does a video take?</dt><dd>Getting the picture right is a conversation. Drawing the finished video then takes your Mac some minutes. It uses your Claude plan like any other work.</dd></div>
+      <div><dt>Can I use the videos for work?</dt><dd>Yes. The videos you make are yours, for paid work too.</dd></div>
+      <div><dt>Does it have a voice?</dt><dd>Record your own, or make one with ElevenLabs, which is what we use and recommend. Claude fits the picture to it. ElevenLabs is a separate service, and the voice in our films is not included.</dd></div>
+      <div><dt>What does it cost?</dt><dd>$29, once. Nothing renews, and there is nothing more to buy from us.</dd></div>
+    </dl>
   </section>
   <section class="wrap last">
-    <h2 class="count">Join the first 1,000</h2><form class="join" novalidate><div class="pill"><input type="email" aria-label="Your email" autocomplete="email" inputmode="email" placeholder="Your email" aria-describedby="err-2"><button class="pour">Get early access</button></div><p class="err" id="err-2" role="alert"></p><label class="trap" aria-hidden="true">Leave this empty<input type="text" name="tk_hp_9" tabindex="-1" autocomplete="off"></label></form>
+    <h2 class="count">Not generated. Painted in code.</h2><div class="join buy"><div class="pill"><button type="button" class="pour" data-buy="painted"><span>Get the Painted Kit</span><b></b></button></div><p class="needs">For Mac. Needs a paid Claude plan.</p><p class="err" role="alert"></p></div>
   </section>
 </main>
-<footer class="wrap"><span>Painted Why</span><nav><a href="https://gettracka.com/privacy.html#website">Privacy</a></nav></footer>
-<div class="stick" id="stick"><a class="pour" href="#top">Get early access</a></div>
-<script src="inline.js?v=418cb06d"></script>
-<script src="films.js?v=418cb06d"></script>
-<script src="steps.js?v=418cb06d"></script>
-<script src="timeline.js?v=418cb06d"></script>
-<script src="panes.js?v=418cb06d"></script>
-<script src="under.js?v=418cb06d"></script>
-<script src="wait.js?v=418cb06d"></script>
-<script src="sun.js?v=418cb06d"></script>
-<script src="extras.js?v=418cb06d"></script>
+<footer class="wrap"><span>Painted Why</span><nav><a href="kit/">My files</a><a href="terms.html">Terms</a><a href="https://gettracka.com/privacy.html#website">Privacy</a></nav></footer>
+<div class="stick" id="stick"><button type="button" class="pour" data-buy="painted"><span>Get the Painted Kit</span><b></b></button></div>
+<script src="inline.js?v=568dc04e"></script>
+<script src="films.js?v=ae4bd223"></script>
+<script src="steps.js?v=0f643f92"></script>
+<script src="timeline.js?v=8b052a10"></script>
+<script src="panes.js?v=2b37c833"></script>
+<script src="under.js?v=7088479c"></script>
+<script src="wait.js?v=12ca7ba5"></script>
+<script src="sun.js?v=8fdbe5c2"></script>
+<script src="extras.js?v=85b591c0"></script>
+<script src="buy.js?v=df6e7be1"></script>
 </body>
 </html>

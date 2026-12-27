@@ -341,3 +341,8 @@ html .hero h1{font-size:min(50px,(100vw - 37px)/7.6)}:is(.hero,.play) .tapme{top
 .sums{grid-template-columns:1fr;gap:40px}.sums dt{font-size:84px}.sums dd,#ai p{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.lines,.lines p,.tell p,.tell p.on{transition:none}}
 @media(max-width:345px){html .pill .pour{padding-inline:13px;font-size:13.5px}html .pill input{padding-inline:15px 2px;font-size:16px}}
+/* The sales page only (painted/sale-*.html, scripts/painted.mjs --sale). */
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.three li p{margin:8px 8px 0;font-size:16px;line-height:1.42;color:var(--mute);text-wrap:pretty}
+.say1{display:grid;place-items:center}.say1 p{margin:0!important;padding:0 11%;font-size:clamp(20px,2.1vw,27px)!important;line-height:1.28!important;letter-spacing:-.02em;font-weight:500;color:var(--ink)!important;text-align:center;text-wrap:balance}
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(32px,6vw,92px)}.know dt{font-size:20px;font-weight:600;letter-spacing:-.02em}.know dd{margin:7px 0 0;font-size:17px;line-height:1.46;color:var(--mute);text-wrap:pretty}
+@media(max-width:940px){.three,.know{grid-template-columns:minmax(0,1fr)}}@media(max-width:940px){.three .say1{aspect-ratio:auto;min-height:150px}.three .pane:not(.say1){aspect-ratio:4/3}}@media(max-width:600px){.know{gap:26px}.know dt{font-size:18px}.know dd{font-size:16px}}

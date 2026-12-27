@@ -1,5 +1,6 @@
 // The two boxes that follow the film above: its words, lit as they are said, and its voice.
 window.PANES = (film, now) => {
+  if (!document.querySelector('.lines')) return; // the sales page has other boxes
   const lines = document.querySelector('.lines'), cv = document.querySelector('.voice'), ctx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let F, at = -1, own = 0, was = 0, raf = 0, seen = new Set(), w = 0, h = 0, dpr = 1, last = -1;
   const show = () => { F = now(); at = -1; own = 0; last = -1; lines.replaceChildren(...F.words.map(([, , s]) => { const p = document.createElement('p'); p.textContent = s; return p; })); paint(still ? F.words[0][0] : 0); };
