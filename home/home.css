@@ -203,3 +203,29 @@ main{display:block}
 /* On a desk: under the page itself, not under its cover. */
 @media (min-width:1000px){.turns{--w:min(38vw,57vh,600px);grid-area:1/2/5/3;align-self:center;justify-self:center;translate:calc(var(--w)*.0896) calc(var(--w)*.767 + 28px)}}
 @media (prefers-reduced-motion:reduce){.turns b{transition:none}}
+
+/* ---- TikTok's hold sheet (escape.js): pale, words flat, a creator's code large, the button to be held in the pink. The
+   creator pages had it alone until 12-27, and the front page still showed the old black and rainbow one. */
+body.k .tt-hold{background:rgba(29,36,34,.42);font-family:Geist,"Helvetica Neue",Arial,sans-serif}
+body.k .tt-hold .tt-panel{background:var(--bg);color:var(--ink);border-top:0;padding-top:34px}
+body.k .tt-hold .tt-x{background:var(--raised);color:var(--ink);box-shadow:5px 6px 13px var(--s-up-s),-5px -5px 11px var(--hi)}
+body.k .tt-hold .tt-x svg{stroke-width:1.9}
+body.k .tt-code{padding:0;border:0;border-radius:0;background:none}
+body.k .tt-code-sm{margin-top:22px}
+/* A page with no code: the sheet's own name for the app, in ink, its picture with no glow. */
+body.k .tt-panel h2{font-weight:500;letter-spacing:-.03em}
+body.k .tt-panel h2 span{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+body.k .tt-icon{border:0;box-shadow:none}
+body.k .tt-code small{font-size:16px;font-weight:400;letter-spacing:0;padding:0;text-transform:none;color:var(--mute)}
+body.k .tt-code b{margin:2px 0 4px;font-weight:600;letter-spacing:-.02em;padding:0;color:var(--ink);font-size:min(56px,calc((100vw - 56px) / var(--n,7) / .72))}
+body.k .tt-code span{font-size:16px;font-weight:400;color:var(--mute)}
+body.k .tt-hold .tt-go{min-height:64px;border:6px solid transparent;background:var(--pour) padding-box,var(--tray) border-box;color:var(--on-pour);font-size:17px;font-weight:600;
+  box-shadow:5px 6px 13px var(--s-up-s),-5px -5px 11px var(--hi),inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
+body.k .tt-hold .tt-go svg{stroke-width:1.9}
+/* Held, iOS lifts a square cut of it, rim and all: without its shadow, or the shadow's cut ends show in the corners. */
+body.k .tt-hold .tt-go img{inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);max-width:none}
+body.k .tt-hold .tt-go.tt-holding{box-shadow:inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
+/* The old way out (a page opened in Safari with ?app=): the same screen, pale. */
+body.k .tt-sheet{background:var(--bg);color:var(--ink);font-family:Geist,"Helvetica Neue",Arial,sans-serif}
+body.k .tt-sheet .tt-get{background:var(--pour);color:var(--on-pour);font:600 17px Geist,"Helvetica Neue",Arial,sans-serif;box-shadow:inset 5px 6px 13px var(--pour-lo),inset -5px -6px 13px var(--pour-hi)}
+body.k .tt-sheet .tt-close{border:0;background:var(--raised);color:var(--ink);font:500 16px Geist,"Helvetica Neue",Arial,sans-serif;box-shadow:5px 6px 13px var(--s-up-s),-5px -5px 11px var(--hi)}
