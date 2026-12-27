@@ -14,21 +14,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../site.css?v=5c3f46e0">
-<link rel="stylesheet" href="../shop.css?v=5032c9a3">
+<link rel="stylesheet" href="../shop.css?v=ec9c9787">
 </head>
 <body data-at="kit">
 <header class="wrap"><a class="mark" href="../"><img src="../logo.svg" width="27" height="38" alt=""><span>Painted Why</span></a></header>
-<main class="wrap shopkit" id="shop" data-product="painted" data-name="The Painted Kit" data-edit="../../edits/kit/">
+<main class="wrap shopkit" id="shop" data-product="painted" data-name="The Painted Kit" data-share="AirDrop to my Mac" data-on="your Mac" data-edit="../../edits/kit/">
   <div id="v-files">
-    <h1 tabindex="-1">Your files</h1>
+    <h1 tabindex="-1" id="files-h">Your files</h1>
     <p class="sub" id="sent"></p>
     <div id="there" hidden>
-      <p class="sub">The Painted Kit runs on a Mac. Open this page there.</p>
-      <div class="join buy" id="mail"><div class="pill"><button type="button" class="pour" aria-disabled="true"><span>Email me the link</span></button></div><p class="err" role="alert"></p></div>
+      <p class="sub">The Painted Kit runs on a Mac.</p>
+      <p class="sub" id="where"></p>
+      <p class="or" id="or" hidden>or</p>
       <button type="button" class="nub" id="carry" hidden></button>
-      <p class="sub" id="junk">No email? Look in spam and move it to your inbox. Its button works after that.</p>
+      <div id="mail"><button type="button" class="text" aria-disabled="true">Send the email again</button><p class="err" role="alert"></p></div>
+      <p class="sub" id="junk" hidden>Not there? Look in spam and move it to your inbox.</p>
     </div>
-    <ul class="files" id="list" aria-busy="true"><li class="nub file empty"></li></ul>
+    <div id="here">
+      <h2 class="nth"><i>1</i>Download the kit</h2>
+      <ul class="files" id="list" aria-busy="true"><li class="nub file empty"></li></ul>
+      <p class="sub">Leave it in Downloads. You don't have to open it.</p>
+      <h2 class="nth"><i>2</i>Set it up</h2>
+      <ul class="files"><li><a class="nub file" id="guide" href="../guide/" target="_blank" rel="noopener"><span><strong>Open the guide</strong><small>Step by step, with pictures</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li></ul>
+    </div>
   </div>
   <div id="v-wait" hidden>
     <h1 tabindex="-1">Almost there</h1>
@@ -52,6 +60,6 @@
   <p class="sr" id="live" role="status"></p>
 </main>
 <footer class="wrap two"><a href="../">The Painted Kit</a><nav><a href="../terms.html">Terms</a><a href="https://gettracka.com/privacy.html#website">Privacy</a></nav></footer>
-<script src="../kit.js?v=e05515cf"></script>
+<script src="../kit.js?v=e292a63b"></script>
 </body>
 </html>

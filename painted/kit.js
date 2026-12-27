@@ -49,7 +49,7 @@
     if (r.ok && Array.isArray(r.data.files)) {
       const theirs = r.data.product; if (theirs && theirs !== product && main.dataset[theirs]) { location.replace(main.dataset[theirs] + '#k=' + mine); return false; } // the other site's link: over to its page
       stamp = Date.now(); email = r.data.email || ''; kept.set(mine); draw(r.data.files);
-      if (there) { $('#mail button')?.removeAttribute('aria-disabled'); if (wanted) mail(); } else $('#sent').textContent = email ? `The link to this page was sent to ${email}.` : '';
+      if (there) { $('#where').textContent = `We sent an email to ${email || 'the address you paid with'}. Open it on ${main.dataset.on}.`; $('#mail button')?.removeAttribute('aria-disabled'); if (wanted) mail(); } else $('#sent').textContent = email ? `The link to this page was sent to ${email}.` : '';
       if (!quiet) { go('files'); say('Your files are ready.'); } return true;
     }
     if (r.status === 403) { stamp = 0; if (kept.get() === mine) kept.set(''); $('#find-h').textContent = "This link doesn't work"; $('#find-p').textContent = 'Send a new one to the email you paid with. A refunded order has none.'; go('find'); return false; }
@@ -71,21 +71,21 @@
     e.preventDefault(); const i = [...list.children].indexOf(a.parentNode); await renew(); if (view === 'files') location.assign(files[i]?.url || a.href);
   });
 
-  // On a phone, for a kit that needs a computer: the link goes to their email, to be opened there.
-  if (there) { $('#there').hidden = false; $('#sent').hidden = true; }
+  // On a phone, for a kit that needs a computer. The email went out by itself when they paid: the page says so, and sends it again only if asked.
+  if (there) { $('#there').hidden = false; $('#sent').hidden = $('#here').hidden = true; $('#files-h').textContent = `Open this on ${main.dataset.on}`; } // and no download there: it is no use on a phone
   let mailing = false, wanted = false;
   async function mail() {
     const b = $('#mail button'), err = $('#mail .err'); if (mailing || !b) return; b.classList.add('on'); b.setAttribute('aria-busy', 'true'); err.textContent = '';
     if (!email) return wanted = true; // pressed before the files came: it goes as soon as the address is known
     mailing = true; wanted = false; const r = await post('/find', { email, product }); mailing = false; b.classList.remove('on'); b.removeAttribute('aria-busy');
     if (!r.ok) return err.textContent = told(r.data.error) || "That didn't send. Try again.";
-    const done = el('p', 'join joined'); done.setAttribute('role', 'status'); done.append(pic(TICK), `Sent to ${email}`); $('#mail').replaceWith(done);
+    const done = el('p', 'join joined'); done.setAttribute('role', 'status'); done.append(pic(TICK), `Sent to ${email}`); $('#mail').replaceWith(done); $('#junk').hidden = false;
   }
   if ($('#mail')) $('#mail button').onclick = mail;
   // And without any email: the phone's own share sheet (AirDrop, Messages), or the link to paste.
   const carry = $('#carry');
   if (there && carry) {
-    const shares = typeof navigator.share === 'function', idle = shares ? 'Send the link to my Mac' : 'Copy my link'; carry.textContent = idle; carry.hidden = false;
+    const shares = typeof navigator.share === 'function', idle = shares ? main.dataset.share : 'Copy my link'; carry.textContent = idle; carry.hidden = $('#or').hidden = false;
     carry.onclick = async () => {
       const url = location.href.split('#')[0] + '#k=' + token; if (!token) return;
       if (shares) try { return await navigator.share({ title: name, url }); } catch (e) { if (e.name === 'AbortError') return; }

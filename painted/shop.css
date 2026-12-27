@@ -34,6 +34,10 @@
 .nub.file{display:flex;justify-content:space-between;gap:14px;min-height:80px;margin:0;padding:14px 22px 14px 24px;border-radius:28px;text-align:left;font-weight:400}
 .file span{flex:1}.file strong{display:block;font-size:19px;line-height:1.25;letter-spacing:-.01em}.file small{margin-top:3px}
 .file em{font-style:normal;font-size:15px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.file svg{flex:none;width:24px}
+#where{color:var(--ink);font-size:20px;line-height:1.4;margin-top:26px}#mail .text{margin-top:18px}#mail .err{text-align:center}
+/* On a phone: two ways to the Mac, with "or" between them. On a computer: two numbered steps. */
+.or{margin:16px 0 0;color:var(--mute)}.or+.nub{margin-top:14px!important}
+.nth{display:flex;align-items:center;gap:12px;margin:38px 0 0;font-size:21px;font-weight:600;letter-spacing:-.01em;text-align:left}.nth i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;font-style:normal}.nth+.files{margin-top:14px}.files+.sub{text-align:left;text-wrap:wrap;font-size:16px}
 /* Before the files come: the slots they will sit in. Sunk, so nothing looks pressable yet. */
 .nub.file.empty{background:var(--sunk);box-shadow:var(--in-s);opacity:.7}
 .text{margin-top:22px;padding:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
