@@ -143,6 +143,12 @@
       '.tt-row{position:relative;width:100%;max-width:420px;margin-top:24px}' +
       '.tt-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:999px;background:#fff;color:#08080A;font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none;-webkit-touch-callout:default;-webkit-user-select:none;user-select:none}' +
       '.tt-go svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+      // 12-27: the button fills while it is held, full as iOS's menu starts to open (0.7 s on his phone): iOS decides how
+      // long a hold is and no page can shorten it, so this shows that it is working. Let go early, it runs back.
+      '.tt-go{position:relative;overflow:hidden}.tt-go>*{position:relative}' +
+      '.tt-go::before{content:"";position:absolute;inset:0;background:var(--tt-fill,rgba(8,8,10,.16));transform:translateX(-100%);transition:transform .2s ease-out}' +
+      '.tt-light .tt-go::before{background:var(--tt-fill,rgba(255,255,255,.26))}' +
+      '.tt-go.tt-holding::before{transform:none;transition:transform .7s linear}' +
       '.tt-shake{animation:tt-shake .4s ease}' +
       '@keyframes tt-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}' +
       '.tt-light{background:rgba(0,0,0,.4)}' +
@@ -152,7 +158,7 @@
       '.tt-light .tt-panel h2 span{background-image:linear-gradient(105deg,#b44fd0,#7a63f5,#2a86e8,#1fb5c9,#00b3a5)}' +
       '.tt-light .tt-go{background:#08080A;color:#fff}' +
       '@media(max-height:600px){.tt-panel{padding-top:22px}.tt-row{margin-top:20px}.tt-icon{width:48px;height:48px;border-radius:11px}.tt-panel h2{font-size:22px;margin-top:10px}}' +
-      '@media(prefers-reduced-motion:reduce){.tt-bar svg,.tt-shake{animation:none}.tt-sheet,.tt-hold,.tt-panel{transition:none}}';
+      '@media(prefers-reduced-motion:reduce){.tt-go::before{display:none}.tt-bar svg,.tt-shake{animation:none}.tt-sheet,.tt-hold,.tt-panel{transition:none}}';
     document.head.appendChild(s);
   }
 
@@ -228,10 +234,12 @@
     // TikTok's browser takes the long-press before either path fires. pressedAt marks any touch
     // on the button and is never cleared, so the leave below can tell a press from a close.
     function pressed() { pressedAt = Date.now(); }
+    function rest() { label.textContent = HOLD; go.classList.remove('tt-holding'); }
     go.addEventListener('pointerdown', pressed, { passive: true });
     go.addEventListener('touchstart', function () {
       pressed();
       label.textContent = HOLDING;
+      go.classList.add('tt-holding');
       pressAt = Date.now();
       clearTimeout(holdTimer);
       holdTimer = setTimeout(markHold, 400);
@@ -240,9 +248,9 @@
       clearTimeout(holdTimer);
       if (pressAt && Date.now() - pressAt >= 250) markHold();
       pressAt = 0;
-      label.textContent = HOLD;
+      rest();
     });
-    go.addEventListener('touchend', function () { clearTimeout(holdTimer); pressAt = 0; label.textContent = HOLD; });
+    go.addEventListener('touchend', function () { clearTimeout(holdTimer); pressAt = 0; rest(); });
     sheet.addEventListener('click', function (e) {
       if (e.target === sheet || e.target.closest('.tt-x')) hide();
     });
