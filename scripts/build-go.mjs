@@ -4,6 +4,10 @@
 //   node scripts/build-go.mjs            writes go/<slug>/index.html for every row of scripts/go/creators.json
 //   node scripts/build-go.mjs pink logan only those
 //   node scripts/build-go.mjs --check    writes nothing; fails if a page on disk is not what the list makes
+//   node scripts/build-go.mjs --row '{"slug":"ash","code":"ASH","name":"ash","handle":"ash.cards","platform":"tiktok"}'
+//                                        prints that one page and writes nothing (the app repo's add-creator --dry-run)
+//
+// A new creator: scripts/creators/add-creator.mjs in the app repo adds the row here, the code in the database and the page.
 //
 // A page is the front page cut down, with the creator in a bar at its foot. The first screen, the
 // reviews, the shelves and the features are lifted out of index.html as they stand, so a change to the
@@ -93,6 +97,7 @@ function page(c) {
 }
 
 const args = process.argv.slice(2);
+if (args[0] === '--row') { process.stdout.write(page(JSON.parse(args[1]))); process.exit(0); }
 const check = args.includes('--check');
 const only = args.filter((a) => !a.startsWith('--'));
 const rows = only.length ? only.map((s) => creators.find((c) => c.slug === s) || fail(`No creator "${s}" in scripts/go/creators.json.`)) : creators;
