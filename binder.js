@@ -440,7 +440,7 @@
     }
     // One page as a sheet (BinderSheet): its bound margin into the fold, its pockets, the shade by the hinge and the light over it.
     function sheet(i, live) {
-      return '<i class="k-st"></i><div class="k-pg">' + pocketsHTML(i, live) + '<i class="k-hs"></i><i class="k-gl"></i>' + (live ? '' : '<i class="k-sn"></i>') + '</div>';
+      return '<div class="k-pg">' + pocketsHTML(i, live) + '<i class="k-hs"></i><i class="k-gl"></i>' + (live ? '' : '<i class="k-sn"></i>') + '</div>';
     }
     // The page you're on, lying on the right.
     function livePage(i) { return nodeOf('<div class="bp-page k-fr">' + sheet(i, true) + '</div>'); }
@@ -448,7 +448,7 @@
     // left (SheetBack). t: 0 flat on the right .. 1 lying on the left.
     function leafOf(i, t) {
       var leaf = nodeOf('<div class="bp-pl k-l" aria-hidden="true"><div class="k-fr">' + sheet(i, false) + '</div>' +
-        '<div class="k-bk"><i class="k-st"></i><div class="k-pg">' + pocketsHTML(i, false) + '</div></div></div>');
+        '<div class="k-bk"><div class="k-pg">' + pocketsHTML(i, false) + '</div></div></div>');
       poseLeaf(leaf, t);
       return leaf;
     }

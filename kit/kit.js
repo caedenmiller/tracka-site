@@ -156,7 +156,7 @@
       d.pages = pages.map(function (p) { return p.outerHTML; }).join(''); this.names = pages.map(function (p) { return p.dataset.name || ''; }); this.faces = faces;
       this.innerHTML = '<div class="k-o" aria-hidden="true"><i class="k-os"></i><i class="k-of"></i><i class="k-oh"></i><i class="k-sh k-2"></i><i class="k-sh"></i>' +
         faces.map(function () {
-          return '<div class="k-l"><div class="k-fr"><i class="k-st"></i><div class="k-pg"><i class="k-hs"></i><i class="k-gl"></i><i class="k-sn"></i></div></div><div class="k-bk"><i class="k-st"></i><div class="k-pg"></div></div></div>';
+          return '<div class="k-l"><div class="k-fr"><div class="k-pg"><i class="k-hs"></i><i class="k-gl"></i><i class="k-sn"></i></div></div><div class="k-bk"><div class="k-pg"></div></div></div>';
         }).join('') +
         '<i class="k-ct"></i><i class="k-ct"></i><div class="k-l"><div class="k-fr">' + coverHTML(d, wide) + '</div><div class="k-bk"><i class="k-in"></i><i class="k-ib"></i><i class="k-if"></i><i class="k-il"></i><i class="k-is"></i></div></div></div>';
       var o = this.o = this.firstElementChild, leaves = [].slice.call(o.querySelectorAll('.k-l'));

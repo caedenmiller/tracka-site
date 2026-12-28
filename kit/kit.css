@@ -232,21 +232,20 @@ k-binder[scrub],k-binder[still]{cursor:auto;touch-action:auto}
 .k-os{inset:0;border-radius:calc(var(--w)*.012) var(--rr) var(--rr) calc(var(--w)*.012);background:var(--edge);box-shadow:var(--drop),var(--near)}
 .k-of{left:0;top:0;right:var(--t);bottom:var(--t);border-radius:calc(var(--w)*.012) calc(var(--rr) - var(--t)) calc(var(--rr) - var(--t)) 0;background:linear-gradient(to bottom right,rgba(255,255,255,var(--sheen-on)),rgba(255,255,255,0) 50%,rgba(29,36,34,.1)),var(--cover);box-shadow:inset 0 0 0 1px var(--rimmed,#0000)}
 .k-oh{left:0;top:0;bottom:0;width:3.2%;background:var(--fold)}
-.k-sh{left:var(--f);top:var(--f);width:var(--pw);height:var(--pgh);background:var(--sh1);border:1px solid;border-color:var(--edge-hi) var(--edge-lo) var(--edge-lo) var(--edge-hi);border-radius:calc(var(--w)*.02) calc(var(--w)*.0445) calc(var(--w)*.0535) calc(var(--w)*.02);transform:translate(.475%,.35%)}
-.k-sh.k-2{background:var(--sh2);border-radius:calc(var(--w)*.02) calc(var(--w)*.04) calc(var(--w)*.058) calc(var(--w)*.02);transform:translate(.95%,.7%);box-shadow:calc(var(--w)*.009) calc(var(--w)*.014) calc(var(--w)*.022) var(--block)}
-.k-st{left:0;top:var(--f);width:calc(var(--w)*.075);height:var(--pgh);border:0 solid;border-width:1px 0;border-color:var(--edge-hi) #0000 var(--edge-lo);background:linear-gradient(90deg,var(--gutter),var(--hinge) 34.7%,var(--hinge-mid)),var(--page)}
+/* Every sheet stops short of the fold, the board showing round it on all four sides, and is as round there as the page on top (the app, 12-26). */
+.k-sh{left:var(--f);top:var(--f);width:var(--pw);height:var(--pgh);background:var(--sh1);border:1px solid;border-color:var(--edge-hi) var(--edge-lo) var(--edge-lo) var(--edge-hi);border-radius:var(--rp) calc(var(--w)*.0445) calc(var(--w)*.0535) var(--rp);transform:translate(.475%,.35%)}
+.k-sh.k-2{background:var(--sh2);border-radius:var(--rp) calc(var(--w)*.04) calc(var(--w)*.058) var(--rp);transform:translate(.95%,.7%);box-shadow:calc(var(--w)*.009) calc(var(--w)*.014) calc(var(--w)*.022) var(--block)}
 .k-pg{left:var(--f);top:var(--f);width:var(--pw);height:var(--pgh);overflow:hidden;border-radius:var(--rp);background:var(--page)}
 .k-pg>.k-hs{left:0;top:0;bottom:0;width:9.494%;background:linear-gradient(90deg,var(--hinge),var(--hinge-0))}
-.k-pg>.k-gl{inset:0;background:var(--gloss);border:1px solid;border-color:var(--edge-hi) var(--edge-lo) var(--edge-lo) #0000;border-radius:0 var(--rp) var(--rp) 0}
+.k-pg>.k-gl{inset:0;background:var(--gloss);border:1px solid;border-color:var(--edge-hi) var(--edge-lo) var(--edge-lo) var(--edge-hi);border-radius:var(--rp)}
 .k-pg>.k-sn{left:0;top:-10%;width:31.646%;height:120%;background:var(--sheen);transform:translateX(420%) skewX(-12deg)}
-.k-bk .k-st{left:auto;right:0;border:0;background:linear-gradient(var(--back-end),var(--back-end)),var(--page)}
 .k-bk .k-pg::after{content:"";position:absolute;inset:0;background:var(--back)}
 .k-in{left:0;top:calc(var(--h) - var(--t));width:100%;height:calc(var(--w)*.07 + var(--t));background:radial-gradient(100% 100% at 100% 0,var(--ground),var(--ground-0)) 3.09% 0/6% 100% no-repeat,linear-gradient(var(--ground),var(--ground-0)) 100% 0/91% 100% no-repeat}
 .k-ib{inset:0;background:var(--edge);border-radius:var(--rr) calc(var(--w)*.012) calc(var(--w)*.012) var(--rr)}
 .k-if{left:calc(var(--t)*2.5);top:0;right:0;bottom:var(--t);background:var(--cover);border-radius:calc(var(--rr) - var(--t)*2.5) calc(var(--w)*.012) 0 calc(var(--rr) - var(--t)*2.5)}
 .k-il{left:6.5%;top:var(--f);right:6.5%;height:var(--pgh);border:1px solid var(--in-line);border-radius:1.15% 5.75% 5.75% 1.15%/3.8% 1.6% 1.6% 3.8%;background:linear-gradient(rgba(29,36,34,.1),rgba(29,36,34,0) 3.5%,rgba(29,36,34,0) 96.5%,rgba(29,36,34,.1)),var(--inside)}
 .k-is{inset:0;background:var(--leaf-shade);border-radius:var(--rr) calc(var(--w)*.012) calc(var(--w)*.012) var(--rr)}
-.k-ct{left:0;top:var(--f);width:calc(var(--w)*.974);height:var(--pgh);background:var(--cast);border-radius:0 var(--rp) var(--rp) 0;transform-origin:0 50%;pointer-events:none;opacity:0}
+.k-ct{left:var(--f);top:var(--f);width:var(--pw);height:var(--pgh);background:var(--cast);border-radius:var(--rp);transform-origin:0 50%;pointer-events:none;opacity:0}
 /* A pocket: a well in the page. */
 .k-pk{width:var(--p);height:var(--ph);overflow:hidden;border-radius:calc(var(--p)*.055);background:var(--sleeve);box-shadow:inset 0 1px var(--well-t),inset 1px 0 var(--well-l),inset 0 -1px var(--well-b),inset -1px 0 var(--well-r)}
 .k-pk>.k-sc{inset:-.5px}
