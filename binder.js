@@ -392,32 +392,37 @@
     // Page i's nine sleeves, and over them the cells of its linked pictures. live: the page you're on (a card
     // is a button); otherwise a drawing of it on a turning leaf, nothing to tap or read.
     function pocketsHTML(i, live) {
-      var pockets = pages[i].pockets, pieces = piecesOf(i), p = w * POCKET, html = '', cells = '', n;
+      var pockets = pages[i].pockets, pieces = piecesOf(i), p = w * POCKET, html = '', cells = '', under = '', n;
       var holds = function (k) { return !!pocketOf(pockets[k]); };
+      // A card in the middle of one linked picture lies on it: the picture goes on behind (page-art-geometry.ts pieceBehind, coveredArt).
+      var mid = holds(4) ? pieceAt(pieces, 4) : null;
+      if (mid && ![[1, 7], [3, 2], [5, 3], [7, 10]].every(function (q) { return !holds(q[0]) && mid.slots.indexOf(q[0]) >= 0 && mid.links.indexOf(q[1]) >= 0; })) mid = null;
+      var over = function (k) { return holds(k) && !(mid && k === 4); };
       var art = [];
-      for (n = 0; n < 9; n++) if (!holds(n) && pieceAt(pieces, n)) art.push(n);
+      for (n = 0; n < 9; n++) if (!over(n) && pieceAt(pieces, n)) art.push(n);
       var line = Math.max(1 / DPR, snap(p * 0.008)), round = (p * 0.055).toFixed(2) + 'px';
       for (n = 0; n < 9; n++) {
         var card = pocketOf(pockets[n]), a = pieceAt(pieces, n), col = n % 3, row = Math.floor(n / 3);
         var pos = 'left:' + pct(PAD + col * STEP) + ';top:' + pct(PAD + row * STEPY);
-        var linked = a && !card && a.links.some(function (s) { return seamPockets(s).indexOf(n) >= 0; });
+        var linked = a && !over(n) && a.links.some(function (s) { return seamPockets(s).indexOf(n) >= 0; });
         var frame = a && pocketArtFrame(a.crop, n, p, a.align);
-        var inside = (a && !linked ? '<i class="bp-art">' + laid(a, frame, 0, 0) + '</i>' : '') +
+        var inside = (a && (!linked || card) ? '<i class="bp-art">' + laid(a, frame, 0, 0) + '</i>' : '') +
           (card && card.image ? '<img src="' + esc(card.image) + '" alt="" decoding="async" draggable="false"' + (card.missing ? ' class="k-miss"' : '') + '><i></i>' : '');
         html += card && live ? '<button type="button" class="k-pk" data-i="' + n + '" style="' + pos + '" aria-label="' + esc(card.name) + (card.missing ? ', missing' : '') + '">' + inside + '</button>'
           : '<div class="k-pk" style="' + pos + '">' + inside + '</div>';
         if (!linked) continue;
-        var links = a.links.filter(function (s) { var two = seamPockets(s); return a.slots.indexOf(two[0]) >= 0 && a.slots.indexOf(two[1]) >= 0 && !holds(two[0]) && !holds(two[1]); });
+        var links = a.links.filter(function (s) { var two = seamPockets(s); return a.slots.indexOf(two[0]) >= 0 && a.slots.indexOf(two[1]) >= 0 && !over(two[0]) && !over(two[1]); });
         // Its four sides on whole pixels of the screen, counted from the binder's own corner.
         var c = linkCell(n, links, art, line / p), x = (FRAME + PAD + col * STEP) * w, y = (FRAME + PAD + row * STEPY) * w;
         var l = snap(x + c.x * p), t = snap(y + c.y * p), r = snap(x + (c.x + c.w) * p), bt = snap(y + (c.y + c.h) * p), on = c.on;
         var corners = [on.top || on.left, on.top || on.right, on.bottom || on.right, on.bottom || on.left].map(function (q) { return q ? '0' : round; }).join(' ');
-        cells += '<i class="bp-cell k-lk" style="--ln:' + (line + 0.02).toFixed(3) + 'px;left:' + px(l - FRAME * w) + ';top:' + px(t - FRAME * w) + ';width:' + px(r - l) + ';height:' + px(bt - t) + ';border-radius:' + corners + '">' +
+        var cell = '<i class="bp-cell k-lk" style="--ln:' + (line + 0.02).toFixed(3) + 'px;left:' + px(l - FRAME * w) + ';top:' + px(t - FRAME * w) + ';width:' + px(r - l) + ';height:' + px(bt - t) + ';border-radius:' + corners + '">' +
           laid(a, frame, l - x, t - y) +
           // Between two linked pockets only the later one draws the dark line; the light one inside it is on all four sides.
           '<b style="border-width:var(--ln) ' + (on.right ? '0' : 'var(--ln)') + ' ' + (on.bottom ? '0' : 'var(--ln)') + ' var(--ln)"></b><b></b></i>';
+        if (card) under = cell; else cells += cell;
       }
-      return html + cells;
+      return under + html + cells;
     }
     // A picture not in yet leaves its pockets empty, lines and all; one that won't load is gone for good.
     function nodeOf(html) {
