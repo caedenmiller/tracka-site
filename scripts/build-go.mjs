@@ -18,7 +18,7 @@
 // App Store campaign; left out, it is c-<CODE>), name, handle, platform (tiktok, instagram, app),
 // picture (an address on this site, or none), quote (true when their review is on the front page: it
 // then comes first in the row), cover (the kit colour behind their initial when there is no picture).
-// go/livetest, go/reddit, go/tiktok and go/tt-test are not in the list and are never written.
+// go/livetest, go/reddit, go/slides, go/tiktok and go/tt-test are not in the list and are never written.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +31,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const home = read('index.html');
 const frame = read('scripts/go/page.html');
 const creators = JSON.parse(read('scripts/go/creators.json'));
-const KEEP = ['livetest', 'reddit', 'tiktok', 'tt-test'];
+const KEEP = ['livetest', 'reddit', 'slides', 'tiktok', 'tt-test'];
 const COVERS = ['sky', 'mint', 'lavender', 'butter', 'pistachio', 'peach'];
 
 // One piece of the front page, whole. It must be there exactly once.
