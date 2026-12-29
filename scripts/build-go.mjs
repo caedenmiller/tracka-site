@@ -49,7 +49,7 @@ const parts = {
   shelves: section('shelves'),
   features: section('features'),
   mark: cut(/<svg viewBox="207 216 610 610"[\s\S]*?<\/svg>/, 'brand mark'),
-  'track.js': asset('track.js'), 'kit.css': asset('kit/kit.css'), 'home.css': asset('home/home.css'),
+  'track.js': asset('track.js'), 'kit.css': asset('kit/kit.css'), 'home.css': asset('home/front.css'),
   'home.js': asset('home/home.js'), 'kit.js': asset('kit/kit.js'), 'escape.js': asset('escape.js'), 'android.js': asset('android.js'),
 };
 const question = (q) => cut(new RegExp(`<details><summary>${q.replace('?', '\\?')}[\\s\\S]*?</details>`), `question "${q}"`);
