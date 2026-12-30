@@ -1,0 +1,30 @@
+/* The Michi page. On top of kit/kit.css and home/home.css: their type, colors and buttons, one reading column. */
+.mm{width:min(720px,100%);margin-inline:auto;padding:92px var(--pad) 0}
+.mm h1{margin:0;font-weight:500;font-size:clamp(38px,26px + 3.3vw,68px);line-height:1.02;letter-spacing:-.038em;text-wrap:balance}
+.mm h2{margin:clamp(44px,34px + 2.4vw,68px) 0 0;font-weight:500;font-size:clamp(25px,20px + 1.3vw,36px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.mm p{margin:14px 0 0;text-wrap:pretty}
+.mm .first{margin-top:20px;font-size:clamp(19px,17.4px + .42vw,23px);line-height:1.4;letter-spacing:-.01em}
+.mm a:not(.k-pour){color:inherit;text-decoration-color:var(--accent-deep);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.mm b{font-weight:600}
+.mm ul,.mm ol{margin:14px 0 0;padding-left:1.25em}
+.mm li{margin-top:8px;padding-left:.2em}
+.mm li::marker{color:var(--mute)}
+.mm figure{margin:28px 0 0}
+.pic img{display:block;width:100%;height:auto;border-radius:18px}
+/* four pages, drawn: pink is art, white is a card */
+.mm .pages-drawn{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px;margin:22px 0 0;padding:0;list-style:none}
+.mm .pages-drawn li{margin:0;padding:0;font-size:clamp(15px,14.4px + .16vw,17px);line-height:1.35}
+.pages-drawn b{display:block;margin-top:12px}
+.pg{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:6px;aspect-ratio:.76;padding:6px;border-radius:12px;background:var(--sunk)}
+.pg i{border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.pg .a{background:var(--accent);box-shadow:none}
+@media (min-width:700px){.mm .pages-drawn{grid-template-columns:repeat(4,1fr);gap:20px}}
+.sizes{width:100%;margin:20px 0 0;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.3}
+.sizes th,.sizes td{padding:11px 0 11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+.sizes :is(th,td):first-child{padding-left:0}
+.sizes :is(th,td):not(:first-child){white-space:nowrap}
+.sizes thead th{color:var(--mute);font-size:.86em}
+@media (max-width:480px){.sizes{font-size:15px}.sizes th,.sizes td{padding-left:10px}}
+.mm .get{margin-top:26px}
+.mm .small{margin-top:26px;color:var(--mute);font-size:clamp(14px,13.4px + .16vw,16px)}
+.mm+.foot,.foot{margin-top:clamp(60px,8vw,110px)}

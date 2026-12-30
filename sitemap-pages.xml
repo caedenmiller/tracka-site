@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The site's own pages. Written by hand: when a page's words change, change its date. The card
+     shows are in sitemap.xml, which scripts/build-shows.mjs rewrites every day. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://gettracka.com/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gettracka.com/michi-method/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gettracka.com/privacy</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://gettracka.com/terms</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+</urlset>
