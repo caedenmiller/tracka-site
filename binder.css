@@ -1,7 +1,6 @@
 /* Public binder pages (11-26), gettracka.com/b/, drawn by binder.js. The look is kit/kit.css (12-23, app 1.6.0);
    here is only what is this page's: where things stand, the leaves' hinge, a card held up.
-   The sheets escape.js and android.js open are set in Jakarta still. */
-@font-face{font-family:"Plus Jakarta Sans";font-weight:500 800;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin.woff2) format("woff2")}
+   The sheets escape.js and android.js open are dressed for it at the foot. */
 html{background:var(--bg)}
 body.k{min-height:100vh;touch-action:manipulation}
 /* What stands on the left of the open binder, and a page in the air, may run past the screen: cut across
@@ -9,21 +8,24 @@ body.k{min-height:100vh;touch-action:manipulation}
 #bp-root{overflow-x:hidden;overflow-x:clip}
 
 /* ---- where things stand. Phone: the mark, the words, their picture in one row; the binder; the pager; the button at the foot. */
-.bp-main{--foot:calc(82px + env(safe-area-inset-bottom));display:grid;grid-template:auto 1fr auto/44px minmax(0,1fr) 44px;align-items:center;column-gap:12px;min-height:100vh;min-height:100svh;max-width:760px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px var(--foot)}
+.bp-main{--foot:calc(82px + env(safe-area-inset-bottom));display:grid;grid-template:auto 1fr/44px minmax(0,1fr) 44px;align-items:center;column-gap:12px;min-height:100vh;min-height:100svh;max-width:760px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px var(--foot)}
 .bp-lock{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;font-size:20px;letter-spacing:-.03em}
 .bp-lock svg{display:block;width:26px;height:26px;margin-left:4px}
 .bp-lock span{display:none}
 .bp-title{min-width:0;text-align:center}
 .bp-name{margin:0;font-weight:500;font-size:25px;line-height:30px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* A long name on two lines, in the height of one (binder.js fitTitle). */
+.bp-two{margin:-2px 0 -11px}
+.bp-two .bp-name{white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance;line-height:1.1}
 .bp-line{display:flex;align-items:center;justify-content:center;margin:0;min-height:20px;font-size:15px;line-height:20px;letter-spacing:-.005em;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bp-line b{min-width:0;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
 .bp-line span{flex:none}
 .bp-av{display:grid;place-items:center;justify-self:end;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--sunk);color:var(--mute);font-weight:500;font-size:17px}
 .bp-av img{display:block;width:100%;height:100%;object-fit:cover}
-/* The binder and its pager: rows of the page on a phone, one thing on a desk. */
-.bp-book{display:contents}
-.bp-stage{position:relative;z-index:1;grid-column:1/-1;display:flex;justify-content:center;align-self:center;margin:20px -16px 0;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.bp-flip{grid-column:1/-1;justify-self:center;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:44px;margin:16px 0 12px;transition:opacity .25s ease-out}
+/* The binder and its pager: one thing, in the middle of the room it has. */
+.bp-book{grid-column:1/-1;align-self:center;display:flex;flex-direction:column;margin:20px -16px 0}
+.bp-stage{position:relative;z-index:1;display:flex;justify-content:center;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bp-flip{align-self:center;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:44px;margin:16px 0 12px;transition:opacity .25s ease-out}
 .bp-flip.bp-off{visibility:hidden;opacity:0;transition:none}
 .bp-flip .k-round{width:44px;height:44px;font-size:18px}
 .bp-flip .k-round:disabled{background:none;box-shadow:none}
@@ -39,37 +41,33 @@ body.k{min-height:100vh;touch-action:manipulation}
 .bp-code small{display:block;font-size:14px;line-height:18px;color:var(--mute)}
 .bp-code b{display:block;font-weight:600;font-size:21px;line-height:26px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-user-select:all;user-select:all}
 .bp-code+.bp-get>*{padding-inline:28px}
-/* A taller screen: the words on their own row, as in the app. (binder.js place() has the same number.) */
-@media (min-width:360px) and (min-height:740px){
-  .bp-main{grid-template-rows:auto auto 1fr auto}
-  .bp-lock{grid-column:1/3}.bp-lock span{display:inline}.bp-lock svg{margin-left:2px}
-  .bp-title{grid-area:2/1/3/-1;margin-top:8px}
-  .bp-av{grid-area:1/3;width:44px;height:44px}
-  .bp-name{font-size:30px;line-height:36px;letter-spacing:-.034em}
-  .bp-line{margin-top:3px;min-height:22px;font-size:16px;line-height:22px}
-  .bp-stage{margin-top:24px}
-}
-/* A desk: the words and the button at the left, the binder beside them. (binder.js desk() has the same number.) */
-@media (min-width:1000px){
-  .bp-main{grid-template:1fr auto auto auto 1fr/minmax(0,.8fr) minmax(0,1.2fr);column-gap:24px;position:relative;max-width:1440px;min-height:max(100vh,600px);padding:0 var(--pad)}
-  .bp-lock{position:absolute;grid-area:auto;left:var(--pad);top:22px;font-size:23px}.bp-lock span{display:inline}.bp-lock svg{width:30px;height:30px;margin-left:0}
-  .bp-av{grid-area:1/1;align-self:end;justify-self:start;width:64px;height:64px;font-size:26px;margin:80px 0 22px}
-  .bp-title{grid-area:2/1;margin:0;text-align:left}
-  .bp-name{font-size:clamp(40px,4.6vw,68px);line-height:1.04;letter-spacing:-.037em;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;padding-bottom:.1em;margin-bottom:-.1em}
-  .bp-line{justify-content:flex-start;margin-top:16px;min-height:26px;font-size:19px;line-height:26px}
-  .bp-bar{position:static;grid-area:3/1;justify-content:flex-start;margin-top:30px;padding:0;background:none}
-  .bp-get{--k:1.12}.bp-get>*{font-size:18px}
-  .bp-code{order:2}.bp-code+.bp-get>*{padding-inline:38px}
-  .bp-book{display:block;grid-area:1/2/6/3}
-  .bp-stage{margin:64px 0 0}
-  .bp-flip{margin:26px auto 0;grid-template-columns:52px minmax(0,1fr) 52px;min-height:52px}
-  .bp-flip .k-round{width:52px;height:52px;font-size:20px}
-  .bp-count{font-size:17px;line-height:24px}
-}
+/* A taller screen: the words on their own row, as in the app. (binder.js place() says when.) */
+.bp-tall .bp-main{grid-template-rows:auto auto 1fr}
+.bp-tall .bp-lock{grid-column:1/3}.bp-tall .bp-lock span{display:inline}.bp-tall .bp-lock svg{margin-left:2px}
+.bp-tall .bp-title{grid-area:2/1/3/-1;margin:8px 0 0}
+.bp-tall .bp-av{grid-area:1/3;width:44px;height:44px}
+.bp-tall .bp-name{font-size:30px;line-height:36px;letter-spacing:-.034em}
+.bp-tall .bp-two .bp-name{line-height:1.1}
+.bp-tall .bp-line{margin-top:3px;min-height:22px;font-size:16px;line-height:22px}
+.bp-tall .bp-book{margin-top:24px}
+/* A desk: the words and the button at the left, the binder beside them. (binder.js place() says when.) */
+.bp-desk .bp-main{grid-template:1fr auto auto auto 1fr/minmax(0,.8fr) minmax(0,1.2fr);column-gap:24px;position:relative;max-width:1440px;min-height:max(100vh,600px);padding:0 var(--pad)}
+.bp-desk .bp-lock{position:absolute;grid-area:auto;left:var(--pad);top:22px;font-size:23px}.bp-desk .bp-lock span{display:inline}.bp-desk .bp-lock svg{width:30px;height:30px;margin-left:0}
+.bp-desk .bp-av{grid-area:1/1;align-self:end;justify-self:start;width:64px;height:64px;font-size:26px;margin:80px 0 22px}
+.bp-desk .bp-title{grid-area:2/1;margin:0;text-align:left}
+.bp-desk .bp-name{font-size:clamp(40px,4.6vw,68px);line-height:1.04;letter-spacing:-.037em;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance}
+.bp-desk .bp-line{justify-content:flex-start;margin-top:16px;min-height:26px;font-size:19px;line-height:26px}
+.bp-desk .bp-bar{position:static;grid-area:3/1;justify-content:flex-start;margin-top:30px;padding:0;background:none}
+.bp-desk .bp-get{--k:1.12}.bp-desk .bp-get>*{font-size:18px}
+.bp-desk .bp-code{order:2}.bp-desk .bp-code+.bp-get>*{padding-inline:38px}
+.bp-desk .bp-book{grid-area:1/2/6/3;margin:64px 0 0}
+.bp-desk .bp-flip{margin:26px 0 0;grid-template-columns:52px minmax(0,1fr) 52px;min-height:52px}
+.bp-desk .bp-flip .k-round{width:52px;height:52px;font-size:20px}
+.bp-desk .bp-count{font-size:17px;line-height:24px}
 
 /* ---- the binder. --w is its width; the kit's own names for the rest (k-cover, k-binder have the same list). */
 .bp-spread{--w:300px;--h:calc(var(--w)*1.33575);--t:max(2px,calc(var(--w)*.012));--rl:calc(var(--w)*.035);--rr:calc(var(--w)*.075);--drop:calc(var(--w)*.03) calc(var(--w)*.055) calc(var(--w)*.12) var(--lift);--near:0 0 #0000;position:relative;flex:none;width:var(--w);height:var(--h)}
-@media (min-width:1000px){.bp-spread{--near:calc(var(--w)*.006) calc(var(--w)*.012) calc(var(--w)*.022) var(--s-near)}}
+.bp-desk .bp-spread{--near:calc(var(--w)*.006) calc(var(--w)*.012) calc(var(--w)*.022) var(--s-near)}
 /* A pack's binder until its owner colours it (next/lib/binders.ts PACK_BINDER). */
 [data-cover=pack-graphite]{--cover:#2a2b2e;--spine:#1c1d20;--tone-edge:40%;--sheen-on:.14;--catch:rgba(255,255,255,.16);--name:rgba(255,255,255,.3);--name-hi:rgba(0,0,0,.28);--name-y:-.004;--in-mix:#000;--in-by:22%;--in-line:rgba(0,0,0,.35)}
 /* A colour of the owner's own, a hex: binder.js dress() gives its cover and spine; a deep one has the kit's deep tone. */
@@ -79,6 +77,11 @@ body.k{min-height:100vh;touch-action:manipulation}
 .bp-spread .k-c:not(.k-art) .k-cf{background:linear-gradient(143.2deg,rgba(255,255,255,var(--sheen-on)),rgba(255,255,255,0) 50%,rgba(29,36,34,var(--face-foot,.1))),var(--face,var(--cover))}
 .bp-spread .k-c:not(.k-art) .k-cs{background:var(--face-spine,var(--spine))}
 .bp-spread .k-c:not(.k-art) .k-cn{color:#fff;text-shadow:0 calc(var(--w)*.004) calc(var(--w)*.06) var(--glow,rgba(12,14,20,.35))}
+/* Half of the app's: at this size the whole of it reads as a smudge round the words (his word 12-31). */
+@supports (color:color-mix(in srgb,red,blue)){.bp-spread .k-c:not(.k-art) .k-cn{text-shadow:0 calc(var(--w)*.004) calc(var(--w)*.045) color-mix(in srgb,var(--glow,rgba(12,14,20,.35)) 40%,transparent)}}
+/* The name's glow has room to fade out before the box cuts it (it was cut square). binder.js fit() measures it without. */
+.bp-spread .k-cn{margin:calc(var(--w)*-.075);padding:calc(var(--w)*.075)}
+.bp-spread .k-cn.bp-bare{margin:0;padding:0}
 .bp-binder{position:absolute;inset:0;--p:calc(var(--w)*.282667);--ph:calc(var(--w)*.394583);--f:calc(var(--w)*.026);--pw:calc(var(--w)*.948);--pgh:calc(var(--w)*1.28375);--rp:calc(var(--w)*.049)}
 .bp-binder *,.bp-spread .k-c *{position:absolute;box-sizing:border-box}
 .bp-base{inset:0}
@@ -95,14 +98,11 @@ body.k{min-height:100vh;touch-action:manipulation}
 .bp-binder .k-l{transform-origin:50% 50%;will-change:transform}
 .bp-pl{pointer-events:none}
 .bp-binder .k-ct{pointer-events:none}
-/* Pages of 4 by 3 end a row sooner than their cover: all of the open binder is that much lower, and only the cover's front is not. It turns about the page's middle, as in the app. */
-.bp-low .bp-spread{transform-origin:50% calc(var(--w)*.667875)}
-@media (min-width:1000px){.bp-low{display:flex;flex-direction:column}.bp-low .bp-stage{align-self:stretch}}
-/* The pager stands where the cover hangs: it comes once most of the cover has swung off it. */
-@media (prefers-reduced-motion:no-preference){.bp-low .bp-flip:not(.bp-off){transition:opacity .19s ease-out .26s}}
-.bp-low .bp-binder{--h:calc(var(--w)*1.33575 - var(--less));--pgh:calc(var(--w)*1.28375 - var(--less));bottom:auto;height:var(--h)}
-.bp-low .bp-leaf{--h:calc(var(--w)*1.33575);transform-origin:50% calc((var(--w)*1.33575 - var(--less))/2)}
-.bp-low .bp-leaf .k-bk{--h:calc(var(--w)*1.33575 - var(--less))}
+/* 4 by 3: the page a row shorter for its width. Shut it is pressed to a cover of the usual shape (binder.js standAt), whose front is drawn at its own size and stretched back. */
+.bp-low .bp-spread{--h:calc(var(--w)*1.33575 - var(--less));transform-origin:0 50%}
+.bp-low .bp-binder{--pgh:calc(var(--w)*1.28375 - var(--less));--cw:calc(var(--w)*var(--slim))}
+.bp-low .bp-leaf .k-fr{transform:scaleX(calc(1/var(--slim)));transform-origin:0 50%}
+.bp-low .bp-leaf .k-fr>.k-c{--w:var(--cw);--t:max(2px,calc(var(--cw)*.012));--rl:calc(var(--cw)*.035);--rr:calc(var(--cw)*.075);--drop:calc(var(--cw)*.03) calc(var(--cw)*.055) calc(var(--cw)*.12) var(--lift);right:auto;width:var(--cw)}
 .bp-low .k-sh{transform:translate(calc(var(--w)*.0045),calc(var(--w)*.0045))}.bp-low .k-sh.k-2{transform:translate(calc(var(--w)*.009),calc(var(--w)*.009))}
 .bp-low .k-il{border-radius:1.15% 5.75% 5.75% 1.15%/calc(var(--w)*.0488) calc(var(--w)*.0205) calc(var(--w)*.0205) calc(var(--w)*.0488)}
 /* What lies over the pockets never takes a tap meant for a card. */
@@ -118,6 +118,10 @@ body.k{min-height:100vh;touch-action:manipulation}
 /* The pictures under the cards: a pocket's own part in its sleeve, a linked pocket's cell over the sleeves and the gaps. */
 .bp-art{inset:0}
 .bp-binder .bp-art>img,.bp-binder .bp-cell>img{object-fit:fill;border-radius:0}
+/* The line round a joined piece is only on its outside; where it turns round a card it goes on through the corner. A soft fold lies at each join. */
+.bp-binder .bp-cell .bp-fold,.bp-binder .bp-cell .bp-turn{border:0}
+.bp-binder .bp-cell .bp-rim{border:solid var(--piece-line)}
+.bp-binder .bp-cell .bp-turn{inset:auto;border-radius:0;background:var(--piece-line)}
 .bp-wait{visibility:hidden}
 
 /* ---- while it loads: the shut cover's shape and the words', quiet */
@@ -127,9 +131,10 @@ body.k{min-height:100vh;touch-action:manipulation}
 /* ---- not there, or not to be seen */
 .bp-gone .bp-lock{grid-column:1/-1;justify-self:start}.bp-gone .bp-lock span{display:inline}
 .bp-miss{grid-column:1/-1;grid-row:2/-1;display:grid;justify-items:center;gap:38px;text-align:center}
+.bp-again{--k:1;margin-top:-14px}
 .bp-miss .bp-spread{--w:min(52vw,27vh,220px)}
 .bp-miss .bp-name{white-space:normal}
-@media (min-width:1000px){.bp-main.bp-gone{display:grid;grid-template:none;align-content:center;justify-items:center}.bp-gone .bp-miss,.bp-gone .bp-bar{grid-area:auto}.bp-miss .bp-name{font-size:48px}}
+.bp-desk .bp-gone{grid-template:none;align-content:center;justify-items:center}.bp-desk .bp-gone .bp-miss,.bp-desk .bp-gone .bp-bar{grid-area:auto}.bp-desk .bp-miss .bp-name{font-size:48px}
 
 /* ---- a card, big */
 .bp-lb{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));cursor:zoom-out}
@@ -148,3 +153,20 @@ body.k{min-height:100vh;touch-action:manipulation}
 .bp-lb-x{position:absolute;z-index:1;top:max(12px,env(safe-area-inset-top));right:16px;width:44px;height:44px;font-size:17px}
 
 @media (prefers-reduced-motion:reduce){.bp-flip,.bp-lb::before,.bp-lb figcaption{transition:none}}
+
+/* ---- the sheets behind the button (escape.js in TikTok, android.js), dark on other pages: here they are this page's own paper */
+body.k .tt-hold,body.k .aw-scrim{background:rgba(29,36,34,.34)}
+body.k :is(.tt-panel,.aw-sheet){border:0;background:var(--bg);color:var(--ink);font-family:Geist,-apple-system,system-ui,sans-serif}
+body.k :is(.tt-panel,.aw-sheet) h2{font-weight:500;letter-spacing:-.03em}
+body.k :is(.tt-x,.aw-close){background:var(--sunk);color:var(--ink)}
+body.k .tt-panel h2 span{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+body.k .tt-icon{border-color:var(--line);box-shadow:none}
+body.k .tt-code{border:0;background:var(--sunk)}
+body.k :is(.tt-code small,.tt-code span){color:var(--mute);font-weight:400}
+body.k .tt-code small{font-size:14px;letter-spacing:0;padding:0;text-transform:none}
+body.k .tt-code b{font-weight:600}
+body.k :is(.tt-go,.aw-go){background:var(--pour);color:var(--on-pour);font-family:inherit;font-weight:600}
+body.k .aw-input{border-color:var(--line);background:var(--sunk);color:var(--ink);font-family:inherit}
+body.k .aw-input::placeholder{color:var(--mute)}
+body.k .aw-input:focus{border-color:var(--accent-deep)}
+body.k .aw-err{color:var(--accent-word)}

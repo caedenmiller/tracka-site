@@ -1,8 +1,9 @@
 /* Public binder pages (11-26): gettracka.com/b/?u=<handle>&b=<slug> (12-02). b/index.html is a
    real page, so a shared link answers 200 (GitHub Pages has no routes; the first address,
    /@<handle>/<slug>, only lived on 404.html, which answers 404, and 404.html now forwards it
-   here). It fetches the binder from the public-binder Edge Function and draws it. A miss (404,
-   error, bad answer) is "This binder isn't public" with the same way to the app, never a blank page.
+   here). It fetches the binder from the public-binder Edge Function and draws it. A miss (404) is
+   "This binder isn't public"; anything else that keeps it away (no connection, an error, too many
+   requests, a slow or bad answer) says so with Try again (12-31). Both keep the way to the app, never a blank page.
    Get Tracka is a plain App Store link (ct=binder, or c-<CODE> when a creator is attached), so
    track.js counts the tap, escape.js turns it into the hold sheet in TikTok (the creator's code
    sits in #code b, which gives the sheet with the code, like /go pages) and android.js into the
@@ -20,9 +21,9 @@
    next/lib/page-art-geometry.ts, copied below (pocketArtFrame, linkCell); how it is drawn is
    next/components/binder/page-art.tsx. CHANGE THEM TOGETHER, or a shared page stops matching its owner's.
    A pocket's own part lies under its card and the sleeve clips it, so the white gap stays. A linked
-   pocket is a cell that goes on to the middle of the gap, the same thin line on all four sides. A page that holds only a picture
+   pocket is a cell that goes on to the middle of the gap. A page that holds only a picture
    isn't in data.pages (the server's own note), so it is put in here, by its index. A picture that doesn't
-   load is gone, lines and all, and its pockets are empty ones.
+   load is gone, lines and all, and its pockets are empty ones. One thin line round a piece and a soft fold at each join (12-31, the app since 12-23).
 
    Pokémon binders (12-03): the server lays out their pages exactly as the app does (each
    Pokémon on a fresh page, null pockets where one's run ends, drawn empty here like any
@@ -30,7 +31,9 @@
    No sprites on the web.
 
    THE SHAPE OF ITS PAGES (12-30, next/lib/page-shape.ts): binder.pagePockets is 4, 12 (four across, three down) or 16, and
-   nine where it isn't there. All that differs by it is GRID, set once by show(). The cover is the same tall one for all.
+   nine where it isn't there. All that differs by it is GRID, set once by show(). Shut they all have one shape, and
+   a binder is as high shut as it is open. 4 by 3's page is about as high as 3 by 3's and wider: as in the app
+   (binder-frame.tsx NARROW, his word 12-31) it opens from a cover that shape and widens to the page. The rest are as wide (12-31, his ask: "consistent sizing between 3x3 and 4x4, 2x2, all that"): place() knows nothing of GRID.
 
    The cover (12-03, his ask): a link opens on the binder CLOSED, its cover drawn like the app's
    BinderCover (colour, spine, the set logo when the server sends one, the name). A tap, Enter or
@@ -160,30 +163,32 @@
   function snap(v) { return Math.round(v * DPR) / DPR; }
   function px(n) { return n.toFixed(2) + 'px'; }
   function pct(v) { return 'calc(var(--w)*' + v.toFixed(5) + ')'; }
-  // The words on the left and the binder on the right (binder.css has the same line).
-  function desk() { return !!(window.matchMedia && window.matchMedia('(min-width:1000px)').matches); }
-  // The binder's width, how far right it slides as it opens (shut it is centred), and `shut`, its cover's size then: 3 by 3's.
-  // On a phone as binder-frame.tsx spreadPlace has it: the page as wide as the screen lets it be, the cover standing on what is left; held
-  // smaller by the height, what is left over goes half to each side. Open on a desk, cover and page together are centred.
-  // Four across, a phone's screen is as wide as the pockets, and the board and the open cover run off it (spreadPlace too).
+  // The binder's width, one for every kind of page, and how far right it slides as it opens (shut it is centred).
+  // On a phone as binder-frame.tsx spreadPlace has 3 by 3: the page as wide as the screen lets it be, the cover standing on what is left; held
+  // smaller by the height, what is left over goes half to each side.
+  // Two looks more, both classes on <html> for binder.css, and neither may ever make the binder smaller:
+  // bp-tall, the words on a row of their own (a long name on two lines), once that leaves the page its whole width;
+  // bp-desk, the words on the left and the binder on the right, where it is at least as big that way. Cover and page together are centred.
   function place() {
-    var H = window.innerHeight || 800, s = document.documentElement.clientWidth || window.innerWidth || 390;
-    if (desk()) {
-      var d = Math.round(Math.max(300, Math.min(s * 0.4, (H - 210) / ASPECT, 660)));
-      return { w: d, x: Math.round(d * 0.085), shut: 1 };
-    }
-    s = Math.min(s, 760);
+    var H = window.innerHeight || 800, S = document.documentElement.clientWidth || window.innerWidth || 390, s = Math.min(S, 760);
     var hinge = Math.round(s * HINGE_MIN), most = s - hinge - RIGHT;
-    // all that is above and under it on the page (binder.css: the words lie over it from 740 up, beside the mark below that)
-    var room = H - (H >= 740 ? 306 : 236);
-    var w = Math.max(230, Math.min(most, Math.floor(room / ASPECT)));
-    if (GRID.cols === 4) {
-      var wide = Math.max(w, Math.min(Math.floor((s - 10) / (1 - (FRAME + GRID.pad) * 2)), Math.floor(room / ASPECT)));
-      return { w: wide, x: 0, shut: w / wide };
+    // 236, 330 and 210: all that is above and under it on the page
+    var w = Math.max(230, Math.min(most, Math.floor((H - 236) / ASPECT)));
+    var d = S < 1000 ? 0 : Math.round(Math.max(300, Math.min(S * 0.44, (H - 210) / ASPECT, 660)));
+    var on = document.documentElement.classList;
+    on.toggle('bp-desk', d >= w);
+    on.toggle('bp-tall', d < w && s >= 360 && (H - 330) / ASPECT >= most);
+    if (GRID.less) {
+      // As high as 3 by 3's page where there is the width for it; on a phone from side to side, its right edge where 3 by 3's is.
+      var a = ASPECT - GRID.less, desk = d >= w, room = desk ? (S - 200) * 0.56 : s - RIGHT;
+      var W = Math.min(room, Math.floor((desk ? d * ASPECT - 40 : H - 236) / a));
+      return { w: W, x: desk ? Math.round(W * 0.05) : Math.min(s - RIGHT - W, (s - W) / 2) - (s - W) / 2, slim: a / ASPECT };
     }
+    if (d >= w) return { w: d, x: Math.round(d * 0.085) };
     var spare = most - w + hinge * (1 - w / most);
-    return { w: w, x: Math.round(s - RIGHT - w - spare / 2 - (s - w) / 2), shut: 1 };
+    return { w: w, x: Math.round(s - RIGHT - w - spare / 2 - (s - w) / 2) };
   }
+  function desk() { return document.documentElement.classList.contains('bp-desk'); }
 
   // ---------- the cover (12-03, his ask: a shared link opens on the closed binder) ----------
   // binder-art.tsx BinderCover, in the kit's parts. pic (picture()): bound round all of it (CoverPrint, PrintBinding).
@@ -261,18 +266,20 @@
     var b = artBox(align, GRID.cols, GRID.rows), width = p * b.w / crop.w, height = p * b.h / crop.h;
     return { left: -crop.x * width - (i % GRID.cols) * b.stepX * p, top: -crop.y * height - Math.floor(i / GRID.cols) * b.stepY * p, width: width, height: height };
   }
-  /** What pocket i of a linked piece paints, in pocket widths from its own top left. links: the ones showing; art: every pocket of the page a picture shows in; line: the line's thickness. */
+  /** What pocket i of a linked piece paints, in pocket widths from its own top left. links: the ones showing; art: every pocket of the page a picture shows in; line: the line's thickness.
+      on: the sides it goes on past. turns: the corners where the piece turns round a card, and how far its line reaches in along each side (null: not there). */
   function linkCell(i, links, art, line) {
-    var row = GRID.cols, goesOn = function (n, side) { var to = beside(n, side); return to >= 0 && links.indexOf(seamBetween(n, to)) >= 0; };
+    var row = GRID.cols, linked = function (a, b) { return links.indexOf(seamBetween(a, b)) >= 0; };
+    var goesOn = function (n, side) { var to = beside(n, side); return to >= 0 && linked(n, to); };
     var reach = SEAM / 2 + line / 2, showing = function (n) { return art.indexOf(n) >= 0; };
-    var past = function (side) {
-      if (beside(i, side) < 0) return 0;
-      if (goesOn(i, side)) return reach;
+    var past = function (n, side) {
+      if (beside(n, side) < 0) return 0;
+      if (goesOn(n, side)) return reach;
       // The straight edge it is part of, both ways along the piece, so it has no step: a picture over the gap anywhere, or an end in line with another pocket's edge, keeps the gap.
-      if (showing(beside(i, side))) return 0;
+      if (showing(beside(n, side))) return 0;
       var ways = Math.abs(side) === 1 ? [-row, row] : [-1, 1];
       for (var w = 0; w < 2; w++) {
-        for (var at = i; beside(at, ways[w]) >= 0;) {
+        for (var at = n; beside(at, ways[w]) >= 0;) {
           if (!goesOn(at, ways[w])) return 0;
           at = beside(at, ways[w]);
           if (goesOn(at, side)) break;
@@ -281,8 +288,22 @@
       }
       return reach;
     };
-    var l = past(-1), t = past(-row), r = past(1), b = past(row);
-    return { x: -l, y: -t, w: 1 + l + r, h: R + t + b, on: { left: goesOn(i, -1), top: goesOn(i, -row), right: goesOn(i, 1), bottom: goesOn(i, row) } };
+    var l = past(i, -1), t = past(i, -row), r = past(i, 1), b = past(i, row), turns = [];
+    [[-row, 'top', t], [row, 'bottom', b]].forEach(function (y) {
+      [[-1, 'left', l], [1, 'right', r]].forEach(function (x) {
+        if (!goesOn(i, x[0]) || !goesOn(i, y[0])) return;
+        var side = beside(i, x[0]), over = beside(i, y[0]), far = beside(side, y[0]);
+        var up = linked(side, far) ? null : y[2] - past(side, y[0]), along = linked(over, far) ? null : x[2] - past(over, x[0]);
+        if (up !== null || along !== null) turns.push({ x: x[1], y: y[1], up: up, along: along });
+      });
+    });
+    return { x: -l, y: -t, w: 1 + l + r, h: R + t + b, on: { left: goesOn(i, -1), top: goesOn(i, -row), right: goesOn(i, 1), bottom: goesOn(i, row) }, turns: turns };
+  }
+  // page-art.tsx `folds`: a cell's half of each, darkest at the join.
+  function folds(on) {
+    return [['left', 'right'], ['right', 'left'], ['top', 'bottom'], ['bottom', 'top']].filter(function (s) { return on[s[0]]; }).map(function (s) {
+      return 'linear-gradient(to ' + s[1] + ',var(--crease),var(--crease-mid) calc(var(--p)*.014),var(--crease-0) calc(var(--p)*.04))';
+    }).join(',');
   }
   // The answer's `art`, by page. Its shape is lib/page-art.ts PageArt; anything that isn't one is left out.
   function artByPage(list) {
@@ -336,18 +357,30 @@
     return root;
   }
 
-  // Not there, or not to be seen: a shut binder with nothing on it.
-  function miss() {
+  // No binder to show: a shut one with nothing on it, and why.
+  function blank(line, more) {
     document.title = 'Tracka';
-    mount('<main class="bp-main bp-gone">' + LOCK + '<div class="bp-miss"><div class="bp-spread" data-cover="bubblegum" aria-hidden="true">' + coverFront('', null, null) + '</div><h1 class="bp-name">This binder isn’t public</h1></div>' + bar(null) + '</main>');
-    dress(document.querySelector('.bp-miss .bp-spread'), null);
+    place();
+    var root = mount('<main class="bp-main bp-gone">' + LOCK + '<div class="bp-miss"><div class="bp-spread" data-cover="bubblegum" aria-hidden="true">' + coverFront('', null, null) + '</div><h1 class="bp-name">' + line + '</h1>' + (more || '') + '</div>' + bar(null) + '</main>');
+    dress(root.querySelector('.bp-spread'), null);
+    return root;
+  }
+  // Not there, or not to be seen.
+  function miss() {
+    blank('This binder isn’t public');
+    track('web_binder_missing', {});
+  }
+  // It may well be there: it couldn't be fetched. why: offline (no answer at all), slow, status (the server's, with its number) or answer (one that makes no sense).
+  function fail(why, status) {
+    blank('Couldn’t load this binder', '<button type="button" class="bp-again k-btn">Try again</button>').querySelector('.bp-again').addEventListener('click', load);
+    track('web_binder_failed', { reason: why, status: status || null });
   }
 
   // ---------- the binder ----------
   function show(data) {
     var owner = data.owner, b = data.binder;
     var ownerName = str(owner.name, 60) || handle;
-    var name = str(b.name, 80) || 'Binder';
+    var name = str(b.name, 120) || 'Binder';
     var kind = b.kind === 'master' ? 'master' : 'custom';
     GRID = gridOf(b.pagePockets);
     var code = data.creator && typeof data.creator.code === 'string' && /^[A-Za-z0-9-]{1,30}$/.test(data.creator.code) ? data.creator.code.toUpperCase() : null;
@@ -385,12 +418,23 @@
     var av = root.querySelector('.bp-av img');
     if (av) av.addEventListener('error', function () { av.parentNode.textContent = letter; });
 
-    // The name on one line, like the app's (and so nothing under it moves when the binder arrives):
-    // a long one shrinks to 80%, then ends in an ellipsis. On a desk it has the room to go on.
+    // The name, never cut: a long one shrinks a little, then takes two lines (up to four on a desk), smaller only if it must. binder.css .bp-two
+    // keeps the header as tall, so nothing under it moves.
     var title = root.querySelector('.bp-name');
     function fitTitle() {
       title.style.fontSize = '';
-      if (!desk() && title.scrollWidth > title.clientWidth + 0.5) title.style.fontSize = px(parseFloat(getComputedStyle(title).fontSize) * Math.max(0.8, title.clientWidth / title.scrollWidth));
+      title.parentNode.classList.remove('bp-two');
+      var big = desk(), size = parseFloat(getComputedStyle(title).fontSize), fits = title.clientWidth / title.scrollWidth;
+      if (!big) {
+        if (title.scrollWidth <= title.clientWidth + 0.5) return;
+        if (fits >= 0.85) { title.style.fontSize = px(size * fits * 0.985); return; }
+        title.parentNode.classList.add('bp-two');
+        size *= 0.8;
+      }
+      for (; ; size -= 0.5) {
+        title.style.fontSize = px(size);
+        if (size <= 13 || title.offsetHeight <= parseFloat(getComputedStyle(title).lineHeight) * (big ? 4 : 2) + 1) return;
+      }
     }
     fitTitle();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTitle(); fit(); });
@@ -400,7 +444,7 @@
     var prev = root.querySelector('.bp-prev'), next = root.querySelector('.bp-next');
     var logo = coverLogo(b), pic = picture(b.cover);
     // shut: the binder is closed on its cover (how every link opens, 12-03). busy: the cover is moving.
-    var at = 0, w = 0, openX = 0, shutBy = 1, shut = true, busy = false, stale = false, opened = false;
+    var at = 0, w = 0, openX = 0, slim = 1, shut = true, busy = false, stale = false, opened = false;
     var motion = typeof Element.prototype.animate === 'function';
     function calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
     function el(sel) { return spread.querySelector(sel); }
@@ -455,10 +499,12 @@
         var c = linkCell(n, links, art, line / p), x = (FRAME + GRID.pad + col * GRID.step) * w, y = (FRAME + GRID.pad + row * GRID.stepY) * w;
         var l = snap(x + c.x * p), t = snap(y + c.y * p), r = snap(x + (c.x + c.w) * p), bt = snap(y + (c.y + c.h) * p), goes = c.on;
         var corners = [goes.top || goes.left, goes.top || goes.right, goes.bottom || goes.right, goes.bottom || goes.left].map(function (q) { return q ? '0' : round; }).join(' ');
+        var turn = function (u, wide, high) { return '<b class="bp-turn" style="' + u.x + ':0;' + u.y + ':0;width:' + wide + ';height:' + high + '"></b>'; }, ln = 'var(--ln)';
         var cell = '<i class="bp-cell k-lk" style="--ln:' + (line + 0.02).toFixed(3) + 'px;left:' + px(l - FRAME * w) + ';top:' + px(t - FRAME * w) + ';width:' + px(r - l) + ';height:' + px(bt - t) + ';border-radius:' + corners + '">' +
           laid(a, frame, l - x, t - y) +
-          // Between two linked pockets only the later one draws the dark line; the light one inside it is on all four sides.
-          '<b style="border-width:var(--ln) ' + (goes.right ? '0' : 'var(--ln)') + ' ' + (goes.bottom ? '0' : 'var(--ln)') + ' var(--ln)"></b><b></b></i>';
+          '<b class="bp-fold" style="background:' + folds(goes) + '"></b>' +
+          '<b class="bp-rim" style="border-width:' + ['top', 'right', 'bottom', 'left'].map(function (q) { return goes[q] ? '0' : ln; }).join(' ') + '"></b>' +
+          c.turns.map(function (u) { return (u.up === null ? '' : turn(u, ln, 'calc(' + ln + ' + ' + px(u.up * p) + ')')) + (u.along === null ? '' : turn(u, 'calc(' + ln + ' + ' + px(u.along * p) + ')', ln)); }).join('') + '</i>';
         if (card) under += cell; else cells += cell;
       }
       return under + html + cells;
@@ -532,9 +578,9 @@
 
     function draw() {
       spread.style.setProperty('--w', w + 'px');
-      // the pager: one row as wide as the binder (in sight, where four across run off the screen), under the open page
-      flip.style.width = px(GRID.cols === 4 ? Math.min(w, stage.clientWidth - 16) : w);
-      flip.style.transform = 'translate(' + px(openX) + ',' + px(-GRID.less * w) + ')';
+      // the pager: one row as wide as the binder, under the open page
+      flip.style.width = px(slim < 1 && !desk() ? Math.min(w, window.innerWidth - 32) : w);
+      flip.style.transform = 'translateX(' + px(slim < 1 && !desk() ? 0 : openX) + ')';
       spread.innerHTML = '<div class="bp-binder"' + (GRID.n === 9 ? '' : ' style="--p:' + pct(GRID.pocket) + ';--ph:' + pct(GRID.pocket * R) + '"') + '>' + BASE + '<div class="bp-page"></div>' +
         // the shadow a turning page throws on the page it uncovers, and the one the cover throws as it lifts
         '<i class="k-ct bp-unc"></i><i class="k-ct bp-cast"></i>' +
@@ -610,8 +656,15 @@
     }
     function fetchPic(src) { if (!has(warm, src)) { warm[src] = new Image(); warm[src].src = src; } }
 
-    // Where the binder stands: shut, in the middle and at its cover's size; open, to the right.
-    function stand(closed) { return 'translateX(' + px(closed ? 0 : openX) + ')' + (shutBy === 1 ? '' : ' scale(' + (closed ? shutBy : 1).toFixed(4) + ')'); }
+    // Where the binder stands: shut, in the middle; open, to the right.
+    function stand(closed) { return standAt(closed ? 0 : REST); }
+    // As the cover stands `deg` off the page. 4 by 3 is as wide as its page once the cover is half way up, and pressed to the cover's
+    // width while it is shut; its front is drawn that much wider in it (binder.css .bp-low .k-fr), so shut it is itself.
+    function standAt(deg) {
+      if (slim === 1) return 'translateX(' + px(openX * deg / REST) + ')';
+      var p = Math.min(1, deg / REST / 0.55), k = p * p * (3 - 2 * p);
+      return 'translateX(' + px(w * (1 - slim) / 2 * (1 - k) + openX * k) + ') scaleX(' + (slim + (1 - slim) * k).toFixed(5) + ')';
+    }
     // Everything at rest for `shut`: closed, the cover lies on the page and the binder sits centred;
     // open, the binder slides right and the cover stands on the left, its inside up, a
     // drawing (nothing to tap or focus) under any page turned over it. ‹ on page 1 closes it.
@@ -619,11 +672,7 @@
       var leaf = el('.bp-leaf'), page = el('.bp-page');
       // shut, the board under the cover has the cover's round at the spine, or its colour shows past the corners
       el('.bp-binder').classList.toggle('bp-shut', shut);
-      spread.style.transform = shut ? (shutBy === 1 ? '' : stand(true)) : stand(false);
-      // A page of 4 by 3 ends sooner than its cover: open, the pager stands under the page, so what takes the swipes ends there too.
-      var less = shut ? 0 : GRID.less * w;
-      spread.style.height = less ? px(w * ASPECT - less) : '';
-      stage.style.marginBottom = less ? px(less) : '';
+      spread.style.transform = shut && slim === 1 ? '' : stand(shut);
       leaf.style.transform = shut ? '' : leafAt(w, REST);
       leaf.style.cursor = shut ? '' : 'default';
       leaf.firstChild.style.opacity = shut ? '' : '0';
@@ -643,7 +692,9 @@
       var n = el('.k-cn');
       if (!n) return;
       n.style.removeProperty('--fit');
+      n.classList.add('bp-bare'); // without the room round it for its glow
       if (n.scrollWidth > n.clientWidth + 0.5) n.style.setProperty('--fit', Math.max(0.8, n.clientWidth / n.scrollWidth).toFixed(3));
+      n.classList.remove('bp-bare');
     }
     // The cover on top of everything in the binder (closed, and while it swings), or over the board only,
     // under the pages lying on the left (open, at rest). Moved only when it's somewhere else, so a
@@ -692,10 +743,9 @@
     var OPEN_MS = 480, CLOSE_MS = 340, SWING = 'cubic-bezier(.45,.03,.55,.97)', EASE = 'cubic-bezier(.42,0,.6,.92)';
     function swing(from, to, ms, done) {
       var leaf = el('.bp-leaf'), opt = { duration: ms, easing: SWING, fill: 'both' }, opening = to > from;
-      var x = [stand(opening), stand(!opening)];
       el('.bp-binder').classList.add('bp-swing');
       var anims = faces(leaf, from, to, opt).concat([
-        spread.animate([{ transform: x[0] }, { transform: x[1] }], opt),
+        spread.animate(along(from, to, function (deg) { return { transform: standAt(deg) }; }), opt),
         el('.k-os').animate([{ opacity: opening ? 0 : 1 }, { opacity: opening ? 1 : 0 }], opt),
         el('.bp-cast').animate(along(from, to, castAt), opt),
         leaf.animate(along(from, to, function (deg) { return { transform: leafAt(w, deg) }; }), opt)
@@ -1034,15 +1084,15 @@
       if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
     });
-    function measure() { var p = place(); w = p.w; openX = p.x; shutBy = p.shut; }
-    // 4 by 3's page and board are lower than the cover (binder.css .bp-low).
+    function measure() { var p = place(); w = p.w; openX = p.x; slim = p.slim || 1; spread.style.setProperty('--slim', slim); }
+    // 4 by 3 is a row shorter (binder.css .bp-low).
     if (GRID.less) { root.querySelector('.bp-book').classList.add('bp-low'); spread.style.setProperty('--less', pct(GRID.less)); }
     measure();
     draw();
     window.addEventListener('resize', function () {
-      fitTitle();
       var n = place();
-      if (Math.abs(n.w - w) <= 2 && Math.abs(n.x - openX) <= 2 && Math.abs(n.shut - shutBy) * w <= 2) return;
+      fitTitle();
+      if (Math.abs(n.w - w) <= 2 && Math.abs(n.x - openX) <= 2) return;
       measure();
       stopNudge();
       if (busy || now) stale = true; else draw();
@@ -1073,16 +1123,23 @@
   function load() {
     if (!valid) { miss(); return; }
     wait();
-    var ctl = window.AbortController ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : 0;
+    var ctl = window.AbortController ? new AbortController() : null, slow = false, status = 0;
+    var timer = ctl ? setTimeout(function () { slow = true; ctl.abort(); }, 12000) : 0;
     fetch(API + '?handle=' + encodeURIComponent(handle) + '&slug=' + encodeURIComponent(slug), ctl ? { signal: ctl.signal } : {})
-      .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
+      .then(function (r) { status = r.status; if (!r.ok) throw new Error('status'); return r.json(); })
       .then(function (d) {
         clearTimeout(timer);
         if (!d || typeof d !== 'object' || !d.owner || !d.binder || typeof d.owner !== 'object' || typeof d.binder !== 'object') throw new Error('shape');
         show(d);
       })
-      .catch(function () { clearTimeout(timer); miss(); });
+      .catch(function () {
+        clearTimeout(timer);
+        if (status === 404) miss();
+        else if (slow) fail('slow');
+        else if (!status) fail('offline');
+        else if (status >= 200 && status < 300) fail('answer', status);
+        else fail('status', status);
+      });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
