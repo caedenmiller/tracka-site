@@ -161,32 +161,21 @@ main{display:block}
 .prints .k-pk>img[src*=slip]{left:1.5%;top:1.1%;width:97%;height:auto;border-radius:0}
 .slip{position:absolute;left:calc(50% - var(--pg)*.4403);top:calc(var(--pg)*.3853);width:calc(var(--pg)*.3279);height:auto;transform:rotate(6deg);box-shadow:calc(var(--pg)*.007) calc(var(--pg)*.018) calc(var(--pg)*.04) rgba(0,0,0,.34)}
 
-/* ---- and so much more: a line each, beside one thing drawn as large as its tile (so-much-more) */
+/* ---- everything in Pro: the app's own page for members (next/screens/onboard-pro), a line each, all on one edge */
 .more{display:grid;justify-items:center;padding-top:var(--gap)}
 .more-say{padding-inline:18px;text-align:center}
-.price{margin:12px 0 0}
-/* One line each, on the narrowest phone too. */
-.rows{--u:min(1px,.2564vw);display:grid;gap:18px;width:min(100%,460px);margin:24px 0 0;padding:0 18px;list-style:none}
-.rows li{display:flex;align-items:center;gap:18px}
-.rows p{flex:1;margin:0;font-weight:500;font-size:clamp(15px,min(4.87vw,17px + .5vw),25px);line-height:1.26;letter-spacing:-.015em;white-space:nowrap}
-.more>.price{margin-top:30px;color:var(--mute);text-align:center}
-.t-show svg{width:calc(var(--u)*46);height:calc(var(--u)*46);fill:currentColor}
-.t-slip>img:first-child{left:calc(var(--u)*7);top:calc(var(--u)*11)}.t-slip>img:last-child{right:calc(var(--u)*7);top:calc(var(--u)*11);transform:rotate(5deg)}
-.tile{position:relative;flex:none;width:calc(var(--u)*124);height:calc(var(--u)*92);border-radius:calc(var(--u)*18);overflow:hidden;background:#dfe3e0}
-.tile>img:not(.bg){position:absolute;width:calc(var(--u)*50);height:auto;border-radius:calc(var(--u)*2.2);box-shadow:calc(var(--u)*3) calc(var(--u)*5) calc(var(--u)*9) rgba(0,0,0,.4)}
-.tile .bg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.t-art .bg{left:-6%;top:-32%;width:112%;height:auto}
-.t-art>img:nth-child(2){left:calc(var(--u)*7);top:calc(var(--u)*11)}.t-art>img:nth-child(3){right:calc(var(--u)*7);top:calc(var(--u)*11)}
-.t-mark,.t-show{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*10);color:var(--accent-word)}
-.t-mark svg{width:calc(var(--u)*44);height:calc(var(--u)*44);fill:currentColor}
-.t-mark path{fill:none;stroke:var(--sunk);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.price{margin:22px 0 0;color:var(--mute)}
+.rows{display:grid;width:min(100% - 36px,430px);margin:28px 0 0;padding:12px 0;list-style:none;border-radius:28px;background:linear-gradient(150deg,#f0f2f0,#e5e8e6);box-shadow:14px 18px 40px rgba(110,125,118,.24),-10px -10px 28px rgba(255,255,255,.8)}
+.rows.foil::before{background:linear-gradient(150deg,#f25cc0,#8b74ff 26%,#2a9bff 50%,#00e1c9 74%,#f25cc0)}
+.rows li{display:flex;align-items:center;gap:16px;min-height:46px;padding:0 22px}
+.rows svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rows p{margin:0;font-weight:500;font-size:clamp(16px,4.3vw,18px);line-height:1.3;letter-spacing:-.012em}
 /* On a desk: what Pro is at the left, what it gives at the right. */
-@media (min-width:700px){.rows{--u:1.35px;gap:24px;width:min(100%,620px)}.rows li{gap:30px}}
 @media (min-width:1000px){
-  .more{grid-template:1fr 1fr/minmax(0,.9fr) minmax(0,1.1fr);justify-items:start;column-gap:clamp(32px,5vw,88px);width:min(1440px,100%);margin-inline:auto;padding-inline:var(--pad)}
-  .more-say{align-self:end;padding:0;text-align:left}.more-say .say{text-align:left}.price{margin-top:20px}
-  .rows{--u:1.5px;grid-area:1/2/3/3;margin:0;padding:0}
-  .more>.price{grid-area:2/1;margin-top:18px;text-align:left}
+  .more{grid-template:1fr 1fr/minmax(0,1fr) minmax(0,1fr);justify-items:start;column-gap:clamp(32px,5vw,88px);width:min(1440px,100%);margin-inline:auto;padding-inline:var(--pad)}
+  .more-say{align-self:end;padding:0;text-align:left}.more-say .say{text-align:left}.price{grid-area:2/1;margin-top:20px}
+  .rows{grid-area:1/2/3/3;justify-self:center;width:min(100%,500px);margin:0;padding:16px 0}
+  .rows li{min-height:54px;gap:20px;padding:0 30px}.rows svg{width:26px;height:26px}.rows p{font-size:20px}
 }
 
 /* ---- what is asked, the way out */
