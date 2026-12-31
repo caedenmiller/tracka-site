@@ -95,6 +95,16 @@ body.k{min-height:100vh;touch-action:manipulation}
 .bp-binder .k-l{transform-origin:50% 50%;will-change:transform}
 .bp-pl{pointer-events:none}
 .bp-binder .k-ct{pointer-events:none}
+/* Pages of 4 by 3 end a row sooner than their cover: all of the open binder is that much lower, and only the cover's front is not. It turns about the page's middle, as in the app. */
+.bp-low .bp-spread{transform-origin:50% calc(var(--w)*.667875)}
+@media (min-width:1000px){.bp-low{display:flex;flex-direction:column}.bp-low .bp-stage{align-self:stretch}}
+/* The pager stands where the cover hangs: it comes once most of the cover has swung off it. */
+@media (prefers-reduced-motion:no-preference){.bp-low .bp-flip:not(.bp-off){transition:opacity .19s ease-out .26s}}
+.bp-low .bp-binder{--h:calc(var(--w)*1.33575 - var(--less));--pgh:calc(var(--w)*1.28375 - var(--less));bottom:auto;height:var(--h)}
+.bp-low .bp-leaf{--h:calc(var(--w)*1.33575);transform-origin:50% calc((var(--w)*1.33575 - var(--less))/2)}
+.bp-low .bp-leaf .k-bk{--h:calc(var(--w)*1.33575 - var(--less))}
+.bp-low .k-sh{transform:translate(calc(var(--w)*.0045),calc(var(--w)*.0045))}.bp-low .k-sh.k-2{transform:translate(calc(var(--w)*.009),calc(var(--w)*.009))}
+.bp-low .k-il{border-radius:1.15% 5.75% 5.75% 1.15%/calc(var(--w)*.0488) calc(var(--w)*.0205) calc(var(--w)*.0205) calc(var(--w)*.0488)}
 /* What lies over the pockets never takes a tap meant for a card. */
 .k-pg>i,.k-pk>i{pointer-events:none}
 .bp-binder button.k-pk{padding:0;cursor:zoom-in}

@@ -28,6 +28,10 @@
    Pokémon on a fresh page, null pockets where one's run ends, drawn empty here like any
    empty pocket) and names each page's Pokémon (page.name), shown beside the count.
    No sprites on the web.
+
+   THE SHAPE OF ITS PAGES (12-30, next/lib/page-shape.ts): binder.pagePockets is 4, 12 (four across, three down) or 16, and
+   nine where it isn't there. All that differs by it is GRID, set once by show(). The cover is the same tall one for all.
+
    The cover (12-03, his ask): a link opens on the binder CLOSED, its cover drawn like the app's
    BinderCover (colour, spine, the set logo when the server sends one, the name). A tap, Enter or
    a swipe left swings it open to page 1 (one web_binder_opened); ‹ on page 1 swings it shut.
@@ -102,9 +106,9 @@
   };
   // next/lib/page-art-geometry.ts: a pocket is 1 wide and R high, the gap between two is SEAM.
   var R = 342 / 245, SEAM = 33 / 424;
-  function artBox(align) { var s = align ? SEAM : 0; return { w: 3 + 2 * s, h: 3 * R + 2 * s, stepX: 1 + s, stepY: R + s }; }
-  // boxShape(true): the picture's width over its height. A card's picture is CARD_PICTURE.
-  var SHAPE = artBox(true).w / artBox(true).h;
+  function artBox(align, cols, rows) { var s = align ? SEAM : 0; return { w: cols + (cols - 1) * s, h: rows * R + (rows - 1) * s, stepX: 1 + s, stepY: R + s }; }
+  // boxShape(true): the picture's width over its height, 3 by 3's for every cover. A card's picture is CARD_PICTURE.
+  var SHAPE = artBox(true, 3, 3).w / artBox(true, 3, 3).h;
   function cropHeight(cw) { return cw * 1000 / (1397 * SHAPE); }
   // lib/binders.ts coverParts
   function coverParts(word) {
@@ -140,8 +144,17 @@
   var REST = 94.5, EYE = 6.9565, HINGE_MIN = 0.16, RIGHT = 6, ASPECT = 1.33575;
   // Where a leaf goes edge-on to that eye, and over how many degrees its back then comes in.
   var EDGE = Math.atan(EYE * 2) * 180 / Math.PI, FADE = 2.5;
-  // spreadGeometry in shares of the width: the page's own frame, a pocket, a step across and down.
-  var FRAME = 0.026, PAD = 0.028, POCKET = 0.282667, STEP = 0.304667, STEPY = 0.416583;
+  // spreadGeometry in shares of the width: the page's own frame, and the page in it.
+  var FRAME = 0.026, PAGE_W = 0.948, PAGE_H = 1.28375;
+  // A page by its pockets: its columns and rows, its margin, a pocket, a step across and down, and how much sooner than the
+  // cover it ends. 2 by 2 and 4 by 4 stand in 3 by 3's outline; 4 by 3 is 4 by 4 without its last row.
+  function gridOf(n) {
+    if (n !== 4 && n !== 12 && n !== 16) return { n: 9, cols: 3, rows: 3, pad: 0.028, pocket: 0.282667, step: 0.304667, stepY: 0.416583, less: 0 };
+    var cols = n === 4 ? 2 : 4, rows = n / cols, gaps = (cols - 1) * SEAM, w = cols + gaps, h = cols * R + gaps;
+    var pad = (PAGE_W * h - PAGE_H * w) / (2 * (h - w)), p = (PAGE_W - pad * 2) / w;
+    return { n: n, cols: cols, rows: rows, pad: pad, pocket: p, step: p * (1 + SEAM), stepY: p * (R + SEAM), less: (cols - rows) * p * (R + SEAM) };
+  }
+  var GRID = gridOf(9);
   var DPR = window.devicePixelRatio || 1;
   // On a whole pixel of the screen, so a line is as thick as the next one.
   function snap(v) { return Math.round(v * DPR) / DPR; }
@@ -149,22 +162,27 @@
   function pct(v) { return 'calc(var(--w)*' + v.toFixed(5) + ')'; }
   // The words on the left and the binder on the right (binder.css has the same line).
   function desk() { return !!(window.matchMedia && window.matchMedia('(min-width:1000px)').matches); }
-  // The binder's width, and how far right it slides as it opens: shut it is centred.
+  // The binder's width, how far right it slides as it opens (shut it is centred), and `shut`, its cover's size then: 3 by 3's.
   // On a phone as binder-frame.tsx spreadPlace has it: the page as wide as the screen lets it be, the cover standing on what is left; held
   // smaller by the height, what is left over goes half to each side. Open on a desk, cover and page together are centred.
+  // Four across, a phone's screen is as wide as the pockets, and the board and the open cover run off it (spreadPlace too).
   function place() {
     var H = window.innerHeight || 800, s = document.documentElement.clientWidth || window.innerWidth || 390;
     if (desk()) {
       var d = Math.round(Math.max(300, Math.min(s * 0.4, (H - 210) / ASPECT, 660)));
-      return { w: d, x: Math.round(d * 0.085) };
+      return { w: d, x: Math.round(d * 0.085), shut: 1 };
     }
     s = Math.min(s, 760);
     var hinge = Math.round(s * HINGE_MIN), most = s - hinge - RIGHT;
     // all that is above and under it on the page (binder.css: the words lie over it from 740 up, beside the mark below that)
     var room = H - (H >= 740 ? 306 : 236);
     var w = Math.max(230, Math.min(most, Math.floor(room / ASPECT)));
+    if (GRID.cols === 4) {
+      var wide = Math.max(w, Math.min(Math.floor((s - 10) / (1 - (FRAME + GRID.pad) * 2)), Math.floor(room / ASPECT)));
+      return { w: wide, x: 0, shut: w / wide };
+    }
     var spare = most - w + hinge * (1 - w / most);
-    return { w: w, x: Math.round(s - RIGHT - w - spare / 2 - (s - w) / 2) };
+    return { w: w, x: Math.round(s - RIGHT - w - spare / 2 - (s - w) / 2), shut: 1 };
   }
 
   // ---------- the cover (12-03, his ask: a shared link opens on the closed binder) ----------
@@ -208,31 +226,51 @@
   }
 
   // ---------- the pictures under the cards (next/lib/page-art-geometry.ts, whole and in its words) ----------
-  // The two pockets a seam parts: 0 to 5 side by side, 6 to 11 one above the other.
-  function seamPockets(seam) { var a = seam < 6 ? Math.floor(seam / 2) * 3 + seam % 2 : seam - 6; return [a, seam < 6 ? a + 1 : a + 3]; }
-  function seamBetween(a, b) {
-    var lo = Math.min(a, b), hi = Math.max(a, b);
-    if (lo < 0 || hi > 8) return -1;
-    if (hi === lo + 1 && lo % 3 < 2) return Math.floor(lo / 3) * 2 + lo % 3;
-    return hi === lo + 3 ? 6 + lo : -1;
+  // The seams of a page: first those that part two pockets side by side, a row at a time, then those with one above the other.
+  // 0 to 5 and 6 to 11 on a page of nine.
+  function across() { return GRID.rows * (GRID.cols - 1); }
+  function seams() { return across() + (GRID.rows - 1) * GRID.cols; }
+  /** The two pockets a seam parts. */
+  function seamPockets(seam) {
+    var side = seam < across(), c = GRID.cols, a = side ? Math.floor(seam / (c - 1)) * c + seam % (c - 1) : seam - across();
+    return [a, side ? a + 1 : a + c];
   }
-  // The pocket on that side of one (left -1, right 1, top -3, bottom 3), or -1 at the page's edge.
+  function seamBetween(a, b) {
+    var lo = Math.min(a, b), hi = Math.max(a, b), c = GRID.cols;
+    if (lo < 0 || hi > GRID.n - 1) return -1;
+    if (hi === lo + 1 && lo % c < c - 1) return Math.floor(lo / c) * (c - 1) + lo % c;
+    return hi === lo + c ? across() + lo : -1;
+  }
+  // The pocket on that side of one (left -1, right 1, a row up or down), or -1 at the page's edge.
   function beside(i, side) { return seamBetween(i, i + side) < 0 ? -1 : i + side; }
+  /** The cards that lie on one linked picture all round them (page-art-geometry.ts cardOnSheet): the picture goes on behind each. */
+  function onSheet(pieces, holds) {
+    var c = GRID.cols, out = [];
+    for (var n = 0; n < GRID.n; n++) {
+      var a = holds(n) ? pieceAt(pieces, n) : null;
+      if (a && [-c, -1, 1, c].every(function (side) {
+        var to = beside(n, side);
+        return to >= 0 && !holds(to) && a.slots.indexOf(to) >= 0 && a.links.indexOf(seamBetween(n, to)) >= 0;
+      })) out.push(n);
+    }
+    return out;
+  }
+  function pieceAt(pieces, n) { for (var k = 0; k < pieces.length; k++) if (pieces[k].slots.indexOf(n) >= 0) return pieces[k]; return null; }
   /** Where the WHOLE picture lies for a pocket `p` wide, from that pocket's top left. */
   function pocketArtFrame(crop, i, p, align) {
-    var b = artBox(align), width = p * b.w / crop.w, height = p * b.h / crop.h;
-    return { left: -crop.x * width - (i % 3) * b.stepX * p, top: -crop.y * height - Math.floor(i / 3) * b.stepY * p, width: width, height: height };
+    var b = artBox(align, GRID.cols, GRID.rows), width = p * b.w / crop.w, height = p * b.h / crop.h;
+    return { left: -crop.x * width - (i % GRID.cols) * b.stepX * p, top: -crop.y * height - Math.floor(i / GRID.cols) * b.stepY * p, width: width, height: height };
   }
   /** What pocket i of a linked piece paints, in pocket widths from its own top left. links: the ones showing; art: every pocket of the page a picture shows in; line: the line's thickness. */
   function linkCell(i, links, art, line) {
-    var goesOn = function (n, side) { var to = beside(n, side); return to >= 0 && links.indexOf(seamBetween(n, to)) >= 0; };
+    var row = GRID.cols, goesOn = function (n, side) { var to = beside(n, side); return to >= 0 && links.indexOf(seamBetween(n, to)) >= 0; };
     var reach = SEAM / 2 + line / 2, showing = function (n) { return art.indexOf(n) >= 0; };
     var past = function (side) {
       if (beside(i, side) < 0) return 0;
       if (goesOn(i, side)) return reach;
       // The straight edge it is part of, both ways along the piece, so it has no step: a picture over the gap anywhere, or an end in line with another pocket's edge, keeps the gap.
       if (showing(beside(i, side))) return 0;
-      var ways = Math.abs(side) === 1 ? [-3, 3] : [-1, 1];
+      var ways = Math.abs(side) === 1 ? [-row, row] : [-1, 1];
       for (var w = 0; w < 2; w++) {
         for (var at = i; beside(at, ways[w]) >= 0;) {
           if (!goesOn(at, ways[w])) return 0;
@@ -243,8 +281,8 @@
       }
       return reach;
     };
-    var l = past(-1), t = past(-3), r = past(1), b = past(3);
-    return { x: -l, y: -t, w: 1 + l + r, h: R + t + b, on: { left: goesOn(i, -1), top: goesOn(i, -3), right: goesOn(i, 1), bottom: goesOn(i, 3) } };
+    var l = past(-1), t = past(-row), r = past(1), b = past(row);
+    return { x: -l, y: -t, w: 1 + l + r, h: R + t + b, on: { left: goesOn(i, -1), top: goesOn(i, -row), right: goesOn(i, 1), bottom: goesOn(i, row) } };
   }
   // The answer's `art`, by page. Its shape is lib/page-art.ts PageArt; anything that isn't one is left out.
   function artByPage(list) {
@@ -253,11 +291,11 @@
       if (!a || typeof a !== 'object' || !a.crop || typeof a.crop !== 'object') return;
       var c = { x: num(a.crop.x), y: num(a.crop.y), w: num(a.crop.w), h: num(a.crop.h) }, page = num(a.page), image = url(a.image);
       var whole = function (l, most) { return (Array.isArray(l) ? l : []).filter(function (n) { return typeof n === 'number' && n % 1 === 0 && n >= 0 && n <= most; }); };
-      var slots = whole(a.slots, 8);
+      var slots = whole(a.slots, GRID.n - 1);
       if (!image || page === null || page < 0 || page % 1 || !slots.length) return;
       if (c.x === null || c.y === null || c.w === null || c.h === null || !(c.w >= 0.02 && c.w <= 20 && c.h >= 0.02 && c.h <= 20) || Math.abs(c.x) > 20 || Math.abs(c.y) > 20) return;
       var align = a.align_seams !== false;
-      (out[page] = out[page] || []).push({ image: image, slots: slots, crop: c, align: align, links: align ? whole(a.links, 11) : [] });
+      (out[page] = out[page] || []).push({ image: image, slots: slots, crop: c, align: align, links: align ? whole(a.links, seams() - 1) : [] });
     });
     return out;
   }
@@ -311,6 +349,7 @@
     var ownerName = str(owner.name, 60) || handle;
     var name = str(b.name, 80) || 'Binder';
     var kind = b.kind === 'master' ? 'master' : 'custom';
+    GRID = gridOf(b.pagePockets);
     var code = data.creator && typeof data.creator.code === 'string' && /^[A-Za-z0-9-]{1,30}$/.test(data.creator.code) ? data.creator.code.toUpperCase() : null;
     // The pages that hold a card of theirs are all the server sends, so that is what the pager counts (12-08); and
     // since 12-23 the ones that hold only a picture, each in its place. Pictures are on a person's own binders only.
@@ -361,7 +400,7 @@
     var prev = root.querySelector('.bp-prev'), next = root.querySelector('.bp-next');
     var logo = coverLogo(b), pic = picture(b.cover);
     // shut: the binder is closed on its cover (how every link opens, 12-03). busy: the cover is moving.
-    var at = 0, w = 0, openX = 0, shut = true, busy = false, stale = false, opened = false;
+    var at = 0, w = 0, openX = 0, shutBy = 1, shut = true, busy = false, stale = false, opened = false;
     var motion = typeof Element.prototype.animate === 'function';
     function calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
     function el(sel) { return spread.querySelector(sel); }
@@ -380,47 +419,47 @@
       };
     }
 
+    // A pocket of 2 by 2 is wider than the catalog's small picture: the middle one takes its place once it is in (next/lib/card-art.ts pocketPicture).
+    function finer(src) { return GRID.cols === 2 && /^https:\/\/images\.scrydex\.com\/pokemon\/[^/?]+\/small$/.test(src) ? src.replace(/small$/, 'medium') : null; }
+
     // The pictures on page i that load, its pockets with a card, and the piece in a pocket.
     var gone = {};
     function piecesOf(i) { return (arts[pages[i].index] || []).filter(function (a) { return !has(gone, a.image); }); }
-    function pieceAt(pieces, n) { for (var k = 0; k < pieces.length; k++) if (pieces[k].slots.indexOf(n) >= 0) return pieces[k]; return null; }
     // page-art.tsx `laid`: the whole picture from the top left of what it is drawn in, a hair larger all round.
     function laid(a, f, dx, dy) {
       return '<img class="bp-pic" src="' + esc(a.image) + '" alt="" draggable="false" style="left:' + px(f.left - dx - 0.5) + ';top:' + px(f.top - dy - 0.5) + ';width:' + px(f.width + 1) + ';height:' + px(f.height + 1) + '">';
     }
 
-    // Page i's nine sleeves, and over them the cells of its linked pictures. live: the page you're on (a card
+    // Page i's sleeves, and over them the cells of its linked pictures. live: the page you're on (a card
     // is a button); otherwise a drawing of it on a turning leaf, nothing to tap or read.
     function pocketsHTML(i, live) {
-      var pockets = pages[i].pockets, pieces = piecesOf(i), p = w * POCKET, html = '', cells = '', under = '', n;
+      var pockets = pages[i].pockets, pieces = piecesOf(i), p = w * GRID.pocket, html = '', cells = '', under = '', n;
       var holds = function (k) { return !!pocketOf(pockets[k]); };
-      // A card in the middle of one linked picture lies on it: the picture goes on behind (page-art-geometry.ts pieceBehind, coveredArt).
-      var mid = holds(4) ? pieceAt(pieces, 4) : null;
-      if (mid && ![[1, 7], [3, 2], [5, 3], [7, 10]].every(function (q) { return !holds(q[0]) && mid.slots.indexOf(q[0]) >= 0 && mid.links.indexOf(q[1]) >= 0; })) mid = null;
-      var over = function (k) { return holds(k) && !(mid && k === 4); };
+      var on = onSheet(pieces, holds), over = function (k) { return holds(k) && on.indexOf(k) < 0; };
       var art = [];
-      for (n = 0; n < 9; n++) if (!over(n) && pieceAt(pieces, n)) art.push(n);
+      for (n = 0; n < GRID.n; n++) if (!over(n) && pieceAt(pieces, n)) art.push(n);
       var line = Math.max(1 / DPR, snap(p * 0.008)), round = (p * 0.055).toFixed(2) + 'px';
-      for (n = 0; n < 9; n++) {
-        var card = pocketOf(pockets[n]), a = pieceAt(pieces, n), col = n % 3, row = Math.floor(n / 3);
-        var pos = 'left:' + pct(PAD + col * STEP) + ';top:' + pct(PAD + row * STEPY);
+      for (n = 0; n < GRID.n; n++) {
+        var card = pocketOf(pockets[n]), a = pieceAt(pieces, n), col = n % GRID.cols, row = Math.floor(n / GRID.cols);
+        var pos = 'left:' + pct(GRID.pad + col * GRID.step) + ';top:' + pct(GRID.pad + row * GRID.stepY);
         var linked = a && !over(n) && a.links.some(function (s) { return seamPockets(s).indexOf(n) >= 0; });
         var frame = a && pocketArtFrame(a.crop, n, p, a.align);
         var inside = (a && (!linked || card) ? '<i class="bp-art">' + laid(a, frame, 0, 0) + '</i>' : '') +
-          (card && card.image ? '<img src="' + esc(card.image) + '" alt="" decoding="async" draggable="false"' + (card.missing ? ' class="k-miss"' : '') + '><i></i>' : '');
+          (card && card.image ? '<img src="' + esc(card.image) + '" alt="" decoding="async" draggable="false"' + (card.missing ? ' class="k-miss"' : '') + '>' +
+            (finer(card.image) ? '<img class="bp-fine bp-wait' + (card.missing ? ' k-miss' : '') + '" src="' + esc(finer(card.image)) + '" alt="" decoding="async" draggable="false">' : '') + '<i></i>' : '');
         html += card && live ? '<button type="button" class="k-pk" data-i="' + n + '" style="' + pos + '" aria-label="' + esc(card.name) + (card.missing ? ', missing' : '') + '">' + inside + '</button>'
           : '<div class="k-pk" style="' + pos + '">' + inside + '</div>';
         if (!linked) continue;
         var links = a.links.filter(function (s) { var two = seamPockets(s); return a.slots.indexOf(two[0]) >= 0 && a.slots.indexOf(two[1]) >= 0 && !over(two[0]) && !over(two[1]); });
         // Its four sides on whole pixels of the screen, counted from the binder's own corner.
-        var c = linkCell(n, links, art, line / p), x = (FRAME + PAD + col * STEP) * w, y = (FRAME + PAD + row * STEPY) * w;
-        var l = snap(x + c.x * p), t = snap(y + c.y * p), r = snap(x + (c.x + c.w) * p), bt = snap(y + (c.y + c.h) * p), on = c.on;
-        var corners = [on.top || on.left, on.top || on.right, on.bottom || on.right, on.bottom || on.left].map(function (q) { return q ? '0' : round; }).join(' ');
+        var c = linkCell(n, links, art, line / p), x = (FRAME + GRID.pad + col * GRID.step) * w, y = (FRAME + GRID.pad + row * GRID.stepY) * w;
+        var l = snap(x + c.x * p), t = snap(y + c.y * p), r = snap(x + (c.x + c.w) * p), bt = snap(y + (c.y + c.h) * p), goes = c.on;
+        var corners = [goes.top || goes.left, goes.top || goes.right, goes.bottom || goes.right, goes.bottom || goes.left].map(function (q) { return q ? '0' : round; }).join(' ');
         var cell = '<i class="bp-cell k-lk" style="--ln:' + (line + 0.02).toFixed(3) + 'px;left:' + px(l - FRAME * w) + ';top:' + px(t - FRAME * w) + ';width:' + px(r - l) + ';height:' + px(bt - t) + ';border-radius:' + corners + '">' +
           laid(a, frame, l - x, t - y) +
           // Between two linked pockets only the later one draws the dark line; the light one inside it is on all four sides.
-          '<b style="border-width:var(--ln) ' + (on.right ? '0' : 'var(--ln)') + ' ' + (on.bottom ? '0' : 'var(--ln)') + ' var(--ln)"></b><b></b></i>';
-        if (card) under = cell; else cells += cell;
+          '<b style="border-width:var(--ln) ' + (goes.right ? '0' : 'var(--ln)') + ' ' + (goes.bottom ? '0' : 'var(--ln)') + ' var(--ln)"></b><b></b></i>';
+        if (card) under += cell; else cells += cell;
       }
       return under + html + cells;
     }
@@ -434,6 +473,11 @@
         if (own && !(img.complete && img.naturalWidth)) {
           own.classList.add('bp-wait');
           img.addEventListener('load', function () { own.classList.remove('bp-wait'); });
+        }
+        if (img.classList.contains('bp-fine')) {
+          var small = img.previousSibling, swap = function () { img.classList.remove('bp-wait'); if (small.parentNode) small.parentNode.removeChild(small); };
+          if (img.decode) img.decode().then(swap, function () { /* the small one stays */ });
+          else img.addEventListener('load', swap);
         }
         img.addEventListener('error', function () {
           if (own) gone[img.getAttribute('src')] = 1;
@@ -469,7 +513,7 @@
     function pile(under) {
       var n = Math.min(2, Math.max(0, under)), s = spread.querySelectorAll('.bp-base .k-sh');
       return [
-        [s[0], { transform: 'translate(' + (0.475 * n).toFixed(3) + '%,' + (0.35 * n).toFixed(3) + '%)' }],
+        [s[0], { transform: 'translate(' + (0.475 * n).toFixed(3) + '%,' + (0.35 * n * PAGE_H / (PAGE_H - GRID.less)).toFixed(3) + '%)' }],
         [s[1], { opacity: Math.max(0, n - 1) }], [s[2], { opacity: Math.min(1, n) }]
       ];
     }
@@ -488,10 +532,10 @@
 
     function draw() {
       spread.style.setProperty('--w', w + 'px');
-      // the pager: one row as wide as the binder, under the open page
-      flip.style.width = px(w);
-      flip.style.transform = 'translateX(' + px(openX) + ')';
-      spread.innerHTML = '<div class="bp-binder">' + BASE + '<div class="bp-page"></div>' +
+      // the pager: one row as wide as the binder (in sight, where four across run off the screen), under the open page
+      flip.style.width = px(GRID.cols === 4 ? Math.min(w, stage.clientWidth - 16) : w);
+      flip.style.transform = 'translate(' + px(openX) + ',' + px(-GRID.less * w) + ')';
+      spread.innerHTML = '<div class="bp-binder"' + (GRID.n === 9 ? '' : ' style="--p:' + pct(GRID.pocket) + ';--ph:' + pct(GRID.pocket * R) + '"') + '>' + BASE + '<div class="bp-page"></div>' +
         // the shadow a turning page throws on the page it uncovers, and the one the cover throws as it lifts
         '<i class="k-ct bp-unc"></i><i class="k-ct bp-cast"></i>' +
         // the front cover: a real button, closed over the page, hinged on the spine; open, it
@@ -557,15 +601,17 @@
       [at, at + 1, heading() + 1, heading()].forEach(function (i) {
         var pg = pages[i];
         if (!pg) return;
-        for (var n = 0; n < 9; n++) {
+        for (var n = 0; n < GRID.n; n++) {
           var q = pocketOf(pg.pockets[n]);
-          if (q && q.image) fetchPic(q.image);
+          if (q && q.image) { fetchPic(q.image); if (finer(q.image)) fetchPic(finer(q.image)); }
         }
         piecesOf(i).forEach(function (a) { fetchPic(a.image); });
       });
     }
     function fetchPic(src) { if (!has(warm, src)) { warm[src] = new Image(); warm[src].src = src; } }
 
+    // Where the binder stands: shut, in the middle and at its cover's size; open, to the right.
+    function stand(closed) { return 'translateX(' + px(closed ? 0 : openX) + ')' + (shutBy === 1 ? '' : ' scale(' + (closed ? shutBy : 1).toFixed(4) + ')'); }
     // Everything at rest for `shut`: closed, the cover lies on the page and the binder sits centred;
     // open, the binder slides right and the cover stands on the left, its inside up, a
     // drawing (nothing to tap or focus) under any page turned over it. ‹ on page 1 closes it.
@@ -573,7 +619,11 @@
       var leaf = el('.bp-leaf'), page = el('.bp-page');
       // shut, the board under the cover has the cover's round at the spine, or its colour shows past the corners
       el('.bp-binder').classList.toggle('bp-shut', shut);
-      spread.style.transform = shut ? '' : 'translateX(' + px(openX) + ')';
+      spread.style.transform = shut ? (shutBy === 1 ? '' : stand(true)) : stand(false);
+      // A page of 4 by 3 ends sooner than its cover: open, the pager stands under the page, so what takes the swipes ends there too.
+      var less = shut ? 0 : GRID.less * w;
+      spread.style.height = less ? px(w * ASPECT - less) : '';
+      stage.style.marginBottom = less ? px(less) : '';
       leaf.style.transform = shut ? '' : leafAt(w, REST);
       leaf.style.cursor = shut ? '' : 'default';
       leaf.firstChild.style.opacity = shut ? '' : '0';
@@ -642,8 +692,7 @@
     var OPEN_MS = 480, CLOSE_MS = 340, SWING = 'cubic-bezier(.45,.03,.55,.97)', EASE = 'cubic-bezier(.42,0,.6,.92)';
     function swing(from, to, ms, done) {
       var leaf = el('.bp-leaf'), opt = { duration: ms, easing: SWING, fill: 'both' }, opening = to > from;
-      var x = ['translateX(0px)', 'translateX(' + px(openX) + ')'];
-      if (!opening) x.reverse();
+      var x = [stand(opening), stand(!opening)];
       el('.bp-binder').classList.add('bp-swing');
       var anims = faces(leaf, from, to, opt).concat([
         spread.animate([{ transform: x[0] }, { transform: x[1] }], opt),
@@ -985,13 +1034,15 @@
       if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
     });
-    function measure() { var p = place(); w = p.w; openX = p.x; }
+    function measure() { var p = place(); w = p.w; openX = p.x; shutBy = p.shut; }
+    // 4 by 3's page and board are lower than the cover (binder.css .bp-low).
+    if (GRID.less) { root.querySelector('.bp-book').classList.add('bp-low'); spread.style.setProperty('--less', pct(GRID.less)); }
     measure();
     draw();
     window.addEventListener('resize', function () {
       fitTitle();
       var n = place();
-      if (Math.abs(n.w - w) <= 2 && Math.abs(n.x - openX) <= 2) return;
+      if (Math.abs(n.w - w) <= 2 && Math.abs(n.x - openX) <= 2 && Math.abs(n.shut - shutBy) * w <= 2) return;
       measure();
       stopNudge();
       if (busy || now) stale = true; else draw();
