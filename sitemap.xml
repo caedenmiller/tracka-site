@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gettracka.com/shows/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -37,12 +37,12 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/florida/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/georgia/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -301,22 +301,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://gettracka.com/shows/florida/marina-collectible-show-miami/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://gettracka.com/shows/florida/miami-tcg-convention/</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/florida/og-con-ocala/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://gettracka.com/shows/florida/rare-shiny-card-show-eve-of-the-eve-miami/</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
