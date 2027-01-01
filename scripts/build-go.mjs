@@ -88,7 +88,7 @@ function page(c) {
   if (!parts.more.includes(price)) fail('index.html: the price under Everything in Tracka Pro changed; look at scripts/build-go.mjs.');
   const more = c.code ? parts.more.replace(price, () => `<p class="price">$29.99 once. $24.99 with ${esc(c.code)}.</p>`) : parts.more;
   const faq = [
-    c.code ? `  <details><summary>What’s the code for?${plus}</summary><p>$5 off Lifetime Pro. Type ${esc(c.code)} when you sign up.</p></details>` : '',
+    c.code ? `  <details><summary>What’s the code for?${plus}</summary><p>$5 off Lifetime Pro. Type it at sign up.</p></details>` : '',
     '  ' + question('Is it free?'),
     '  ' + question('Is it on Android?'),
   ].filter(Boolean).join('\n');
