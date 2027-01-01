@@ -459,9 +459,13 @@
       if (!p || typeof p !== 'object') return null;
       return {
         name: str(p.name, 80) || 'Card', image: url(p.image), set: str(p.set, 80), number: str(p.number, 20),
-        missing: p.missing === true, value: num(p.value)
+        missing: p.missing === true, value: num(p.value),
+        version: p.version === 'Reverse' || p.version === 'Holo' ? p.version : null, foil: p.foil === 'reverse' || p.foil === 'holo' ? p.foil : null
       };
     }
+    // A reverse holo or a holo in a pocket of its own whose picture is the card's usual one: its foil, drawn (the app's version-mark.tsx). Never a word on a card.
+    function foilOf(p) { return p.foil ? '<b class="bp-foil bp-foil-' + p.foil + (p.missing ? ' bp-faint' : '') + '"></b>' : ''; }
+    function called(p) { return p.name + (p.version === 'Reverse' ? ', reverse holo' : p.version === 'Holo' ? ', holo' : ''); }
 
     // A pocket of 2 by 2 is wider than the catalog's small picture: the middle one takes its place once it is in (next/lib/card-art.ts pocketPicture).
     function finer(src) { return GRID.cols === 2 && /^https:\/\/images\.scrydex\.com\/pokemon\/[^/?]+\/small$/.test(src) ? src.replace(/small$/, 'medium') : null; }
@@ -490,8 +494,8 @@
         var frame = a && pocketArtFrame(a.crop, n, p, a.align);
         var inside = (a && (!linked || card) ? '<i class="bp-art">' + laid(a, frame, 0, 0) + '</i>' : '') +
           (card && card.image ? '<img src="' + esc(card.image) + '" alt="" decoding="async" draggable="false"' + (card.missing ? ' class="k-miss"' : '') + '>' +
-            (finer(card.image) ? '<img class="bp-fine bp-wait' + (card.missing ? ' k-miss' : '') + '" src="' + esc(finer(card.image)) + '" alt="" decoding="async" draggable="false">' : '') + '<i></i>' : '');
-        html += card && live ? '<button type="button" class="k-pk" data-i="' + n + '" style="' + pos + '" aria-label="' + esc(card.name) + (card.missing ? ', missing' : '') + '">' + inside + '</button>'
+            (finer(card.image) ? '<img class="bp-fine bp-wait' + (card.missing ? ' k-miss' : '') + '" src="' + esc(finer(card.image)) + '" alt="" decoding="async" draggable="false">' : '') + '<i></i>' + foilOf(card) : '');
+        html += card && live ? '<button type="button" class="k-pk" data-i="' + n + '" style="' + pos + '" aria-label="' + esc(called(card)) + (card.missing ? ', missing' : '') + '">' + inside + '</button>'
           : '<div class="k-pk" style="' + pos + '">' + inside + '</div>';
         if (!linked) continue;
         var links = a.links.filter(function (s) { var two = seamPockets(s); return a.slots.indexOf(two[0]) >= 0 && a.slots.indexOf(two[1]) >= 0 && !over(two[0]) && !over(two[1]); });
@@ -1044,11 +1048,11 @@
       }
       // the small picture is there already: it stands in until the large one is
       var big = p.image && /\/small$/.test(p.image) ? p.image.replace(/\/small$/, '/large') : null;
-      var line = [p.set, p.number ? '#' + p.number : null].filter(Boolean).join(' · ');
-      lb.setAttribute('aria-label', p.name);
+      var line = [p.set, p.number ? '#' + p.number : null, p.version === 'Reverse' ? 'Reverse holo' : p.version].filter(Boolean).join(' · ');
+      lb.setAttribute('aria-label', called(p));
       lb.innerHTML =
         '<button type="button" class="bp-lb-x k-round" aria-label="Close"><i class="k-i k-i-x"></i></button>' +
-        '<figure>' + (p.image ? '<div class="bp-big' + (p.missing ? ' bp-gh' : '') + '"><img src="' + esc(p.image) + '" alt="">' + (big ? '<img src="' + esc(big) + '" alt="">' : '') + '</div>' : '') +
+        '<figure>' + (p.image ? '<div class="bp-big' + (p.missing ? ' bp-gh' : '') + '"><img src="' + esc(p.image) + '" alt="">' + (big ? '<img src="' + esc(big) + '" alt="">' : '') + foilOf(p) + '</div>' : '') +
           '<figcaption><b>' + esc(p.name) + '</b>' + (line ? '<span>' + esc(line) + '</span>' : '') +
           (p.value != null ? '<span class="bp-worth">' + esc(money(p.value, true)) + '</span>' : '') + '</figcaption></figure>';
       [].forEach.call(lb.querySelectorAll('img'), function (img) { img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); }); });

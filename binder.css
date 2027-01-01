@@ -170,3 +170,8 @@ body.k .aw-input{border-color:var(--line);background:var(--sunk);color:var(--ink
 body.k .aw-input::placeholder{color:var(--mute)}
 body.k .aw-input:focus{border-color:var(--accent-deep)}
 body.k .aw-err{color:var(--accent-word)}
+/* A version's foil over the card's usual picture, as the app draws it: round the picture on a reverse holo, on it on a holo. */
+.bp-foil{--sheen:linear-gradient(118deg,rgba(255,255,255,0) 10%,rgba(255,170,214,.42) 22%,rgba(255,255,255,.55) 31%,rgba(150,210,255,.42) 40%,rgba(255,255,255,0) 52%,rgba(255,255,255,0) 64%,rgba(196,170,255,.42) 73%,rgba(255,255,255,.5) 80%,rgba(160,230,220,.34) 87%,rgba(255,255,255,0) 96%);position:absolute;inset:0;pointer-events:none}
+.bp-foil-reverse{background:var(--sheen) top/100% 11.5% no-repeat,var(--sheen) bottom/100% 47.5% no-repeat;border-radius:5%/3.6%}
+.bp-foil-holo{inset:11.5% 7% 47.5%;background:var(--sheen)}
+.bp-faint{opacity:.45}
