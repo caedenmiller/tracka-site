@@ -10,7 +10,7 @@
 // A new creator: scripts/creators/add-creator.mjs in the app repo adds the row here, the code in the database and the page.
 //
 // A page is the front page cut down, with the creator in a bar at its foot. The first screen, the
-// reviews, the shelves and the features are lifted out of index.html as they stand, so a change to the
+// reviews, the shelves, the features and all that is in Pro are lifted out of index.html as they stand, so a change to the
 // front page reaches these pages the next time this runs, and the scripts' versions come along with them.
 // The page's own parts are scripts/go/page.html (the frame), go/go.css and go/go.js.
 //
@@ -48,6 +48,7 @@ const parts = {
   reviews: section('reviews'),
   shelves: section('shelves'),
   features: section('features'),
+  more: section('more'),
   mark: cut(/<svg viewBox="207 216 610 610"[\s\S]*?<\/svg>/, 'brand mark'),
   'track.js': asset('track.js'), 'kit.css': asset('kit/kit.css'), 'home.css': asset('home/front.css'), // the front page's own sheet; a page made before 1-1-2027 keeps home.css until it is made again
  
@@ -82,14 +83,18 @@ function page(c) {
   const code = c.code
     ? `<button class="code" id="code" type="button">Type <b>${esc(c.code)}</b> at sign up<i class="k-i k-i-copy" aria-hidden="true"></i></button>`
     : '';
+  // Everything in Pro as the front page has it, and what it is with this code: every code takes $5 off (creators.pro_offer).
+  const price = '<p class="price">$29.99 once. No subscription.</p>';
+  if (!parts.more.includes(price)) fail('index.html: the price under Everything in Tracka Pro changed; look at scripts/build-go.mjs.');
+  const more = c.code ? parts.more.replace(price, () => `<p class="price">$29.99 once. $24.99 with ${esc(c.code)}.</p>`) : parts.more;
   const faq = [
-    c.code ? `  <details><summary>What’s the code for?${plus}</summary><p>Type ${esc(c.code)} when you sign up, so we know ${esc(shown)} sent you.</p></details>` : '',
+    c.code ? `  <details><summary>What’s the code for?${plus}</summary><p>It takes $5 off Lifetime Pro. Type ${esc(c.code)} when you sign up, and we know ${esc(shown)} sent you.</p></details>` : '',
     '  ' + question('Is it free?'),
     '  ' + question('Is it on Android?'),
   ].filter(Boolean).join('\n');
   // Android has no app to type a code into: the bar says so, and its button is the waitlist (android.js takes the tap).
   const droid = `if(/Android/i.test(navigator.userAgent)||/[?&]preview_android=1(&|$)/.test(location.search)){(function(d){var c=d.getElementById('code'),n=d.createElement('span');n.className='only';n.textContent='iPhone only for now';if(c)c.parentNode.replaceChild(n,c);else d.querySelector('.who p').appendChild(n);d.querySelector('.get span').textContent='Get notified'})(document)}`;
-  const fill = { ...parts, reviews: reviewsFor(c), store, shown: esc(shown), face, code, faq, droid, label: esc(c.code ? `${shown}’s code and the way to the App Store` : `From ${shown}`) };
+  const fill = { ...parts, more, reviews: reviewsFor(c), store, shown: esc(shown), face, code, faq, droid, label: esc(c.code ? `${shown}’s code and the way to the App Store` : `From ${shown}`) };
   const html = frame.replace(/\{\{([a-z.]+)\}\}/g, (m, k) => (k in fill ? fill[k] : fail(`page.html asks for {{${k}}}, which nothing fills.`)));
   // Every store link on the page carries this creator's campaign and no other.
   const cts = [...html.matchAll(/apps\.apple\.com[^"]*?[?&](?:amp;)?ct=([^&"]+)/g)].map((m) => m[1]);
