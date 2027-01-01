@@ -198,13 +198,13 @@ main{display:block}
 .foil{position:relative}
 .foil::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;background:linear-gradient(100deg,#f25cc0,#8b74ff 26%,#2a9bff 50%,#00e1c9 74%,#f25cc0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 /* the binder's pages, a dot to a page, the accent drawn out over the one that is up (binder/page-dots) */
-.turns{position:relative;display:flex;justify-content:center;height:8px}
-.turns i{flex:none;width:8px;height:8px;margin:0 5.5px;border-radius:50%;background:#c5cbc8}
+.turns{position:relative;height:8px}
+.turns i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#c5cbc8;transition:transform .22s ease-out}
 .turns b{position:absolute;left:50%;top:0;width:20px;height:8px;margin-left:-10px;border-radius:4px;background:var(--accent-deep);transition:transform .22s ease-out}
 @media (max-width:999px){.turns{margin-top:22px}}
 /* On a desk: under the page itself, not under its cover. */
 @media (min-width:1000px){.turns{--w:min(38vw,57vh,600px);grid-area:1/2/5/3;align-self:center;justify-self:center;translate:calc(var(--w)*.0896) calc(var(--w)*.767 + 28px)}}
-@media (prefers-reduced-motion:reduce){.turns b{transition:none}}
+@media (prefers-reduced-motion:reduce){.turns i,.turns b{transition:none}}
 
 /* ---- TikTok's hold sheet (escape.js): pale, words flat, a creator's code large, the button to be held in the pink. The
    creator pages had it alone until 12-27, and the front page still showed the old black and rainbow one. */

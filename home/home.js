@@ -40,10 +40,15 @@
       new IntersectionObserver(function (es) { f(es[es.length - 1].isIntersecting); }, { threshold: share, rootMargin: margin || '0px' }).observe(el);
     }
 
-    // ---- the front binder's pages, a dot to each.
-    var first = document.getElementById('first'), turns = document.getElementById('turns'), many = first.querySelectorAll('k-page').length || first.count, up;
+    // ---- the front binder's pages, a dot to each: nine at most, the rest slide by, small at an end with more beyond it (the app's lib/page-dots).
+    var first = document.getElementById('first'), turns = document.getElementById('turns'), many = first.querySelectorAll('k-page').length || first.count, shows = Math.min(9, many), up;
     turns.innerHTML = Array(many + 1).join('<i></i>') + '<b></b>'; up = turns.lastChild;
-    function at(page) { up.style.transform = 'translateX(' + (page - (many + 1) / 2) * 19 + 'px)'; }
+    function at(page) {
+      var from = Math.max(0, Math.min(many - shows, page - 1 - (shows - 1) / 2)), x = function (i) { return 'translateX(' + (i - from - (shows - 1) / 2) * 19 + 'px)'; };
+      var edge = function (d) { return d < 0 ? 0 : Math.min(1, .5 + d / 4); };
+      for (var i = 0; i < many; i++) turns.children[i].style.transform = x(i) + ' scale(' + Math.min(from > 0 ? edge(i - from) : 1, from < many - shows ? edge(from + shows - 1 - i) : 1) + ')';
+      up.style.transform = x(page - 1);
+    }
     at(1); first.addEventListener('k-turn', function (e) { if (e.detail.page) at(e.detail.page); });
 
     // ---- the pictures made here: the nine on the desk, and the pages, built a screen before they are seen.

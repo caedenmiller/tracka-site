@@ -12,9 +12,15 @@
   // ---------------------------------------------------------------- pictures
   var SCENES = { ember: ['#b0507c', '#f2a06e', '#5a2430'], moon: ['#3a5590', '#7fd0dc', '#1b4458'], storm: ['#9a9cae', '#eec38a', '#c79a48'], night: ['#d1aafc', '#b085c2', '#563f8a'], sea: ['#4a6786', '#7c9fb0', '#2c6a80'], blossom: ['#d3c6e6', '#e3cfe2', '#a9cc92'], forest: ['#8cc27c', '#b5dc9a', '#3f7f58'],
     // Pages copied from collectors' own, each with a sheet painted for it (lib/michi-pages SHEETS).
-    fall: ['#c9622a', '#e89a3c', '#b8502a'], wires: ['#22b6e5', '#bbd6e6', '#d0dbe3'], city: ['#534b53', '#423b4a', '#4a3a41'], lagoon: ['#4f96cf', '#cda37e', '#8f886b'] };
-  // The pockets the moon runs across with its seams closed (lib/michi-pages).
-  var LINKED = { moon: [1, 3, 4, 5, 7], fall: [0, 1, 7, 8], wires: [1, 2, 4, 5], city: [0, 3, 2, 5], lagoon: [1, 2, 4, 5, 7, 8] };
+    fall: ['#c9622a', '#e89a3c', '#b8502a'], wires: ['#22b6e5', '#bbd6e6', '#d0dbe3'], city: ['#534b53', '#423b4a', '#4a3a41'], lagoon: ['#4f96cf', '#cda37e', '#8f886b'],
+    // His walkthroughs' pages, a place or a fight from the games (the same file, WALKED).
+    'new-bark': ['#6a9162', '#8ca46e', '#dee7de'], red: ['#bcc4c9', '#c2cbd2', '#dee6df'], twinleaf: ['#9cd2a0', '#9ec498', '#928f89'], league: ['#888b9d', '#c5a287', '#dfe6df'], verity: ['#679095', '#629c80', '#dee7de'],
+    cheryl: ['#82b47a', '#93af86', '#dee6df'], cynthia: ['#89aba9', '#8bac99', '#b2c6bd'], littleroot: ['#79a88a', '#7ab498', '#dee7df'], 'groudon-kyogre': ['#c8826a', '#dee6df', '#8f92ad'], lati: ['#c3d0d2', '#dee6df', '#b8d3bd'] };
+  // The pockets a picture runs across with its seams closed (lib/michi-pages). A page of two pictures that touch has a list for each.
+  var LINKED = { moon: [1, 3, 4, 5, 7], fall: [0, 1, 7, 8], wires: [1, 2, 4, 5], city: [0, 3, 2, 5], lagoon: [1, 2, 4, 5, 7, 8],
+    'new-bark': [0, 1, 2, 3, 4, 5], red: [0, 1, 3, 4], twinleaf: [6, 7], league: [[0, 1], [4, 5]], verity: [0, 1, 2, 3, 4, 5], cynthia: [[1, 2, 4, 5], [7, 8]], littleroot: [0, 1, 2, 3, 4, 5], 'groudon-kyogre': [[0, 1], [7, 8]], lati: [[0, 1], [7, 8]] };
+  // Those whose picture stops at the cards: a turned back shows its cards too, or their pockets would be empty.
+  var BARE = /^(new-bark|red|twinleaf|league|verity|cheryl|cynthia|littleroot|groudon-kyogre|lati)$/;
   // Three sizes of each: a spine's or a turned back's (280), a phone's (640), the picture itself (960).
   var scene = function (k, px) { return BASE + 'art/' + k + (px <= 300 ? '-s' : px <= 900 ? '-m' : '') + '.webp'; };
   var DPR = window.devicePixelRatio || 1;
@@ -112,7 +118,8 @@
     }).join('');
   }
 
-  // One page's nine pockets. `back`: as it is seen turned, nearly edge-on: no cards on a scene.
+  // The small picture (264) is a hair under a pocket of a 390 to 402 wide phone, and half the weight of the next: asked for at .92 it gets it.
+  // One page's nine pockets. `back`: as it is seen turned, nearly edge-on: no cards on a scene that is under them too.
   function pockets(page, wide, back) {
     var d = page.dataset, ids = (d.cards || '').split(',').map(function (s) { return s.trim(); }), tones = SCENES[d.scene], out = '';
     var bg = tones ? 'background-image:url(' + scene(d.scene, back ? 0 : wide * 0.9 * DPR) + ');' : '';
@@ -130,12 +137,14 @@
       out += '<div class="k-pk" style="--i:' + i + ';left:' + pct(PAD + c * STEP) + ';top:' + pct(PAD + r * STEPY) + '">' +
         (st ? '<i class="k-sc" style="background-image:url(' + esc(st.url) + ');background-size:calc(var(--p)*' + st.W.toFixed(4) + ') calc(var(--p)*' + st.H.toFixed(4) + ');background-position:calc(var(--p)*' + (-st.X - c * (1 + SEAM)).toFixed(4) + ') calc(var(--p)*' + (-st.Y - r * (R + SEAM)).toFixed(4) + ')"></i>'
           : tones ? '<i class="k-sc" style="background-color:' + tones[r] + ';' + bg + 'background-position:' + c * 50 + '% ' + r * 50 + '%"></i>' : '') +
-        (id && !(back && tones) ? img(id, wide * P, '', miss ? ' class="k-miss"' : '') + '<i></i>' : '') + '</div>';
+        (id && !(back && tones && !BARE.test(d.scene)) ? img(id, back ? 1 : wide * P * .92, '', miss ? ' class="k-miss"' : '') + '<i></i>' : '') + '</div>';
     }
     // Pockets joined into one picture: each goes on to the middle of the gaps round it.
     var link = tones && LINKED[d.scene];
-    if (link) out += cells(link, link.filter(function (s) { return back || (!ids[s] && !strips.some(function (t) { return s >= t.a && s <= t.b; })); }), function (i, x, y) {
-      return bg + 'background-position:' + pct(-x) + ' ' + pct(-y);
+    if (link) (link[0].length ? link : [link]).forEach(function (one) {
+      out += cells(one, one.filter(function (s) { return back || (!ids[s] && !strips.some(function (t) { return s >= t.a && s <= t.b; })); }), function (i, x, y) {
+        return bg + 'background-position:' + pct(-x) + ' ' + pct(-y);
+      });
     });
     return out;
   }
