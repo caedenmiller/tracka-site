@@ -41,7 +41,7 @@
    While the binder loads, the cover's shape holds its place.
    A picture on the cover (12-23): binder.cover is the app's cover word as saved
    (binders.cover_set_id, next/lib/cover-art.ts): `scene:<name>` a painted page, `scene:card-<id>@x.y.w`
-   a card, either with `:<sticker>` after it. It is bound round the whole board, spine and edge, as
+   a card, `scene:photo-<owner>.<file>` a photo of their own (1-1), each with `:<sticker>` after it where one was picked. It is bound round the whole board, spine and edge, as
    binder-art.tsx CoverPrint draws it. A word not known here, or a picture that doesn't load, is the
    plain coloured cover. A server that doesn't send `cover` changes nothing.
    Page turns (12-03, his ask: "look just like it does on the app"): binder-frame.tsx and binder-art.tsx
@@ -69,6 +69,7 @@
   var handle = param('u'), slug = param('b');
   var valid = /^[a-z0-9_]{3,24}$/.test(handle) && /^[a-z0-9-]{1,60}$/.test(slug);
   var API = 'https://xnqpgtpgzpctuyretdwe.supabase.co/functions/v1/public-binder';
+  var PHOTOS = 'https://xnqpgtpgzpctuyretdwe.supabase.co/storage/v1/object/public/cover-photos/';
   var STORE = 'https://apps.apple.com/app/apple-store/id6778956833?pt=129011221&ct=';
   var android = /Android/i.test(navigator.userAgent) || /[?&]preview_android=1(&|$)/.test(location.search);
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
@@ -124,6 +125,9 @@
     var art = coverParts(word).art;
     if (!art) return null;
     if (has(SCENES, art)) return { tones: SCENES[art].slice(0, 3), src: ['/art/covers/' + art + '.webp?v=2'], edge: SCENES[art][3] };
+    // Their own photo, shown to everyone (1-1): cut to the cover by the app, so it lies over all of it. Ink under it until it is in.
+    var own = /^photo-([0-9a-f-]{36})\.([0-9a-f-]{36}\.(?:jpg|png))$/.exec(art);
+    if (own) return { src: [PHOTOS + own[1] + '/' + own[2]], edge: '#33373d' };
     var m = /^card-([\w.%!?-]{1,40})@(\d{1,3})\.(\d{1,3})\.(\d{1,4})$/.exec(art);
     if (!m) return null;
     var x = m[2] / 1000, y = m[3] / 1000, cw = m[4] / 1000;
