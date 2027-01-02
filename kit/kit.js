@@ -285,9 +285,11 @@
       this.leaves.forEach(function (l, i) {
         var place = me.loop ? base - 2 + ((i - base + 2) % n + n) % n : i, k = place - base, o = k < 0 ? 1 : k > 0 ? 0 : over;
         var a = open * o;
-        if (k === 0 || (k === 1 && over > 0)) me.fill(i); if ((k === 0 && o > 0) || (k === -1)) me.fill(i, true);
+        // Opened on its first page nothing has been turned yet: the left is the inside of the cover, as in the app (1-1). Once round, it is where it was turned to.
+        var turned = place >= 0;
+        if (k === 0 || (k === 1 && over > 0)) me.fill(i); if ((k === 0 && o > 0) || (k === -1 && turned)) me.fill(i, true);
         // Under a shut cover nothing shows; past the next page nothing shows; behind the last one turned nothing shows.
-        me.leaf(l, a, sw > 0 && o < 1 && (k === 0 || (k === 1 && over > 0)), o > 0 && (k === 0 || k === -1), k === 0 ? (o > 0 ? 130 : 40) : k > 0 ? 30 - k : 104 + k);
+        me.leaf(l, a, sw > 0 && o < 1 && (k === 0 || (k === 1 && over > 0)), turned && o > 0 && (k === 0 || k === -1), k === 0 ? (o > 0 ? 130 : 40) : k > 0 ? 30 - k : 104 + k);
         var s = o > 0 && o < 1 ? a / EDGE : k === 0 && sw < 1 ? clamp((sw - 0.5) * 2, 0, 1) : 0;
         if (l.s !== s && l.sheen) { l.s = s; l.sheen.style.transform = 'translateX(' + (347.6 - 479.4 * s) + '%) skewX(-12deg)'; }
       });
