@@ -182,9 +182,10 @@
       if (still) {
         this.appendChild(still);
         // Landed on shut (1-1, his note), the still is its cover and goes once the cover's own picture is in. It opens when the first page's pictures are, or soon after.
-        var shut = this.auto && this.home < 1, load = function (i) { i.loading = 'eager'; return i.decode ? i.decode() : 0; }, gone = function () { still.remove(); };
+        var shut = this.auto && this.home < 1, load = function (i) { i.loading = 'eager'; return i.decode ? i.decode() : 0; }, gone = function () { o.style.visibility = ''; still.remove(); };
         var first = this.leaves[0].front, done = function () { if (!shut) gone(); else if (me.held) { me.held = false; if (me.seen) me.plan(); } }, urls = [].map.call(first.querySelectorAll('img'), load);
-        if (shut) { this.held = true; Promise.all([].map.call(this.cover.front.querySelectorAll('img'), load)).then(gone, gone); setTimeout(done, 2500); }
+        // Not drawn until its cover's picture is in: the still can come a moment after the page, and the plain pink cover stood there (1-1).
+        if (shut) { this.held = true; o.style.visibility = 'hidden'; urls.push(Promise.all([].map.call(this.cover.front.querySelectorAll('img'), load)).then(gone, gone)); setTimeout(function () { gone(); done(); }, 2500); }
         var bg = SCENES[pages[0].dataset.scene]; if (bg) { var b = new Image(); b.src = scene(pages[0].dataset.scene, wide * 0.9 * DPR); urls.push(b.decode()); }
         Promise.all(urls).then(done, done);
       }
