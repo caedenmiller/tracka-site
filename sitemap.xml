@@ -2,173 +2,333 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gettracka.com/shows/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/alabama/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/alaska/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/arizona/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/arkansas/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/california/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/colorado/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/connecticut/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/delaware/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/florida/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/georgia/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/hawaii/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/idaho/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/illinois/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/indiana/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/iowa/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/kansas/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kentucky/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/louisiana/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/maine/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/maryland/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/massachusetts/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/michigan/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/minnesota/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/mississippi/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/missouri/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/nevada/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/new-hampshire/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/new-jersey/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-mexico/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/new-york/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/north-carolina/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-dakota/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/ohio/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/oklahoma/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/oregon/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/pennsylvania/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/rhode-island/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/south-carolina/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/south-dakota/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/tennessee/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/texas/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/utah/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/vermont/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/virginia/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/washington/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington-dc/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/wisconsin/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/alabama/the-flip-trade-show-cullman/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/alabama/the-flip-trade-show-millbrook/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/alabama/the-flip-trade-show-trussville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/alaska/collectors-of-the-north-card-show-anchorage/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/520-hobby-hangout-tucson/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/az-vendor-hall-card-show-surprise/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/cardfix-tcg-expo-glendale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/cardichu-expo-arizona-scottsdale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/chandler-gilbert-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/pika-slab-trading-card-show-phoenix/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/power-card-show-at-marriott-phoenix-chandler/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/power-card-show-gilbert/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/power-tcg-card-show-gilbert/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/prescott-trading-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/red-rock-collectors-sports-and-tcg-expo-scottsdale-2/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/saguaro-card-show-phoenix/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/scottsdale-tcg-day-out-and-thrifty-market/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/the-520-card-show-tucson/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/arizona/the-arizona-hobby-expo-glendale/</loc>
@@ -177,7 +337,42 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/arizona/the-cactus-tcg-show-phoenix/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/the-collectors-grid-card-show-mesa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/the-ultra-show-scottsdale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/west-tucson-card-show-sat-and-sun/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/west-tucson-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/west-valley-card-rally-goodyear/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/west-valley-desert-dawg-card-show-glendale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/arizona/west-valley-tcg-expo-buckeye/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -191,6 +386,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/arkansas/the-syndicate-market-pop-up-cabot/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/california/auburn-trading-card-show/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
@@ -198,6 +398,31 @@
   <url>
     <loc>https://gettracka.com/shows/california/card-party-gen-san-diego-chula-vista/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/card-show-santee/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/cardshow-con-santa-clara/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/coastal-collectors-expo-escondido/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/collab-pop-up-citrus-heights/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/collective-hub-card-show-san-gabriel/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -211,8 +436,138 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/california/cvc-show-fresno-clovis/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/cvc-show-merced/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/cvc-show-modesto/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/dave-and-busters-card-show-san-diego/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/east-bay-card-show-burlingame/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/east-bay-card-show-san-jose/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/east-bay-card-show-santa-clara/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/east-county-card-show-el-cajon/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/front-row-card-show-pasadena/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/front-row-card-show-san-diego/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/hall-of-cards-tcg-show-sacramento/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/king-of-cards-trading-cards-and-collectibles-tracy/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/la-card-expo-woodland-hills/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/maximum-card-show-torrance/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/california/monterey-bay-card-show-x-crispy-cardboard/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/northern-cali-card-show-redding/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/sacramento-trading-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/soco-after-dark-ontario/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/spotlight-card-show-pomona/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/sura-card-show-chula-vista/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/taylor-trades-card-and-memorabilia-show-santa-rosa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/tcg-now-burlingame/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/tcg-verse-walnut-creek/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/the-bamville-show-pleasanton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/the-showcase-card-show-anaheim/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/ventura-county-card-show-thousand-oaks/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/california/west-coast-hobby-expo-lakewood/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -246,6 +601,31 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/colorado/trading-card-con-colorado-springs/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/cardboard-culture-guilford-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/cardboard-culture-rocky-hill-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/connecticuts-biggest-free-admission-card-show-waterbury/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/ct-card-show-kickoff-trumbull/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/connecticut/danbury-card-show/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
@@ -261,8 +641,28 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/connecticut/gold-coast-card-show-stamford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/greenwich-ct-pokemon-and-sports-card-show-the/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/hamden-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/connecticut/hard-hittin-at-foxwoods-casino-mashantucket/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/hard-hittin-the-truck-bar-berlin/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -273,6 +673,36 @@
   <url>
     <loc>https://gettracka.com/shows/connecticut/northeast-sports-card-expo-stamford-ct/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/poke-palooza-pokemon-comics-and-collectibles-south-windsor/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/stacked-hits-pokemon-trade-night-at-lotus-games-colchester/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/the-151-cardshow-middletown/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/treehouse-sports-cards-and-pokemon-show-shelton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/connecticut/wmcs-sonnys-place-somers/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/delaware/cardfest-expo-delaware-newark/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -291,13 +721,128 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-card-show-aventura-north-miami-beach/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-card-show-miami/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-card-show-sunrise/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-deerfield-deerfield-beach/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-expo-pembroke-pines/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-fort-myers/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-jacksonville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-pokemon-card-show-altamonte-springs/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-pokemon-card-show-jacksonville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cardichu-pokemon-card-show-west-palm-beach/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/cards-after-dark-north-lauderdale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/chasing-rarity-tcg-trade-night-at-collectors-miami/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/clearwater-bay-area-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/collect-a-con-tampa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/florida/collector-town-pensacola/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/florida/collectors-key-sarasota/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/grail-kingdom-card-and-collectibles-show-the-melbourne-2/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/grail-kingdom-card-and-collectibles-show-the-melbourne-3/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/gulf-coast-card-expo-pinellas-park/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/gulf-coast-grails-pokemon-and-tcg-card-show-new-port-richey/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/hobby-con-usa-boca-raton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/hobby-con-usa-naples/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/hobby-con-usa-university-of-miami-lakeside-expo-coral-gables/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/florida/jacksonville-collectors-summit-by-sports-wax/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/mad-decks-card-show-miami-springs/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -311,13 +856,203 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/florida/pga-sports-and-tcg-show-palm-beach-gardens/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/pokeanime-sarasota/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/pokemon-market-jacksonville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/polkemon-midweek-card-show-lakeland/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/red-rock-collectors-sports-and-tcg-expo-ft-fort-lauderdale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/river-city-card-show-jacksonville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/singature-card-show-jacksonville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/florida/soflo-card-show-fort-pierce/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/florida/stuart-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/tampa-bay-trade-night-market/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/tcg-haus-party-tampa-pokemon-and-tcg-trade-night/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/tcg-midweek-card-show-clermont-janurary-13th/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/tcg-midweek-card-show-pre-cac-show-plant-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/that-collector-show-lakeland/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/that-collector-show-orlando/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/the-2nd-annual-wellington-new-year-sports-and/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/the-collectors-convention-tampa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/the-hobby-card-show-fort-lauderdale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/the-official-miami-tcg-trade-night-collectors/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/the-syndicate-trade-show-tampa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/top-notch-card-show-coral-springs/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/florida/winter-haven-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/atlanta-pokemon-regional-championships/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/atlanta-tcg-con-xvi-stone-mountain/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/atlanta-tcg-con-xvii-stone-mountain/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/card-show-at-alee-shriners-savannah/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/cartersville-with-the-flow-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/ccs-card-show-xii-stone-mountain/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/collect-a-con-atlanta/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/georgia/collectors-quest-atlanta/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/garden-city-sports-card-and-collectible-expo-grovetown/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/lowcountry-card-market-garden-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/the-flip-trade-show-columbus/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/the-flip-trade-show-dalton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/the-flip-trade-show-perry/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/georgia/the-syndicate-trade-show-alpharetta/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/hawaii/hawaii-pop-con-honolulu/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/hawaii/hawaii-shows-collectors-show-honolulu/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/idaho/boise-card-and-collectibles-show-nampa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/idaho/boise-card-and-collectibles-show/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -331,8 +1066,33 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/illinois/bst-pokemon-tcg-and-sports-card-show-carpentersville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/collect-a-palooza-ultimate-collectibles-expo-addison/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/collectors-vault-show-night-market-schaumburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/illinois/harper-college-pokemon-tcg-and-sports-card-show-palatine/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/hobby-show-new-years-card-bonanza-vernon-hills/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/kappa-collectibles-weekend-card-show-crystal-lake/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -351,8 +1111,48 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/illinois/premier-card-shows-dupage-county-wheaton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/premier-card-shows-hard-rock-casino-rockford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/premier-card-shows-hollywood-casino-aurora/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/premier-card-shows-kane-county-day-st-charles/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/premier-card-shows-rockford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/stockroom-collectibles-card-fest-oak-lawn/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/the-collinsville-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/illinois/the-corn-belt-card-show-cross-county-mall-mattoon/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/illinois/the-syndicate-trade-show-chicago-schaumburg/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -363,6 +1163,16 @@
   <url>
     <loc>https://gettracka.com/shows/indiana/bloomington-in-card-show/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/indiana/brown-county-sports-and-tcg-expo-nashville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/indiana/collectors-palooza-at-the-indiana-state-indianapolis/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -391,6 +1201,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/indiana/mobleys-card-show-seymour/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/indiana/noblesville-card-show-moose-lodge/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/indiana/richmond-in-card-show/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
@@ -401,13 +1221,113 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/indiana/shipshewana-card-fest/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/indiana/southwest-indiana-card-show-evansville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/iowa/capital-city-card-con-des-moines/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/iowa/great-river-card-shows-dubuque/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/iowa/great-river-card-shows-quad-cities-davenport/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/iowa/great-river-card-shows-quad-cities-expo-davenport/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/iowa/jc-shows-card-and-collectibles-show-cedar-rapids/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/iowa/jc-shows-card-and-collectibles-show-clive/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/iowa/jc-shows-card-and-collectibles-show-davenport/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/iowa/jc-shows-card-and-collectibles-show-iowa-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/kansas/camptown-card-show-by-four-states-card-shows-frontenac/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kansas/g-a-s-card-show-overland-park/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kansas/g-a-s-card-show-shawnee/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kansas/kansas-card-show-weekend-wichita/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kansas/kansas-card-show-wichita/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kentucky/lexington-ky-sports-cards-and-collectibles-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kentucky/lynn-family-stadium-card-show-louisville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kentucky/pokeanime-owensboro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/kentucky/the-tcg-pokemon-regional-2-day-card-expo-at-the-lexington/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/louisiana/louisiana-card-con-gonzales/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/louisiana/louisiana-card-con-mandeville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/louisiana/the-parish-card-show-slidell/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -422,7 +1342,12 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/maryland/apex-tcg-show-linthicum-heights-md/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/beltway-card-show-rockville-md/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -431,8 +1356,53 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/maryland/frederick-sports-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/gaithersburg-sports-pokemon-tcg-and-toy-hobby/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/maryland/hagerstown-sports-card-and-tcg-show/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/micopops-presents-courts-and-cards-tcg-show-white-marsh/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/mintd-card-show-lunar-fest-gaithersburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/smooches-w-poke-pooches-card-show-and-photo-frederick/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/the-berry-best-card-show-yoomiez-x-703-events-linthicum-heights-2/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/the-dmv-pokemon-tcg-show-columbia/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/the-odd-card-show-dundalk/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/maryland/the-sweetheart-market-rockville/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -451,6 +1421,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/massachusetts/495-card-show-craftroots-brewing-milford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/massachusetts/big-m-luther-king-day-pokemon-and-tcg-show-mansfield/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
@@ -458,6 +1433,66 @@
   <url>
     <loc>https://gettracka.com/shows/massachusetts/cardboard-promotions-big-sports-card-and-more-marlboro/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/cardivalle-at-dorchester-brewing-company-boston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/cardivalle-collectors-corner-at-time-out-market-boston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/cardivalle-fenway-time-out-market-takeover-boston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/cards-after-dark-card-show-taunton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/cards-after-dark-presents-good-morning-cards-kingston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/catch-em-card-show-and-dynamic-card-collectors-auburn/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/catch-em-card-show-ma-auburn/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/commonwealth-card-con-billerica/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/dmc-night-market-lee/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/dmc-pokemon-outlet-vol-card-show-lee/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/friday-night-in-beachmont-revere/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/friday-night-rockland-trading-card-show-monthly/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -471,23 +1506,98 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/massachusetts/kappa-kingdom-card-expo-monson/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/kidzwithadultmoney-more-than-just-a-card-show-chelmsford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/ktd-card-show-plymouth/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/mass-tcg-card-show-northampton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/mill-city-card-show-lowell/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/new-england-card-house-danvers/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/new-england-card-house-pokemon-card-show-burlington/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/new-englands-biggest-free-admission-pokemon-and-marlboro-2/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/massachusetts/new-englands-biggest-free-admission-pokemon-and-marlboro/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/massachusetts/new-englands-card-con-dartmouth/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://gettracka.com/shows/massachusetts/new-years-day-pokemon-and-tcg-show-dedham/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://gettracka.com/shows/massachusetts/northeast-collectors-fest-show-abington/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/massachusetts/northeast-sports-card-expo-marlborough-ma-marlboro/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/pay-it-forward-card-show-leominster/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/pokemon-express-north-andover/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/pokemon-league-card-show-peabody/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/rockland-card-show-every-two-weeks/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/south-shore-card-show-weymouth/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/spindle-city-south-coast-fall-river/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/supernova-elite-card-expo-billerica/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -497,12 +1607,12 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/massachusetts/the-best-flippin-card-show-monthly-mixer-woburn/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/massachusetts/the-best-flippin-card-show-the-grading-authority-north-andover/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -513,6 +1623,31 @@
   <url>
     <loc>https://gettracka.com/shows/massachusetts/the-better-card-show-quincy/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/the-big-free-admission-sports-card-and-more-show-marlboro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/the-boston-dedham-sunday-night-pokemon-and-tcg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/the-cambridge-local-showcase/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/the-collector-expo-medford-boston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/the-collector-expo-medford/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -531,8 +1666,133 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/massachusetts/turtle-boyz-show-malden/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/western-ma-card-shows-chicopee/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/massachusetts/wmcs-cards-past-curfew-ludlow/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/michigan/great-lakes-regional-sports-card-show-kalamazoo/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/michigan/michigan-card-expo-novi/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/michigan/the-poke-place-card-show-westland/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/michigan/the-syndicate-trade-show-detroit-waterford-township/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/minnesota/fargo-moorhead-monthly-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/minnesota/minnesota-card-show-monthly-brooklyn-center/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/mississippi/1st-east-mississippi-card-and-collectibles-show-louisville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/mississippi/5-star-card-show-kickoff-gulfport/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/mississippi/magnolia-tcg-expo-jackson/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/missouri/city-card-show-st-louis/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/missouri/elite-collectibles-tcg-vendor-expo-arnold/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/missouri/four-states-card-show-joplin/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/missouri/g-a-s-card-show-lees-summit/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/missouri/pokeanime-st-louis/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/missouri/the-syndicate-trade-show-kansas-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/missouri/trading-card-con-kansas-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/nevada/cardshow-con-reno/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/nevada/front-row-card-show-las-vegas/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/nevada/next-level-card-show-las-vegas/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/nevada/sin-city-card-show-henderson/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/nevada/the-syndicate-trade-show-las-vegas/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/nevada/vault-city-card-show-reno/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-hampshire/catch-em-card-show-on-the-road-new-bedford/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -541,8 +1801,58 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-hampshire/lot-of-cards-thursday-night-show-hollis/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-hampshire/mythic-collectibles-card-show-hooksett/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-hampshire/paugus-bay-collecta-con-gilford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-hampshire/shinycon-pokemon-card-show-on-the-road-nashua/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-hampshire/sunday-funday-hudson/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-hampshire/the-603-card-show-axe-and-ale-trade-night-gilford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-hampshire/the-603-card-show-midweek-special-smittys-cinema-tilton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-hampshire/the-collector-expo-portsmouth/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/apex-tcg-show-cherry-hill-card-show-cherry-hill-township/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-jersey/apex-tcg-show-cherry-hill-nj-cherry-hill-township/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/apex-tcg-show-princeton-card-show-plainsboro-township/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -551,18 +1861,78 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-jersey/apex-tcg-show-teaneck-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/bergen-county-card-and-collectibles-show-midland-park/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/brotherly-love-card-show-sj-collingswood/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/collector-roadshow-trading-card-show-union/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-jersey/evolving-tcg-jersey-city-show/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-jersey/evolving-tcg-jersey-city-two-days-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-jersey/fire-sale-tcg-card-show-cherry-hill-township/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/gloucester-county-card-show-deptford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/mikey-j-sports-show-beach-haven/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/morris-county-card-show-parsippany-troy-hills/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/morris-county-card-show-rockaway/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/national-card-sharks-expo-randolph/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/new-jersey/nerd-force-fan-fest-episode-vineland/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/rk-sports-card-and-pokemon-show-bordentown/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/sports-cards-collectibles-non-sports-and-pokemon-freehold/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -586,8 +1956,53 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-jersey/the-big-show-card-show-free-admission-edison/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/the-big-show-card-show-free-admission-piscataway/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-jersey/the-cardtel-classics-card-show-princeton/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/the-tuesday-night-show-pequannock-township/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/thursday-night-tcgfest-and-sports-card-show-secaucus/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-jersey/totowa-sports-cards-and-pokemon-tcg-monthly-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-mexico/new-mexico-card-show-albuquerque/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-mexico/trading-card-con-albuquerque/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/albany-sports-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/apex-tcg-show-long-island-card-show-melville/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -596,13 +2011,88 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-york/apex-tcg-show-white-plains-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/archive-day-tcg-show-garden-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/axis-card-show-bay-shore/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/babylon-sports-card-show-presented-by-behind-the/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/bazooka-greg-card-show-east-islip/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/behind-the-diamond-cards-presents-the-tgif-hicksville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-york/bk-tcg-show-brooklyn-ny/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-york/bkcardexpo-x-fivetowns-card-show-woodmere/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-york/buffalo-sports-card-and-tcg-expo/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/capital-region-card-show-albany/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/card-clash-expo-brooklyn-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/cardblast-night-show-medford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/cardblast-show-smithtown/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/cardblast-trade-heaven-medford/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/clifton-park-sports-card-and-tcg-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/collectors-arena-showdown-staten-island/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/crossgates-mall-card-show-albany-new-york/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -616,8 +2106,38 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-york/li-tcg-show-melville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/matty-steven-sports-cards-pokemon-mall-show-show-staten-island/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/matty-steven-sports-cards-pokemon-tcg-show-staten-island/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/mid-island-tcg-show-hicksville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-york/mint-n-mythic-trading-card-show-port-washington/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/ne-tcg-show-tarrytown/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/new-york-tcg-show-white-plains/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -626,8 +2146,33 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-york/poke-city-card-show-queens/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/pokeanime-rochester-henrietta/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/press-play-card-show-brooklyn/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/prince-ufo-cardshow-albany-ny/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/project-tcg-card-show-at-queens-center-mall/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-york/queens-card-show-presented-by-cards-corner/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -636,8 +2181,43 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/new-york/rip-and-flip-card-show-in-albany-ny/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/rpc-tcg-monthly-rochester/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/saratoga-sports-card-and-tcg-show-saratoga-springs/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/schenectady-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/south-shore-showdown-card-show-westbury/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/summit-card-show-new-york-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/new-york/the-collectors-clubhouse-clifton-park/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/new-york/thursday-night-cards-after-dark-westbury/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -646,8 +2226,68 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/north-carolina/757-card-show-goldsboro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/asheville-card-show-febuary-free-admission/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/asheville-card-show-free-admission/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/capital-city-sports-pokemon-tcg-and-toys-raleigh/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/ccs-card-show-vi-raleigh/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/ccs-card-show-vii-raleigh/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/free-pokemon-and-sports-card-show-charlotte-nc-indian-trail/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/geekd-out-card-show-charlotte/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/kvegas-card-show-greensboro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/north-carolina/legacycardpromotions-180-table-card-show-mebane/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/marion-card-and-collectibles-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/nc-collectors-roadshow-raleigh/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/raleigh-tcg-con-xvii/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -656,13 +2296,113 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/north-carolina/the-bullpen-card-show-newton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/the-north-charlotte-card-show-a-lovely-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-carolina/the-north-charlotte-card-show-new-year-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-dakota/eclipse-card-show-bismarck/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/north-dakota/midtown-card-market-grand-forks/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/broadview-heights-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/ohio/buckeye-card-show-v2-600-tables-columbus/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/ohio/darke-county-card-show-greenville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/first-city-card-show-marietta/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/great-northern-card-show-north-olmsted/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/grove-city-card-fest/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/kent-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/kirtland-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/kirtland-xl-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/pokeanime-cleveland-westlake/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/pokeanime-hebron-cincinnati-hamilton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/southern-park-mall-card-show-boardman/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/ohio/the-findlay-card-show/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/the-grail-card-expo-toledo/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/the-ohio-state-card-show-columbus/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/ohio/twinsburg-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/oklahoma/breakpoint-card-show-edmond/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -681,13 +2421,38 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/oklahoma/trading-card-con-oklahoma-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/oklahoma/trading-card-con-tulsa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/oregon/cherry-city-cards-and-collectibles-show-salem/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/oregon/emerald-city-card-show-portland-hyatt-regency/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/oregon/emerald-city-card-show-portland/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/oregon/front-row-card-show-portland/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/oregon/josephine-county-card-show-grants-pass/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -701,13 +2466,63 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/oregon/rose-city-card-show-valentines-edition-portland/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/oregon/trading-card-con-portland/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/oregon/west-van-card-show-hillsboro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/pennsylvania/apex-tcg-show-king-of-prussia-pa/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/berrywells-tcg-collective-leola/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/bucks-county-card-show-warminster/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/card-and-collectible-show-dover/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/cardfest-expo-philadelphia/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/castle-shannon-pokemon-one-piece-and-tcg-show-pittsburgh/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/denver-pa-sports-card-hobby-and-collectibles/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/dragonknight-card-fest-allentown/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/pennsylvania/elite-tcg-card-show-king-of-prussia/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -716,8 +2531,28 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/pennsylvania/fishtown-card-show-philadelphia/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/pennsylvania/harrisburg-city-card-show/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/harrisburg-sports-card-and-tcg-show-enola/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/kop-card-show-king-of-prussia/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/lancaster-stormers-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -726,8 +2561,43 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/pennsylvania/mifflin-county-sports-card-and-tcg-show-reedsville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/mintypop-camp-hill-pa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/mintypop-carlisle-pa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/mintypop-middletown-pa/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/pittsburgh-card-night-the-waterfront-homestead/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/poppel-sports-card-pokemon-tcg-show-exton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/pennsylvania/riverbank-tcg-show-chester/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/shippensburg-sports-card-tcg-show-xv/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -756,6 +2626,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/pennsylvania/tcg-meet-up-sports-and-pokemon-card-show-lebanon/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/pennsylvania/the-big-show-card-show-lehigh-valley-mall-fullerton/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
@@ -763,6 +2638,11 @@
   <url>
     <loc>https://gettracka.com/shows/pennsylvania/the-ches-mont-card-show-pottstown/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/pennsylvania/the-mall-at-robinson-card-show-robinson-township/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -781,13 +2661,48 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/pennsylvania/uniontown-mall-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/rhode-island/card-culture-expo-warwick/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/rhode-island/cranston-sports-card-show/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/rhode-island/new-england-for-the-hobby-monthly-sports-and-north-smithfield/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/rhode-island/new-england-for-the-hobby-presents-poke-vault-north-smithfield/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/rhode-island/ocean-state-card-con-play-trade-and-collect-warwick/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/rhode-island/on-the-level-card-show-west-greenwich/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/rhode-island/pawtucket-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/rhode-island/third-thursday-of-the-month-sports-card-show-woonsocket/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -826,8 +2741,38 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/south-carolina/conway-sc-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/south-carolina/epic-card-shows-myrtle-beach/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/south-carolina/florence-card-fest/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/south-carolina/greenville-sports-cards-tcg-and-pokemon-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/south-carolina/pokeanime-richburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/south-carolina/swamp-fox-card-show-summerville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/south-carolina/westgate-hobby-market-featuring-sports-cards-spartanburg/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -842,7 +2787,52 @@
   </url>
   <url>
     <loc>https://gettracka.com/shows/tennessee/johnson-city-mall-card-show/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/tennessee/knoxville-card-show-at-knoxville-expo-2-day/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/tennessee/trainer-con-memphis/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/tennessee/uc-cards-sports-and-pokemon-card-show-chattanooga/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/tennessee/uc-cards-sports-and-pokemon-card-show-knoxville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/tennessee/uc-cards-sports-and-pokemon-card-show-mcminnville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/tennessee/volcanic-card-show-morristown/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/4-corners-card-show-live-oak/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/aggieland-card-show-college-station/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/amarillo-cards-only-show/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -856,6 +2846,31 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/texas/arlington-card-show-pop-up-meadowbrook-center/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/atx-card-show-austin/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/atx-north-card-show-belton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/austin-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/card-stadium-expo-forney/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/texas/cardboard-collectors-show-fri-night-katy-mini/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
@@ -866,8 +2881,33 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/texas/cardichu-houston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/cards-on-the-harbor-rockwall/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/clutch-city-card-show-pasadena/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/texas/collect-em-on-the-brazos-card-show-waco/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/collectors-catch-card-show-granbury/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/collectors-co-op-bryan/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -876,13 +2916,28 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/texas/dfw-card-show-abilene/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/texas/dfw-card-show-midland/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/texas/dragon-card-show-bryan/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/texas/eado-card-show-houston/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/final-evolution-card-show-humble/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -896,6 +2951,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/texas/grand-prairie-card-show-free-admission/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/texas/houston-syndicate-new-years/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
@@ -906,8 +2966,123 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/texas/htx-card-show-montgomery/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/htx-sports-card-show-humble/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/texas/kantos-finest-card-show-ntx-arena-lewisville/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/legends-card-con-houston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/live-oak-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/luckypennys-cars-and-cards-dallas/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mansfield-card-show-venus/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mcqueeney-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mini-tcg-show-haltom-city/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mom-and-pop-card-show-downtown-austin/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mom-and-pop-card-show-houston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mom-and-pop-card-show-ice-and-field-leander/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mom-and-pop-card-show-mueller-austin/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mom-and-pop-card-show-south-austin/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/mom-and-pop-card-show-waco/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/ntx-fort-worth-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/ntx-sports-card-show-lewisville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/ntx-tcg-card-show-lewisville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/pack-fresh-card-show-vol-bryan/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/pokenostalgia-card-show-ntxarena-presented-by-lewisville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/sa-collectors-expo-san-antonio/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/san-antonio-pokemon-regional-championships/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/sbc-card-show-vfw-conroe/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/soco-after-dark-allen/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -916,8 +3091,23 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/texas/stargaze-card-show-austin/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/summit-at-the-hive-north-richland-hills/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/texas/syndicate-market-pop-up-houston/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/texas-card-mania-card-show-san-antonio/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -951,8 +3141,38 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/texas/the-denton-card-show-corinth/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/the-hilltop-card-show-at-smu-dallas/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/the-million-collective-houston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/the-syndicate-market-pop-up-san-antonio-schertz/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/texas/the-tcg-national-dallas/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/top-chase-gaming-collectors-social-farmers-branch/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/trading-card-con-san-antonio/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -963,6 +3183,16 @@
   <url>
     <loc>https://gettracka.com/shows/texas/trejos-card-show-tyler-tx/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/turtlez-cards-and-collectibles-market-fort-worth/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/texas/west-texas-collectors-expo-cards-only-show-amarillo/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -981,8 +3211,43 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/utah/the-classic-card-show-new-year-celebration-south-jordan/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/vermont/vermont-sports-card-and-collectible-show-south-burlington/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/757-card-show-at-norfolk-scope/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/757-card-show-virginia-beach/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/757-tcg-fest-chesapeake/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/virginia/apex-card-show-tysons-corner/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/apex-lite-at-dessert-annandale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/blue-ridge-sports-cards-show-at-va-horse-center-lexington/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -996,8 +3261,58 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/virginia/cards-and-cold-ones-fredericksburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/colonial-heights-sports-toys-pokemon-and-tcg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/virginia/early-bird-chesapeake-clash-convention/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/el-pino-pokemon-pop-up-fredericksburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/fairfax-pokemon-and-tcg-show-comfort-inn/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/fairfax-sports-card-tcg-and-collectibles-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/free-pokemon-and-sports-card-show-chesapeake-va/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/free-pokemon-and-sports-card-show-richmond-va/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/go-for-broke-card-show-pokemon-and-tcg-card-show-herndon/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/hangry-karp-pop-up-manassas/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/harrisonburg-super-hobby-fest/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1006,8 +3321,23 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/virginia/lunarian-new-year-tcg-blast-free-family-friendly-arlington/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/virginia/malls-of-jrko-tcg-show-fairfax/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/midlothian-sports-pokemon-gaming-toys-and-richmond/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/nova-nite-market-annandale/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1021,8 +3351,23 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/virginia/otarush-card-show-sterling/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/virginia/pdccs-pokebash-3yr-anniversary-ashland/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/pirate-dogs-henrico-card-show-mixed-genre-richmond/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/pokeanime-richmond/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1031,8 +3376,43 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/virginia/pokemon-pop-up-chunky-cup-valentines-fredericksburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/pokemon-pop-up-ku-tea-fxbg-fredericksburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/pop-one-card-show-tysons/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/virginia/rva-expo-regional-card-show-richmond/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/shiny-card-shows-triple-crossing-brewery-richmond/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/shoff-promotions-comic-card-and-pokemon-show-annandale/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/steppas-exchange-fairfax/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/superrare-card-show-virginia-beach/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1041,13 +3421,88 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/virginia/the-claw-is-law-pop-up-fredericksburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/toobrokeguyscardz-sports-and-tcg-card-show-front-royal/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/virginia/urban-air-hop-up-pop-up-fredericksburg/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/virginia/weekend-at-witchduck-virginia-beach/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington-dc/dc-cardfest-presented-by-beltway-card-show-washington/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/big-ballers-card-show-bellevue/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/cake-and-chase-a-birthday-card-show-yakima/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/cardfest-northwest-bellevue/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/cardfest-northwest-everett/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/cardfest-northwest-lynnwood/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/cardfest-northwest-skagit-county-fairgrounds-mount-vernon/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/cardinis-card-show-pasco/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/collectors-choice-card-show-lynnwood-event/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gettracka.com/shows/washington/dangerous-mouse-collectables-show-tri-cities-pasco/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/eastern-washington-card-expo-spokane-valley/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/front-row-card-show-tacoma/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/g-and-s-tcg-anniversary-show-kennewick/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1061,8 +3516,28 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/washington/g-and-s-tcg-valentines-show-kennewick/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/gold-star-card-show-everett/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/jokers-card-show-richland/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/washington/maximum-card-show-ultra-seattle-bellevue/</loc>
     <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/new-year-new-vendor-event-yakima/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1071,8 +3546,58 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gettracka.com/shows/washington/seattle-pokemon-regional-championships/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/washington-state-card-show-bremerton/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/washington/west-van-card-show-bellevue/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/wisconsin/collectors-vault-show-madison-wi/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/wisconsin/iccs-night-market-madison/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gettracka.com/shows/wisconsin/isthmus-city-card-show-madison/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/wisconsin/madison-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/wisconsin/mosinee-card-show-cti/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/wisconsin/premier-card-shows-janesville/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/wisconsin/the-waukesha-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gettracka.com/shows/wisconsin/the-waukesha-pokemon-tcg-card-show/</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
