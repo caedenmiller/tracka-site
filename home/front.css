@@ -25,7 +25,7 @@ main{display:block}
 .hero p{margin:12px 0 0;color:var(--mute)}
 .hero k-binder{--w:var(--bw);margin-top:calc(var(--w)*.155)}
 /* An open page stands on the centre line, under the words; its cover hangs out to the left (12-23, his note). */
-@media (max-width:999px){k-binder{translate:calc(var(--w)*-.0896)}}
+@media (max-width:999px){k-binder{translate:calc(var(--w)*-.0896);--in:0}}
 /* The letters' own room at the left: B and s start on one line with the words under them. */
 @media (min-width:1000px){.hero h1 .ln{margin-left:-.055em}.hero h1 .ln+.ln{margin-left:-.035em}}
 @media (min-width:1000px){
@@ -95,7 +95,7 @@ main{display:block}
 
 /* whole pages: a board on all four sides, the sheet round at every corner (binder-art BinderPage `whole`). A phone has one. */
 .pages{--pg:min(86vw,calc((var(--H) - 40px)/1.336));display:flex;justify-content:center;align-items:center;gap:calc(var(--pg)*.09)}
-.pages k-binder{--w:var(--pg);flex:none;width:var(--w);translate:none;pointer-events:none;cursor:auto}
+.pages k-binder{--w:var(--pg);flex:none;width:var(--w);translate:none;--in:-.09;pointer-events:none;cursor:auto}
 .pages .k-o{left:0}
 .pages .k-o>.k-l:last-child,.pages :is(.k-oh,.k-sh,.k-st,.k-hs,.k-sn){display:none}
 .pages .k-os{border-radius:var(--rr)}

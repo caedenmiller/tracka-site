@@ -181,7 +181,10 @@
       // The still stays over it until the first page's pictures are in, so nothing blinks.
       if (still) {
         this.appendChild(still);
-        var first = this.leaves[0].front, done = function () { still.remove(); }, urls = [].map.call(first.querySelectorAll('img'), function (i) { i.loading = 'eager'; return i.decode ? i.decode() : 0; });
+        // Landed on shut (1-1, his note), the still is its cover and goes once the cover's own picture is in. It opens when the first page's pictures are, or soon after.
+        var shut = this.auto && this.home < 1, load = function (i) { i.loading = 'eager'; return i.decode ? i.decode() : 0; }, gone = function () { still.remove(); };
+        var first = this.leaves[0].front, done = function () { if (!shut) gone(); else if (me.held) { me.held = false; if (me.seen) me.plan(); } }, urls = [].map.call(first.querySelectorAll('img'), load);
+        if (shut) { this.held = true; Promise.all([].map.call(this.cover.front.querySelectorAll('img'), load)).then(gone, gone); setTimeout(done, 2500); }
         var bg = SCENES[pages[0].dataset.scene]; if (bg) { var b = new Image(); b.src = scene(pages[0].dataset.scene, wide * 0.9 * DPR); urls.push(b.decode()); }
         Promise.all(urls).then(done, done);
       }
@@ -232,7 +235,7 @@
     took() { this.auto = false; clearTimeout(this.wait); }
     plan() {
       var me = this; clearTimeout(this.wait);
-      if (!this.auto || calm.matches || this.raf) return;
+      if (!this.auto || calm.matches || this.raf || this.held) return;
       var first = !this.turned; this.wait = setTimeout(function () { if (me.seen && me.auto) { me.turned = true; me.go(me.home + 1, me.home < 1 ? OPEN : TURN, me.home < 1 ? EASE.swing : EASE.slow); } }, this.home < 1 ? 460 : first ? +this.getAttribute('after') || LOOK : LOOK);
     }
     /** To a place: 0 shut, 1 the first page, 2 the second. */
@@ -277,7 +280,8 @@
     }
     draw() {
       var v = this.v, sw = this.loop && v >= 1 ? 1 : clamp(v, 0, 1), at = this.loop ? (sw < 1 ? 0 : v - 1) : Math.max(0, v - 1), base = Math.floor(at + 1e-6), over = at - base < 1e-6 ? 0 : at - base, open = REST * sw, n = this.leaves.length, me = this;
-      this.o.style.transform = sw < 1 ? 'translateX(' + (-9 * (1 - sw)) + '%)' : '';
+      // Shut it stands in the middle: where the page sets it aside for its open cover already, it is there (--in, home/front.css).
+      this.o.style.transform = sw < 1 ? 'translateX(calc(var(--w)*var(--in,-.09)*' + (1 - sw).toFixed(4) + '))' : '';
       this.shade.style.opacity = sw; this.shade.nextElementSibling.style.visibility = this.shade.style.visibility = sw ? '' : 'hidden';
       this.leaf(this.cover, open, true, true, 90);
       this.cast(this.casts[1], sw > 0 && sw < 1 ? open : 0); this.casts[1].style.zIndex = 85;
